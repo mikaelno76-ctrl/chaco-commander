@@ -178,6 +178,13 @@
         };
     }
 
+    // Röstfilerna är längre än scenernas tidslinjer. Medan en karaktär fortfarande pratar
+    // (efter att repliken visats en stund) går scenen i slow motion i stället för att
+    // rusa vidare och klippa av repliken. Animationerna rör sig fortfarande, bara långsamt.
+    function dialogDt(dt) {
+        return (R && R.karaktarPratarSedan(1200)) ? dt * 0.12 : dt;
+    }
+
     // ---------- Pissscenen även när man vinner ----------
     // I det stora spelet kommer conquistadorens misslyckade urinering bara om DU dör.
     // I arkadläget gör han samma försök på den sista soldaten han just slaktat,
@@ -188,6 +195,10 @@
         if (A.playing && u && u.who === 'conquistador' && u.stage === 'throw_corpse' && this.campaignBiome !== 'pampas') {
             startaSoldatPiss(this);
             return;
+        }
+        if (u && u.stage === 'pombero_cana_autopsy') {
+            var args = Array.prototype.slice.call(arguments); args[0] = dialogDt(args[0]);
+            return origTakeover.apply(this, args);
         }
         return origTakeover.apply(this, arguments);
     };
@@ -204,8 +215,8 @@
         S.phase = 'enemy_fatality_anim'; S.enemyFatalityStage = 'gut_rip'; S.enemyFatalityTimer = 2.49;
     }
     var origFatal = EM.updateEnemyFatalitySequence;
-    EM.updateEnemyFatalitySequence = function () {
-        var r = origFatal.apply(this, arguments);
+    EM.updateEnemyFatalitySequence = function (rawDt) {
+        var r = origFatal.call(this, this.enemyFatalityStage === 'gut_rip' ? rawDt : dialogDt(rawDt));
         if (this._arkPiss && this.phase === 'over') {
             this._arkPiss = false; this._pissVictimColor = null;
             this.phase = 'fighting'; this.targetZoom = 1.0; this.camShake = 0;

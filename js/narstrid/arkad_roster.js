@@ -6,8 +6,21 @@
 (function () {
     'use strict';
 
-    // ► Lägg till id:n här när ljudfilerna finns i ljud/roster/
-    var INSPELADE = [];
+    // ► Id:n som har en ljudfil i ljud/roster/ (pombero_sake saknas – inspelningen blev tyst)
+    var INSPELADE = [
+        'acabalo', 'expert_amputation_0', 'expert_amputation_1', 'expert_amputation_2', 'expert_piss_fail_0',
+        'expert_piss_fail_1', 'expert_piss_fail_2', 'expert_piss_fail_3', 'expert_pombero_autopsy_0', 'expert_pombero_autopsy_1',
+        'expert_pombero_autopsy_2', 'expert_pombero_autopsy_3', 'expert_pombero_autopsy_4', 'expert_sake_deal_0', 'expert_usurper_gut_0',
+        'expert_usurper_gut_1', 'expert_usurper_heart_0', 'expert_usurper_heart_1', 'expert_usurper_spine_0', 'expert_usurper_spine_1',
+        'expert_usurper_split_0', 'expert_usurper_split_1', 'gomez_reaktion', 'mierda_00', 'mierda_01',
+        'mierda_02', 'mierda_03', 'mierda_04', 'mierda_05', 'mierda_06',
+        'mierda_07', 'mierda_08', 'mierda_09', 'pombero_00', 'pombero_01',
+        'pombero_02', 'pombero_03', 'pombero_04', 'pombero_05', 'pombero_06',
+        'pombero_07', 'pombero_08', 'pombero_09', 'pombero_10', 'pombero_11',
+        'pombero_12', 'pombero_13', 'pombero_14', 'pombero_15', 'pombero_16',
+        'pombero_17', 'pombero_18', 'pombero_19', 'pombero_20', 'pombero_21',
+        'soldat_minarm', 'takeda_sake'
+    ];
 
     var REPLIKER = {
         "pombero_00": { vem: "pombero", text: "Vad i PIIIP är det här?! Var fan är mitt brännvin, din tjuv?!" },
@@ -97,7 +110,8 @@
     });
 
     var nu = null;      // { id, typ, audio }
-    var kö = null;      // { id, tid } – bara den senaste väntande repliken sparas
+    var kö = [];        // väntande karaktärsrepliker [{ id, tid }], högst 3
+    var expertKö = null; // expert som väntar på att karaktären pratat klart
     var svRost = null;
     function hittaSvenskRost() {
         if (!synth || svRost) return svRost;
@@ -117,8 +131,9 @@
         if (!nu || nu.id !== id) return;
         var cb = nu.onend; nu = null;
         if (cb) cb();
-        if (kö && performance.now() - kö.tid < 4000) { var n = kö.id; kö = null; spela(n, 'karaktar'); }
-        else kö = null;
+        if (expertKö) { var e = expertKö; expertKö = null; spela(e.id, 'expert', e.onend); return; }
+        kö = kö.filter(function (k) { return performance.now() - k.tid < 8000; });
+        if (kö.length) spela(kö.shift().id, 'karaktar');
     }
 
     function talsyntes(id, onend) {
@@ -132,12 +147,28 @@
         origSpeak(u);
     }
 
+    // Ljudfilerna laddas i förväg scen för scen: när första repliken i en grupp
+    // (pombero_, mierda_, expert_piss_fail_ ...) spelas hämtas resten av gruppen.
+    var cache = {}, laddadeGrupper = {};
+    function grupp(id) { return id.replace(/_?\d+$/, ''); }
+    function ljud(id) {
+        if (!cache[id]) { cache[id] = new Audio(MAPP + id + '.mp3'); cache[id].preload = 'auto'; }
+        return cache[id];
+    }
+    function forladdaGrupp(id) {
+        var g = grupp(id);
+        if (laddadeGrupper[g]) return; laddadeGrupper[g] = true;
+        INSPELADE.forEach(function (x) { if (grupp(x) === g) ljud(x); });
+    }
+
     function spela(id, typ, onend) {
         if (!REPLIKER[id]) return;
         stoppa();
         nu = { id: id, typ: typ, onend: onend || null, t0: performance.now() };
         if (inspelad[id]) {
-            var a = new Audio(MAPP + id + '.mp3');
+            forladdaGrupp(id);
+            var a = ljud(id);
+            try { a.currentTime = 0; } catch (e) {}
             nu.audio = a;
             a.onended = function () { klar(id); };
             a.onerror = function () { if (nu && nu.id === id) { nu.audio = null; talsyntes(id); } };
@@ -151,13 +182,15 @@
         // Karaktärsrepliker köas så att de inte klipper av varandra (bara den senaste väntar)
         sag: function (id) {
             if (!R.aktiv || !REPLIKER[id]) return;
-            if (nu) { kö = { id: id, tid: performance.now() }; return; }
+            if (nu || expertKö) { kö.push({ id: id, tid: performance.now() }); if (kö.length > 3) kö.shift(); return; }
             spela(id, 'karaktar');
         },
-        tyst: function () { kö = null; stoppa(); },
+        tyst: function () { kö = []; expertKö = null; stoppa(); },
         pratar: function () { return !!nu; },
-        // (max 15 s, ifall en telefon aldrig rapporterar att talet är klart)
-        expertPratar: function () { return !!(nu && nu.typ === 'expert' && performance.now() - nu.t0 < 15000); }
+        // Har en karaktär pratat längre än ms millisekunder och pratar fortfarande?
+        karaktarPratarSedan: function (ms) { return !!(nu && nu.typ === 'karaktar' && performance.now() - nu.t0 > ms); },
+        // (max 25 s, ifall en telefon aldrig rapporterar att talet är klart)
+        expertPratar: function () { return !!(expertKö || (nu && nu.typ === 'expert' && performance.now() - nu.t0 < 25000)); }
     };
 
     // Expertkommentarerna går direkt till speechSynthesis.speak – vi fångar dem här
@@ -166,7 +199,9 @@
         synth.speak = function (u) {
             var id = R.aktiv && u && expertPaText[u.text];
             if (!id) return origSpeak(u);
-            kö = null;
+            kö = [];
+            // Låt karaktären tala färdigt sin mening – bilden står ändå still under tiden
+            if (nu && nu.typ === 'karaktar') { expertKö = { id: id, onend: u.onend }; return; }
             spela(id, 'expert', u.onend);
         };
         synth.cancel = function () { if (R.aktiv && nu && nu.typ === 'expert') return; origCancel(); };
