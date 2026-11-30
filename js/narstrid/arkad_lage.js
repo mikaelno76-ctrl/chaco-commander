@@ -137,6 +137,7 @@
             document.getElementById('ark-en').textContent = e.name;
             document.getElementById('ark-eb').style.width = Math.max(0, Math.min(100, e.hp / e.maxHp * 100)) + '%';
         }
+        rosterTick();
         var over = EM.phase === 'over' && !EM._arkWon;
         show('ark-skip', !!EM.academicFreezeActive && !over);
         show('ark-again', over);
@@ -145,6 +146,76 @@
         x.classList.toggle('ready', EM.phase === 'dizzy' || (h && h.rage >= 100));
     }
     requestAnimationFrame(tick);
+
+    // ---------- Svenska röster ----------
+    // Undertexterna i de målade scenerna byter rad via EM.pomberoLine och EM._mier.line.
+    // Vi lyssnar på bytena och spelar motsvarande svenska replik (ljudfil eller talsyntes).
+    var R = window.ArkadRoster;
+    var senast = { pomb: null, mier: null };
+    function rosterTick() {
+        if (!R) return;
+        var u = EM.usurper;
+        var pomb = (u && u.stage === 'pombero_cana_autopsy') ? (EM.pomberoLine || 0) : null;
+        if (pomb !== null && pomb !== senast.pomb) R.sag('pombero_' + (pomb < 10 ? '0' : '') + pomb);
+        senast.pomb = pomb;
+        var mier = (EM.phase === 'enemy_fatality_anim' && EM.enemyFatalityStage !== 'gut_rip' && EM._mier) ? EM._mier.line : null;
+        // (rad 0 återkommer mitt i scenen som tom undertext – den ska bara sägas en gång)
+        if (mier !== null && mier !== senast.mier && !(mier === 0 && senast.mier0)) { R.sag('mierda_0' + mier); if (mier === 0) senast.mier0 = true; }
+        if (mier === null) senast.mier0 = false;
+        senast.mier = mier;
+        // Experten ska tystna om man hoppar över, och bilden ska stå still tills hen pratat klart
+        if (R.expertPratar()) {
+            if (!EM.academicFreezeActive) R.tyst();
+            else if (EM.academicFreezeTimer < 0.6) EM.academicFreezeTimer = 0.6;
+        }
+    }
+    if (R) {
+        var origSpeakLine = EM.speakLine;
+        EM.speakLine = function (text) {
+            if (!R.aktiv || !(text in R.SPEAK_MAP)) return origSpeakLine.apply(this, arguments);
+            var id = R.SPEAK_MAP[text];
+            if (id) R.sag(id);
+        };
+    }
+
+    // ---------- Pissscenen även när man vinner ----------
+    // I det stora spelet kommer conquistadorens misslyckade urinering bara om DU dör.
+    // I arkadläget gör han samma försök på den sista soldaten han just slaktat,
+    // så att ingen missar scenen för att de spelar för bra. Sedan slåss man mot honom.
+    var origTakeover = EM.updateTakeoverSequence;
+    EM.updateTakeoverSequence = function () {
+        var u = this.usurper;
+        if (A.playing && u && u.who === 'conquistador' && u.stage === 'throw_corpse' && this.campaignBiome !== 'pampas') {
+            startaSoldatPiss(this);
+            return;
+        }
+        return origTakeover.apply(this, arguments);
+    };
+    function startaSoldatPiss(S) {
+        var offer = S.enemy || {};
+        S._arkPiss = true;
+        S._pissVictimColor = offer.nation === 'arg' ? '#5f86ad' : '#2f4f26'; // argentinsk ljusblå / brasiliansk grön
+        S.gauntlet.stage = 'conquistadors'; S.gauntlet.conquistadorKills = 0; S.gauntlet.takeoverTriggeredForWave = false;
+        S.enemy = S.createGauntletEnemy('conquistadors');
+        S.enemy.injuries.bloodCoat = 0.72;
+        S.usurper = null; S.visceraChains = []; S.slowMoTimer = 0; S.xrayTimer = 0;
+        S.cinemaBanner = ''; S.cinemaSubBanner = '';
+        S._mier = null; S._triggeredAcademicKeys = {};
+        S.phase = 'enemy_fatality_anim'; S.enemyFatalityStage = 'gut_rip'; S.enemyFatalityTimer = 2.49;
+    }
+    var origFatal = EM.updateEnemyFatalitySequence;
+    EM.updateEnemyFatalitySequence = function () {
+        var r = origFatal.apply(this, arguments);
+        if (this._arkPiss && this.phase === 'over') {
+            this._arkPiss = false; this._pissVictimColor = null;
+            this.phase = 'fighting'; this.targetZoom = 1.0; this.camShake = 0;
+            this.cinemaBanner = ''; this.cinemaSubBanner = '';
+            this.enemy.x = 700;
+            this.addLog('⚔️ Hidalgon har satt tillbaka braguetan. Nu är han arg på riktigt.', '#ffcc80');
+            this.updateTopBars();
+        }
+        return r;
+    };
 
     // ---------- Start / meny / seger ----------
     A.start = function (heroKey, biome) {
@@ -159,6 +230,8 @@
         EM.active = false;
         if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; }
         A.playing = true;
+        EM._arkPiss = false; EM._pissVictimColor = null;
+        if (R) { R.aktiv = true; R.tyst(); }
         rot.style.animation = 'none'; void rot.offsetWidth; rot.style.animation = '';
         EM.startAmbush(A.heroKey);
         if (EM.setCampaignBiome) EM.setCampaignBiome(A.biome);
@@ -171,6 +244,7 @@
         hud.style.display = 'none';
         pad.style.display = 'none';
         document.body.classList.remove('spelar');
+        if (R) R.tyst();
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         if (A.onMenu) A.onMenu();
     };

@@ -995,7 +995,8 @@ window.EliteMelee = window.EliteMelee || {};
         const hp = ctx.createRadialGradient(250, 372, 10, 250, 372, 170);
         hp.addColorStop(0, 'rgba(80,6,8,0.9)'); hp.addColorStop(1, 'rgba(40,6,6,0)');
         ctx.fillStyle = hp; ctx.beginPath(); ctx.ellipse(250, 374, 180, 22, 0, 0, TAU); ctx.fill();
-        const uni = EM.hero && EM.hero.key === 'gomez' ? '#5a1414' : (EM.hero && EM.hero.key === 'arandu' ? '#6b2a1c' : '#1b2836');
+        // _pissVictimColor sätts av arkadläget när offret är en fiendesoldat i stället för hjälten
+        const uni = EM._pissVictimColor || (EM.hero && EM.hero.key === 'gomez' ? '#5a1414' : (EM.hero && EM.hero.key === 'arandu' ? '#6b2a1c' : '#1b2836'));
         ctx.fillStyle = uni; blobPath(ctx, [[150, 360], [250, 350], [340, 356], [350, 372], [250, 378], [150, 376]]); ctx.fill();
         ctx.fillStyle = '#3a2418'; ctx.beginPath(); ctx.ellipse(132, 364, 22, 15, 0.2, 0, TAU); ctx.fill(); // huvud
         ctx.fillStyle = '#14100d'; blobPath(ctx, [[340, 360], [400, 364], [404, 376], [342, 376]]); ctx.fill(); // ben

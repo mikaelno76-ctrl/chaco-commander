@@ -16,7 +16,7 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 | `elitsoldater_trupper.html` | Armérulla och specialsoldater |
 | `elituppdrag.html` | Elituppdrag i 3D – bakhåll startar närstriden |
 | `test_arena.html` | Testar närstriden fristående, utan resten av spelet (dator, med debugknappar) |
-| `arkad.html` | **Arkadläget** – närstriden som eget mobilspel: 18+-varning, välj kämpe och bana, helskärm och pekknappar. Tänkt för taxikunder via QR-kod |
+| `arkad.html` | **Arkadläget** – närstriden som eget mobilspel: 18+-varning, välj kämpe och bana, helskärm och pekknappar. Tänkt för taxikunder via QR-kod. Pissscenen spelas alltid (på sista soldaten), och allt prat är på svenska |
 
 ## Mappar
 | Mapp | Innehåll |
@@ -26,10 +26,11 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 | `js/slag/` | Slagscenernas data, geografi och grafik |
 | `js/texturer/` | Berg-, djungel- och stadstexturer |
 | `js/uppdrag/` | Elituppdragens världsmotor, fiender, artefakter, vapen och soldatgrupp |
-| `js/narstrid/` | Närstriden (14 filer + `arkad_lage.js`, som bara arkadläget använder). **`ladda_narstrid.js` är enda stället med laddordningen** |
+| `js/narstrid/` | Närstriden (14 filer + `arkad_lage.js` och `arkad_roster.js`, som bara arkadläget använder). **`ladda_narstrid.js` är enda stället med laddordningen** |
 | `js/lib/` | three.js r128 (lokal kopia, används av arkadläget) |
 | `portraits/`, `assets/`, `maps/` | Bilder: porträtt, kartan `assets/karta1864.jpg` och slagkartorna i `maps/` |
-| `docs/` | Anteckningar om närstriden |
+| `docs/` | Anteckningar om närstriden. `ROSTMANUS_arkad.md` = repliker att spela in för arkadläget |
+| `ljud/roster/` | Inspelade svenska repliker till arkadläget (mp3, filnamn enligt röstmanuset) |
 | `arkiv/` | Gamla versioner som inte längre används (behålls ifall något ska plockas tillbaka) |
 
 ## Närstriden är nu en del av spelet
