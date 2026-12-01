@@ -18,10 +18,11 @@
         'body.arkad .mkv5-shell{width:100vw;height:100vh;height:100dvh;padding:0;border:0;border-radius:0;gap:0;grid-template-rows:1fr;box-shadow:none;}',
         'body.arkad .mkv5-shell::before{display:none;}',
         'body.arkad .mkv5-header, body.arkad .mkv5-demo-bar, body.arkad .mkv5-footer, body.arkad aside.mkv5-panel, body.arkad .mkv5-vs, body.arkad .mkv5-actions{display:none!important;}',
-        'body.arkad .mkv5-main{grid-template-columns:1fr!important;height:100%;}',
-        'body.arkad .mkv5-stage{grid-template-rows:1fr;height:100%;}',
-        'body.arkad .mkv5-canvas-wrap{height:100%;border:0;border-radius:0;}',
-        'body.arkad #mk-canvas{width:100%;height:100%;max-height:100%;object-fit:contain;}',
+        'body.arkad .mkv5-main{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;height:100%;}',
+        'body.arkad .mkv5-stage{grid-template-rows:minmax(0,1fr)!important;height:100%;min-height:0;}',
+        'body.arkad .mkv5-canvas-wrap{height:100%;min-height:0;border:0;border-radius:0;}',
+        // HUD-canvasen får inte bestämma höjden (då sköts bilden ned under skärmkanten)
+        'body.arkad #mk-canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:100%;object-fit:contain;}',
         'body.arkad .mkv5-frame-corner{display:none;}',
         // HUD
         '#ark-hud{position:fixed;top:0;left:0;right:0;z-index:10001;display:none;gap:10px;align-items:center;padding:6px 10px calc(6px) 10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));pointer-events:none;font-family:Georgia,serif;}',
@@ -31,6 +32,7 @@
         '#ark-hud .bar i{display:block;height:100%;transition:width .12s;}',
         '#ark-hud .rage{height:5px;margin-top:2px;}',
         '#ark-hud .vs{color:#ff4a3a;font-weight:900;font-size:15px;text-shadow:0 1px 4px #000;}',
+        '#ark-hud.scen .side, #ark-hud.scen .vs{opacity:0;transition:opacity .3s;}',
         '#ark-hud .r{text-align:right;}',
         '#ark-hud .r .bar i{margin-left:auto;}',
         '#ark-menu{pointer-events:auto;background:rgba(0,0,0,.5);color:#ffe9c2;border:1px solid rgba(255,220,160,.35);border-radius:8px;font-size:15px;padding:4px 9px;}',
@@ -52,6 +54,9 @@
         '@keyframes arkpuls{from{box-shadow:0 0 6px #ffd66e;}to{box-shadow:0 0 26px #ff1744;transform:scale(1.08);}}',
         '#ark-skip,#ark-again,#ark-back{border-radius:12px!important;padding:10px 16px;font-size:15px!important;left:50%;transform:translateX(-50%);}',
         '#ark-skip{bottom:16px;display:none;background:rgba(90,30,130,.75)!important;}',
+        // under expertfrysningen: spelknapparna tonas ned (varje tryck hoppar ändå vidare) och hoppa-knappen flyttas upp
+        '#ark-pad.frys button:not(#ark-skip){opacity:.12;}',
+        '#ark-pad.frys #ark-skip{top:50px;bottom:auto;}',
         '#ark-again{bottom:46%;display:none;background:rgba(150,25,20,.85)!important;font-size:18px!important;padding:14px 26px;}',
         '#ark-back{bottom:calc(46% - 64px);display:none;}',
         // Telefon på högkant
@@ -138,8 +143,12 @@
             document.getElementById('ark-eb').style.width = Math.max(0, Math.min(100, e.hp / e.maxHp * 100)) + '%';
         }
         rosterTick();
+        // livsmätarna behövs inte under mellansekvenserna (filmernas rubriker ligger där)
+        const scen = !(EM.phase === 'fighting' || EM.phase === 'dizzy' || EM.phase === 'over');
+        hud.classList.toggle('scen', scen);
         var over = EM.phase === 'over' && !EM._arkWon;
         show('ark-skip', !!EM.academicFreezeActive && !over);
+        pad.classList.toggle('frys', !!EM.academicFreezeActive && !over);
         show('ark-again', over);
         show('ark-back', over);
         var x = document.getElementById('ark-x');
@@ -237,6 +246,8 @@
         hud.style.display = 'flex';
         pad.style.display = 'block';
         EM.campaignBiome = A.biome;
+        EM.hudBannerY = 92;      // rubrikerna under livsmätarna
+        EM.hudBannerFade = 3.2;  // ...och tonar bort efter drygt 3 sekunder så de inte skymmer kämparna
         if (EM.initAudio && !A._audio) { A._audio = true; EM.initAudio(); }
         EM.active = false;
         if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; }

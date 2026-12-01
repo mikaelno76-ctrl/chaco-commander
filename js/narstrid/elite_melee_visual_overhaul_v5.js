@@ -544,17 +544,25 @@ window.EliteMelee = window.EliteMelee || {};
       if (this.xrayTimer > 0 && this.drawXRayOverlay && this.enemy) this.drawXRayOverlay(ctx, this.enemy.x, this.enemy.y - 195, this.xrayTargetPart);
       ctx.restore();
 
-      if (this.cinemaBanner) {
+      if (this.cinemaBanner && this._bannerAlpha !== 0) {
+        // (arkadläget: hudBannerY flyttar ned rubriken under livsmätarna, hudBannerFade tonar bort den)
+        if (this.hudBannerFade !== undefined) {
+          if (this._bannerText !== this.cinemaBanner) { this._bannerText = this.cinemaBanner; this._bannerT0 = performance.now(); }
+          const age = (performance.now() - this._bannerT0) / 1000;
+          this._bannerAlpha2d = age < this.hudBannerFade ? 1 : Math.max(0, 1 - (age - this.hudBannerFade) / 0.8);
+        } else this._bannerAlpha2d = 1;
+        const by = this.hudBannerY || 52;
         ctx.save();
+        ctx.globalAlpha = this._bannerAlpha2d;
         ctx.textAlign = 'center';
         ctx.font = '700 31px Georgia';
         ctx.fillStyle = '#ffe0a8';
         ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 16;
-        ctx.fillText(this.cinemaBanner, w / 2, 52);
+        ctx.fillText(this.cinemaBanner, w / 2, by);
         if (this.cinemaSubBanner) {
           ctx.font = 'italic 16px Georgia';
           ctx.fillStyle = '#ffd285';
-          ctx.fillText(this.cinemaSubBanner, w / 2, 78);
+          ctx.fillText(this.cinemaSubBanner, w / 2, by + 26);
         }
         ctx.restore();
       }

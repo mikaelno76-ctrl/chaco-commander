@@ -19,7 +19,10 @@
         'elite_melee_visual_overhaul_v5.js',
         'elite_melee_cinema_v7.js',
         'elite_melee_academics.js',
-        'elite_melee_combat.js'
+        'elite_melee_combat.js',
+        'elite_melee_3d_figurer.js',   // nya 3D-figurer (ersätter de gamla cylinderfigurerna)
+        'elite_melee_3d_miljo.js',     // ny 3D-miljö, ljus, blod och bildkänsla
+        'elite_melee_expertportratt.js' // målade porträtt av Dr. Claude och Prof. Gemini
     ];
     filer.forEach(function (f) {
         document.write('<script src="' + base + f + '"><\/script>');

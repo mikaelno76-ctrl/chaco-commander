@@ -350,7 +350,7 @@ window.EliteMelee = window.EliteMelee || {};
         rig.position.x += (wx - rig.position.x) * 0.35;
         rig.position.y = -0.35 - P.dy * 0.0105;              // samma skala som 2D (px → 3D-enheter)
         rig.position.z = isHero ? 0.25 : 0.20;
-        rig.rotation.set(0, isHero ? 0.24 : -0.24, 0);
+        rig.rotation.set(0, isHero ? -0.42 : 0.42, 0); // tre fjärdedels vy mot kameran (bröst och ansikte syns)
         applyPose3D(ud, P, isHero ? 1 : -1);
     };
     EM._applyPose3D = applyPose3D;

@@ -47,7 +47,7 @@ Object.assign(window.EliteMelee, {
 
         let hKey = preferredHeroKey || 'bloom';
         const names = { bloom: 'Sargento "Bloom" Brizuela', gomez: 'Capitana María "La Residente" Gómez', villalba: 'Cabo Juana Villalba', rojas: 'Teniente Emiliano Rojas', arandu: 'Payé Arandú', takeda: '”Sensei” Takeda Hiroshi' };
-        this.hero = { key: hKey, name: names[hKey] || names.bloom, portrait: 'portraits/elite/' + hKey + '.jpg', x: 250, y: 432, hp: 170, maxHp: 170, rage: 40, pose: 'idle', poseTimer: 0, facing: 1, injuries: this.freshInjuries() };
+        this.hero = { key: hKey, name: names[hKey] || names.bloom, portrait: hKey === 'takeda' ? 'portraits/takeda.jpg' : 'portraits/elite/' + hKey + '.jpg', x: 250, y: 432, hp: 170, maxHp: 170, rage: 40, pose: 'idle', poseTimer: 0, facing: 1, injuries: this.freshInjuries() };
         this.enemy = this.createGauntletEnemy('soldiers');
         if (enemyObj) this.enemy.ref = enemyObj;
 

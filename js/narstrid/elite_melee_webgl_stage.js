@@ -171,7 +171,12 @@ window.EliteMelee = window.EliteMelee || {};
                 return;
             }
 
-            // 1. 3D-LERGOLV & KATAKOMB-MURVÄGG MED OLJEMÅLNINGS-BUMP
+            // 1. MILJÖN: den nya miljömodulen (elite_melee_3d_miljo.js) bygger katakomberna och pampas.
+            //    Finns den inte används den gamla enkla katakomben nedan.
+            let torch1 = null, torch2 = null, goreLight = null;
+            if (this.buildStageEnvironment) {
+                this.buildStageEnvironment(scene, renderer, camera);
+            } else {
             const floorMat = new THREE.MeshStandardMaterial({
                 map: tex.wornLeather,
                 bumpMap: tex.impastoBump,
@@ -228,6 +233,7 @@ window.EliteMelee = window.EliteMelee || {};
                 p.position.set(px, 1.2, -2.1 - (idx % 2) * 0.4);
                 scene.add(p);
             });
+            }
 
             // 2. SKAPA ALLA SKULPTERADE 3D-KARAKTÄRER
             const hKey = (this.hero && this.hero.key) ? this.hero.key : 'bloom';
@@ -261,24 +267,29 @@ window.EliteMelee = window.EliteMelee || {};
             this.webglPropsRig = this.create3DGorePropsRig(THREE);
             scene.add(this.webglPropsRig);
 
-            // 4. CHIAROSCURO OLJEMÅLNINGS-BELYSNING
+            // 4. CHIAROSCURO OLJEMÅLNINGS-BELYSNING (bara utan den nya miljömodulen)
+            if (!this.buildStageEnvironment) {
             scene.add(new THREE.AmbientLight(0xffdfc2, 0.75));
             if (THREE.HemisphereLight) scene.add(new THREE.HemisphereLight(0xffcf9a, 0x1a1020, 0.55)); // varmt ovanifrån, kallt underifrån
             const rimLight = new THREE.DirectionalLight(0x8fb4ff, 0.6); rimLight.position.set(2, 3, -5); scene.add(rimLight); // kallt kantljus bakifrån
 
-            const torch1 = new THREE.PointLight(0xff8f00, 2.4, 22);
+            torch1 = new THREE.PointLight(0xff8f00, 2.4, 22);
             torch1.position.set(-3.8, 2.4, 3.8);
             scene.add(torch1);
 
-            const torch2 = new THREE.PointLight(0xff6d00, 2.4, 22);
+            torch2 = new THREE.PointLight(0xff6d00, 2.4, 22);
             torch2.position.set(3.8, 2.4, 3.8);
             scene.add(torch2);
 
-            const goreLight = new THREE.SpotLight(0xff1744, 2.8, 20, Math.PI / 3, 0.45);
+            goreLight = new THREE.SpotLight(0xff1744, 2.8, 20, Math.PI / 3, 0.45);
             goreLight.position.set(0, 3.8, 5.2);
             scene.add(goreLight);
+            }
 
-            // 5. 3D-BLODPARTIKLAR, 3D-BENFLISOR, 3D-CIGARETTRÖK & 3D-TYGTRASOR
+            // 5. BLOD, BENFLISOR, RÖK & TYGTRASOR (nya systemet i miljömodulen om det finns)
+            if (this.buildGoreSystems) {
+                this.buildGoreSystems(scene);
+            } else {
             const dropGeo = new THREE.SphereGeometry(0.036, 7, 7);
             const dropMat = new THREE.MeshStandardMaterial({ color: 0x9e0008, roughness: 0.12, metalness: 0.25 });
             this.webglBloodDrops = [];
@@ -319,6 +330,7 @@ window.EliteMelee = window.EliteMelee || {};
                 sh.visible = false;
                 scene.add(sh);
                 this.webglClothShreds.push({ mesh: sh, vx: 0, vy: 0, vz: 0, vrx: 0, vrz: 0, active: false });
+            }
             }
 
             this.webglScene = scene;
@@ -522,8 +534,8 @@ window.EliteMelee = window.EliteMelee || {};
             }
 
             // Standard kameramål (kan överskrivas av närbilds- och slaktscenerna nedan!)
-            let camTargetX = 0, camTargetY = 0.12, camTargetZ = 7.0;
-            let lookX = 0, lookY = 0.05, lookZ = 0;
+            let camTargetX = 0, camTargetY = -0.36, camTargetZ = 6.9;
+            let lookX = 0, lookY = -0.78, lookZ = 0;
 
             // =========================================================================
             // SCEN A: EL POMBEROS 60-SEKUNDERS CAÑA-OBDUKTION I FULL 3D!
@@ -618,7 +630,7 @@ window.EliteMelee = window.EliteMelee || {};
                 // Den 3D-skulpterade Conquistadoren reser sig långsamt ur mörkret precis bakom soldatens axel!
                 this.webglConqRig.visible = true;
                 this.webglConqRig.position.set(0.55 - p * 0.32, -1.25 + p * 0.92, 0.65 + p * 0.35);
-                this.webglConqRig.rotation.set(0, -0.25, 0);
+                this.webglConqRig.rotation.set(0, 0.25, 0);
 
                 camTargetX = 0.0; camTargetY = 0.42; camTargetZ = 3.55;
                 lookX = 0.02; lookY = 0.38; lookZ = 1.0;
@@ -640,7 +652,7 @@ window.EliteMelee = window.EliteMelee || {};
                 // 3D-Conquistadoren står precis bakom offret och utför slakten i 3D!
                 this.webglConqRig.visible = true;
                 this.webglConqRig.position.set(1.05, -0.28, 0.42);
-                this.webglConqRig.rotation.set(0, -0.35, 0);
+                this.webglConqRig.rotation.set(0, 0.35, 0);
                 const cRig = this.webglConqRig.userData;
                 cRig.rightArmGroup.rotation.z = -0.85 + Math.sin(now * 0.02) * 0.12;
                 cRig.leftArmGroup.rotation.z = -0.65;
@@ -687,10 +699,10 @@ window.EliteMelee = window.EliteMelee || {};
                 this.webglConqRig.visible = true;
 
                 this.webglHeroRig.position.set(-0.35, -0.35, 0.38);
-                this.webglHeroRig.rotation.y = 0.28;
+                this.webglHeroRig.rotation.y = -0.28;
 
                 this.webglConqRig.position.set(0.85, -0.28, 0.38);
-                this.webglConqRig.rotation.y = -0.28;
+                this.webglConqRig.rotation.y = 0.28;
 
                 const hUd = this.webglHeroRig.userData;
                 const cUd = this.webglConqRig.userData;
@@ -729,7 +741,7 @@ window.EliteMelee = window.EliteMelee || {};
                     this.webglHeroRig.position.set(-0.45, -0.88, 0.3);
 
                     this.webglConqRig.position.set(0.45, -0.28, 0.35);
-                    this.webglConqRig.rotation.y = -0.25;
+                    this.webglConqRig.rotation.y = 0.25;
 
                     if (props.visceraRopeGroup) {
                         props.visceraRopeGroup.visible = true;
@@ -746,7 +758,7 @@ window.EliteMelee = window.EliteMelee || {};
 
                     // Conquistadoren lutar sig bakåt i profil och försöker kissa
                     this.webglConqRig.position.set(0.35, -0.28, 0.35);
-                    this.webglConqRig.rotation.set(0, -0.22, -0.18);
+                    this.webglConqRig.rotation.set(0, 0.22, -0.18);
                     cUd.headGroup.rotation.z = (t > 2.0) ? 0.42 : 0;
                     cUd.rightArmGroup.rotation.z = -0.45 + Math.sin(now * 0.03) * 0.08;
 
@@ -798,7 +810,7 @@ window.EliteMelee = window.EliteMelee || {};
                 // Sensei Takeda till vänster i 3D
                 this.webglTakedaRig.visible = true;
                 this.webglTakedaRig.position.set(-1.35, -0.35, 0.35);
-                this.webglTakedaRig.rotation.y = 0.28;
+                this.webglTakedaRig.rotation.y = -0.28;
 
                 // El Pombero till höger i 3D
                 if (this.webglEnemyRig.userData.roleKey !== 'pombero') {
@@ -808,7 +820,7 @@ window.EliteMelee = window.EliteMelee || {};
                 }
                 this.webglEnemyRig.visible = true;
                 this.webglEnemyRig.position.set(1.35, -0.35, 0.35);
-                this.webglEnemyRig.rotation.y = -0.28;
+                this.webglEnemyRig.rotation.y = 0.28;
 
                 // 3D-Sakeflaskan och 3D-Guldidolen byter plats i luften mellan dem!
                 const swap = clamp((t - 2.2) / 3.5, 0, 1);
@@ -839,7 +851,7 @@ window.EliteMelee = window.EliteMelee || {};
                     const conqDown = (this.phase === 'dizzy' || (this.phase === 'over' && en.hp <= 0));
                     this.webglConqRig.position.y = (conqDown ? -0.85 : -0.28) + Math.sin(now * 0.005 + 1.2) * 0.04;
                     this.webglConqRig.position.z = 0.25;
-                    this.webglConqRig.rotation.set(0, -0.24, 0);
+                    this.webglConqRig.rotation.set(0, 0.42, 0);
 
                     const cUd = this.webglConqRig.userData;
                     const inj = en.injuries || {};
@@ -988,6 +1000,7 @@ window.EliteMelee = window.EliteMelee || {};
                 cam.lookAt(lookX, lookY, lookZ);
             }
 
+            if (this.beforeWebGLRender) this.beforeWebGLRender(rawDt, now, cam);
             this.webglRenderer.render(this.webglScene, cam);
         },
 
@@ -1067,18 +1080,31 @@ window.EliteMelee = window.EliteMelee || {};
             }
 
             // 5. Cinema-banners i överkant
-            if (this.cinemaBanner) {
+            if (this.cinemaBanner && this.hudBannerFade !== undefined) {
+                // rubriken tonar bort efter en stund (arkadläget) – ny text visas igen fullt
+                if (this._bannerText !== this.cinemaBanner) { this._bannerText = this.cinemaBanner; this._bannerT0 = performance.now(); }
+                const age = (performance.now() - this._bannerT0) / 1000;
+                this._bannerAlpha = age < this.hudBannerFade ? 1 : Math.max(0, 1 - (age - this.hudBannerFade) / 0.8);
+            } else this._bannerAlpha = 1;
+            if (this.cinemaBanner && this._bannerAlpha > 0.01) {
                 ctx.save();
+                ctx.globalAlpha = this._bannerAlpha;
                 ctx.textAlign = 'center';
+                const by = this.hudBannerY || 54;
+                if (this.hudBannerY) {
+                    const bg = ctx.createLinearGradient(0, by - 34, 0, by + 36);
+                    bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(0.3, 'rgba(0,0,0,0.5)'); bg.addColorStop(0.7, 'rgba(0,0,0,0.5)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = bg; ctx.fillRect(w * 0.12, by - 34, w * 0.76, 70);
+                }
                 ctx.shadowColor = '#000';
                 ctx.shadowBlur = 8;
                 ctx.font = 'bold 28px Georgia';
                 ctx.fillStyle = '#ff1744';
-                ctx.fillText(this.cinemaBanner, w / 2, 54);
+                ctx.fillText(this.cinemaBanner, w / 2, by);
                 if (this.cinemaSubBanner) {
                     ctx.font = 'italic 16px Georgia';
                     ctx.fillStyle = '#ffd54f';
-                    ctx.fillText(this.cinemaSubBanner, w / 2, 80);
+                    ctx.fillText(this.cinemaSubBanner, w / 2, by + 26);
                 }
                 ctx.restore();
             }

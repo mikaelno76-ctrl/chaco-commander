@@ -26,7 +26,7 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 | `js/slag/` | Slagscenernas data, geografi och grafik |
 | `js/texturer/` | Berg-, djungel- och stadstexturer |
 | `js/uppdrag/` | Elituppdragens världsmotor, fiender, artefakter, vapen och soldatgrupp |
-| `js/narstrid/` | Närstriden (14 filer + `arkad_lage.js` och `arkad_roster.js`, som bara arkadläget använder). **`ladda_narstrid.js` är enda stället med laddordningen** |
+| `js/narstrid/` | Närstriden (17 filer + `arkad_lage.js` och `arkad_roster.js`, som bara arkadläget använder). **`ladda_narstrid.js` är enda stället med laddordningen** |
 | `js/lib/` | three.js r128 (lokal kopia, används av arkadläget) |
 | `portraits/`, `assets/`, `maps/` | Bilder: porträtt, kartan `assets/karta1864.jpg` och slagkartorna i `maps/` |
 | `docs/` | Anteckningar om närstriden. `ROSTMANUS_arkad.md` = repliker att spela in för arkadläget |
@@ -37,6 +37,17 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 `elituppdrag.html`, `test_arena.html` och `arkad.html` laddar alla `js/narstrid/ladda_narstrid.js`,
 så det är exakt samma stridskod i spelet och i testarenan.
 Ska en ny stridsfil in: lägg den i listan i `ladda_narstrid.js`.
+
+## Grafiken (december 2026)
+Tre filer laddas sist och ger 3D-striden ett nytt utseende i alla tre sidorna:
+- `elite_melee_3d_figurer.js` – kämparna: riktiga kroppar med ansikten, hår och uniformer efter porträtten,
+  conquistadoren som skelett med morionhjälm, Pombero och Lobizón med päls, ny gore-rekvisita.
+- `elite_melee_3d_miljo.js` – miljön: katakomber med benhus och facklor, pampas i blodröd skymning,
+  ljus med skuggor, blod som lägger sig i pölar, köttbitar, benflisor, blod på kameran,
+  och en kvalitetsregulator som sänker upplösning/skuggor om mobilen inte hinner med.
+- `elite_melee_expertportratt.js` – målade porträtt av Dr. Claude och Prof. Gemini som blinkar och pratar.
+
+Den gamla grafiken finns kvar i koden: tas de tre filerna bort ur `ladda_narstrid.js` ser allt ut som förut.
 
 ## Saknas fortfarande (koden hänvisar dit men filerna är inte uppladdade)
 - Fiendebilder i `portraits/enemies/` och helkroppsbilder i `portraits/*_fullbody/`
