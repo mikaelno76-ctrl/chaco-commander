@@ -136,3 +136,29 @@ Håll replikerna korta och tajta: scenerna går vidare efter ett par sekunder. E
 | Filnamn | Replik |
 |---|---|
 | `acabalo.mp3` | ¡ACÁBALO! |
+
+## Knät (10 nya repliker, december 2026)
+
+Gómez och Villalba sätter knät i skrevet när de sparkar nära en manlig motståndare. Fungerar utmärkt på soldater, Pombero och Lobizón – men inte alls på den odöda conquistadoren, där det inte finns något kvar att träffa. Tills filerna finns läser telefonens röst upp texterna.
+
+*Regi:* Offren piper i **falsett** – högt, tunt, lite andfått. Conquistadoren är oberörd: ett långsamt, förvånat "Hm?". Hjältinnan är mest irriterad på sig själv.
+
+| Filnamn | Vem | Replik |
+|---|---|---|
+| `knae_soldat.mp3` | Soldaten (falsett) | Aaaaj... mamma...! |
+| `knae_pombero.mp3` | El Pombero (falsett) | Aj aj aj! Där hade jag ju tobaken! |
+| `knae_lobizon.mp3` | El Lobizón (ylande i falsett) | Aoooouuuuu... |
+| `knae_hidalgo_hm.mp3` | Conquistadoren | Hm? |
+| `knae_hjaltinna.mp3` | Hjältinnan (Gómez/Villalba) | Aj! Mitt knä! |
+
+Expertkommentarerna (bilden fryser medan de pratar). Samma regi som de andra: Dr. Claude platt och kliniskt nedlåtande, Prof. Gemini djup, belåten akademisk baryton.
+
+| Filnamn | Vem | Replik |
+|---|---|---|
+| `expert_knae_forsta_0.mp3` | Prof. Gemini | Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns. |
+| `expert_knae_conq_0.mp3` | Dr. Claude | Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen. |
+| `expert_knae_conq_1.mp3` | Prof. Gemini | Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä. |
+| `expert_knae_conq_1b.mp3` | Prof. Gemini | Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä. |
+| `expert_knae_conq_2.mp3` | Dr. Claude | Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat. |
+
+(`expert_knae_conq_1` hörs i arkadläget, där man alltid sett pissförsöket innan conquistadorerna. `_1b` är reserven för det stora spelet.)

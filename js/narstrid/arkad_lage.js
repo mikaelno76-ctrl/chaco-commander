@@ -111,7 +111,17 @@
         b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     }
     function held() { return EM._held || (EM._held = { left: false, right: false, block: false }); }
-    function attack(kind) { return function () { if (EM.academicFreezeActive && EM.skipAcademicFreeze) { EM.skipAcademicFreeze(); return; } EM.performAttack && EM.performAttack(kind); }; }
+    // Under en expertkommentar hoppar slagknapparna över den – men inte den första sekunden,
+    // annars försvinner kommentaren direkt för den som hamrar på knapparna mitt i fajten.
+    function attack(kind) {
+        return function () {
+            if (EM.academicFreezeActive && EM.skipAcademicFreeze) {
+                if (performance.now() - (EM._cueStartedAt || 0) > 1100) EM.skipAcademicFreeze();
+                return;
+            }
+            EM.performAttack && EM.performAttack(kind);
+        };
+    }
 
     function bindPad() {
         hold('ark-left', function () { held().left = true; }, function () { held().left = false; });
@@ -214,6 +224,7 @@
     function startaSoldatPiss(S) {
         var offer = S.enemy || {};
         S._arkPiss = true;
+        S._pissSeen = true; // hjältinnan har nu sett med egna ögon att det inte finns något där (används av knä-kommentaren)
         S._pissVictimColor = offer.nation === 'arg' ? '#5f86ad' : '#2f4f26'; // argentinsk ljusblå / brasiliansk grön
         S.gauntlet.stage = 'conquistadors'; S.gauntlet.conquistadorKills = 0; S.gauntlet.takeoverTriggeredForWave = false;
         S.enemy = S.createGauntletEnemy('conquistadors');
@@ -253,6 +264,7 @@
         if (EM.animId) { cancelAnimationFrame(EM.animId); EM.animId = null; }
         A.playing = true;
         EM._arkPiss = false; EM._pissVictimColor = null;
+        EM._pissSeen = false; EM._kneeConqCount = 0; EM._kneeFirstDone = false; EM._pendingCue = null;
         if (R) { R.aktiv = true; R.tyst(); }
         rot.style.animation = 'none'; void rot.offsetWidth; rot.style.animation = '';
         EM.startAmbush(A.heroKey);

@@ -49,6 +49,15 @@ Tre filer laddas sist och ger 3D-striden ett nytt utseende i alla tre sidorna:
 
 Den gamla grafiken finns kvar i koden: tas de tre filerna bort ur `ladda_narstrid.js` ser allt ut som förut.
 
+## Rörelserna (december 2026)
+
+`js/narstrid/elite_melee_rorelse.js` styr hur kämparna rör sig under striden, i både 2D och 3D. Varje anfall är en liten film med nyckelbilder som är låst till stridens faser, så slaget landar exakt när skadan räknas: förväntan (kroppen laddar bakåt), snärt, träffögonblicket fryst vid hitstop, efterföljning och återhämtning. Höften flyttas och sjunker medan fötterna står kvar (benen räknas fram med IK), fötterna tar riktiga steg när man går eller knuffas, och träffarna har egna reaktioner (huvudet knycks bakåt, kroppen viker sig, snurrar runt, lyfts av en uppercut). Mellansekvenserna använder fortfarande de gamla poserna i `elite_melee_animation.js`.
+
+- **Slag-kedja** (tryck igen inom 0,9 s): rak vänster → rallarsving → armbåge (varannan gång i ansiktet, varannan i magen) → uppercut eller skallning.
+- **Spark**: framspark, och tätt efter varandra en rundspark. Står man nära (under ~142 px) blir det ett knä i magen.
+- **Gómez och Villalba** sätter knät i skrevet i stället. Mot den odöda conquistadoren händer ingenting (KLONK), hon slår knät mot bäckenbenet, och Dr. Claude och Prof. Gemini kommenterar (högst tre gånger per omgång).
+- Nya repliker för knät står sist i `docs/ROSTMANUS_arkad.md`.
+
 ## Saknas fortfarande (koden hänvisar dit men filerna är inte uppladdade)
 - Fiendebilder i `portraits/enemies/` och helkroppsbilder i `portraits/*_fullbody/`
   (används bara av de arkiverade gamla närstridsfilerna)

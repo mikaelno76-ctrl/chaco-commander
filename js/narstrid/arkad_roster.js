@@ -80,7 +80,19 @@
         "expert_pombero_autopsy_2": { vem: "gemini", text: "Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña." },
         "expert_pombero_autopsy_3": { vem: "gemini", text: "Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon." },
         "expert_pombero_autopsy_4": { vem: "claude", text: "Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas." },
-        "expert_sake_deal_0": { vem: "gemini", text: "Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin." }
+        "expert_sake_deal_0": { vem: "gemini", text: "Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin." },
+
+        // ── Knät (hjältinnorna Gómez och Villalba sparkar nära en manlig motståndare) ──
+        "knae_soldat": { vem: "soldat", text: "Aaaaj... mamma...!", pitch: 1.9, rate: 1.1 },
+        "knae_pombero": { vem: "pombero", text: "Aj aj aj! Där hade jag ju tobaken!", pitch: 1.5, rate: 1.05 },
+        "knae_lobizon": { vem: "lobizon", text: "Aoooouuuuu...", pitch: 1.9, rate: 0.9 },
+        "knae_hidalgo_hm": { vem: "hidalgo", text: "Hm?" },
+        "knae_hjaltinna": { vem: "hjaltinna", text: "Aj! Mitt knä!" },
+        "expert_knae_forsta_0": { vem: "gemini", text: "Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns." },
+        "expert_knae_conq_0": { vem: "claude", text: "Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen." },
+        "expert_knae_conq_1": { vem: "gemini", text: "Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä." },
+        "expert_knae_conq_1b": { vem: "gemini", text: "Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä." },
+        "expert_knae_conq_2": { vem: "claude", text: "Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat." }
     };
 
     // Talsyntesens röstläge per karaktär (används bara när ingen ljudfil finns)
@@ -93,6 +105,8 @@
         takeda:    { pitch: 0.75, rate: 0.9 },
         gomez:     { pitch: 1.05, rate: 0.98 },
         soldat:    { pitch: 0.5, rate: 0.6 },
+        hjaltinna: { pitch: 1.12, rate: 1.0 },
+        lobizon:   { pitch: 0.3, rate: 0.8 },
         utropare:  { pitch: 0.4, rate: 0.8 }
     };
 
@@ -142,7 +156,7 @@
         var u = new SpeechSynthesisUtterance(r.text.replace(/PIIIP/g, 'piiip'));
         u.lang = 'sv-SE';
         var rost = hittaSvenskRost(); if (rost) u.voice = rost;
-        var l = LAGE[r.vem] || {}; u.pitch = l.pitch || 1; u.rate = l.rate || 1; u.volume = 0.98;
+        var l = LAGE[r.vem] || {}; u.pitch = r.pitch || l.pitch || 1; u.rate = r.rate || l.rate || 1; u.volume = 0.98;
         u.onend = u.onerror = function () { klar(id); };
         origSpeak(u);
     }
@@ -219,6 +233,12 @@
         'Nde mondaha!': null,
         'Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå.': 'gomez_reaktion',
         'Mate, seirei yo. Nihon no Sake ga aru. Kore wo yarou.': 'takeda_sake',
-        'Iporãiterei! Kóva iporãve káñagui!': 'pombero_sake'
+        'Iporãiterei! Kóva iporãve káñagui!': 'pombero_sake',
+        // knät
+        '¡Aaay... mamá!': 'knae_soldat',
+        '¡Ayayay, mi tabaco!': 'knae_pombero',
+        '¡Auuuuu!': 'knae_lobizon',
+        '¿Hm?': 'knae_hidalgo_hm',
+        '¡Ay, mi rodilla!': 'knae_hjaltinna'
     };
 })();

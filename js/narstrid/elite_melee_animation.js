@@ -136,8 +136,10 @@ window.EliteMelee = window.EliteMelee || {};
         const limbCol = isSkel ? '#cbbd98' : null; // conquistadorens ben är ben
 
         ctx.save();
-        ctx.translate(f.x, f.y + P.dy);
-        ctx.scale(dir, 1);
+        // rörelsemodulen (elite_melee_rorelse.js) ger mjukad kropps-x, höftförskjutning (sh) och kroppsvridning (yaw)
+        ctx.translate((P._bx !== undefined ? P._bx : f.x) + (P.sh || 0) * dir, f.y + P.dy);
+        ctx.scale(dir * (P.yaw ? 0.62 + 0.38 * Math.cos(P.yaw) : 1), 1);
+        const twS = P.tw || 0; // bålvridning: bakre axeln kommer fram, främre glider bak
         if (isLobizon) ctx.scale(1.16, 1.1);
 
         const hipY = -150;
@@ -152,7 +154,7 @@ window.EliteMelee = window.EliteMelee || {};
         const shY = -98;
         // bakre arm bakom bålen
         if (!(f.injuries && f.injuries.armSeveredBack)) {
-            const be = seg(ctx, -6, shY + 4, P.bs, UA, 22, 18, torsoTex, bloodCoat * 0.5, true);
+            const be = seg(ctx, -6 + twS * 16, shY + 4, P.bs, UA, 22, 18, torsoTex, bloodCoat * 0.5, true);
             const bh = seg(ctx, be[0], be[1], P.bs + P.be, FA, 18, 14, limbCol || skinCol, bloodCoat * 0.6, true);
             ctx.fillStyle = limbCol || skinCol; ctx.beginPath(); ctx.arc(bh[0], bh[1], 7.5, 0, TAU); ctx.fill();
         }
@@ -221,11 +223,11 @@ window.EliteMelee = window.EliteMelee || {};
         // främre arm (framför bålen) med vapen
         if (!isHero && f.injuries && f.injuries.armSevered && this.drawArmStump) this.drawArmStump(ctx, f, shY, now);
         if (!(!isHero && f.injuries && f.injuries.armSevered)) {
-            const fe = seg(ctx, 10, shY + 4, P.fs, UA, 26, 20, torsoTex, bloodCoat * 0.6);
+            const fe = seg(ctx, 10 - twS * 6, shY + 4, P.fs, UA, 26, 20, torsoTex, bloodCoat * 0.6);
             const fa = P.fs + P.fe;
             const fh = seg(ctx, fe[0], fe[1], fa, FA, 20, 15, limbCol || skinCol, bloodCoat * 0.8);
             // axelskydd / epålett
-            ctx.fillStyle = isSkel ? '#4a5156' : 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(10, shY + 4, 17, 13, 0, Math.PI, 0); ctx.fill();
+            ctx.fillStyle = isSkel ? '#4a5156' : 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(10 - twS * 6, shY + 4, 17, 13, 0, Math.PI, 0); ctx.fill();
             ctx.fillStyle = limbCol || skinCol; ctx.beginPath(); ctx.arc(fh[0], fh[1], 8.5, 0, TAU); ctx.fill();
             ctx.strokeStyle = 'rgba(8,5,3,0.9)'; ctx.lineWidth = 1.4; ctx.stroke();
             if (!isBeast) {

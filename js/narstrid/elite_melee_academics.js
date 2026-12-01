@@ -194,6 +194,38 @@ window.EliteMelee = window.EliteMelee || {};
             } catch (e) {}
         },
 
+        // Startar en expertkommentar direkt (används av scenernas manus och mitt i striden, t.ex. knät mot conquistadoren)
+        startAcademicCue: function (item) {
+            if (!item || !this.academicsEnabled) return false;
+            this.academicFreezeActive = true;
+            this.academicFreezeTimer = item.duration || 6.0;
+            this.activeAcademicCue = item;
+            this._cueStartedAt = performance.now();
+
+            if (this.playTendonSnap) this.playTendonSnap();
+
+            const self = this;
+            try {
+                if ('speechSynthesis' in window && item.voice) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(item.voice);
+                    const isClaude = item.speaker === 'claude';
+                    u.lang = 'sv-SE';
+                    // Dr. Claude: platt, monoton, klinisk röst. Prof. Gemini: djup akademisk baryton.
+                    u.pitch = isClaude ? 0.92 : 0.55;
+                    u.rate = isClaude ? 0.96 : 0.92;
+                    u.volume = 0.98;
+                    u.onend = function () {
+                        self.academicFreezeTimer = Math.min(self.academicFreezeTimer, 0.45);
+                    };
+                    window.speechSynthesis.speak(u);
+                }
+            } catch (e) {}
+
+            if (this.addLog) this.addLog('⏸️ ' + item.title + ' ' + item.text, item.speaker === 'claude' ? '#80deea' : '#ce93d8');
+            return true;
+        },
+
         _checkAcademicTrigger: function (rawDt) {
             if (!this.academicsEnabled) {
                 this.academicFreezeActive = false;
@@ -251,32 +283,7 @@ window.EliteMelee = window.EliteMelee || {};
                 const key = sceneId + '_' + i;
                 if (t >= item.t && !this._triggeredAcademicKeys[key]) {
                     this._triggeredAcademicKeys[key] = true;
-                    this.academicFreezeActive = true;
-                    this.academicFreezeTimer = item.duration || 6.0;
-                    this.activeAcademicCue = item;
-
-                    if (this.playTendonSnap) this.playTendonSnap();
-
-                    const self = this;
-                    try {
-                        if ('speechSynthesis' in window && item.voice) {
-                            window.speechSynthesis.cancel();
-                            const u = new SpeechSynthesisUtterance(item.voice);
-                            const isClaude = item.speaker === 'claude';
-                            u.lang = 'sv-SE';
-                            // Dr. Claude: platt, monoton, klinisk röst. Prof. Gemini: djup akademisk baryton.
-                            u.pitch = isClaude ? 0.92 : 0.55;
-                            u.rate = isClaude ? 0.96 : 0.92;
-                            u.volume = 0.98;
-                            u.onend = function () {
-                                self.academicFreezeTimer = Math.min(self.academicFreezeTimer, 0.45);
-                            };
-                            window.speechSynthesis.speak(u);
-                        }
-                    } catch (e) {}
-
-                    this.addLog('⏸️ ' + item.title + ' ' + item.text, item.speaker === 'claude' ? '#80deea' : '#ce93d8');
-                    return true;
+                    return this.startAcademicCue(item);
                 }
             }
             return false;

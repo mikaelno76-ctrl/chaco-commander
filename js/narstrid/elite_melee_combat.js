@@ -30,6 +30,66 @@ window.EliteMelee = window.EliteMelee || {};
         furia:   { startup: 0.20, active: 0.10, recovery: 0.42, dmg: 32, range: 195, rage: 0,  blockable: false, knock: 46, stun: 0.6,  name: 'Golpe de Furia' }
     };
 
+    // ───────── Kombinationer ─────────
+    // Trycker man SLAG igen inom 0,9 s kommer nästa rörelse i kedjan (sedan börjar den om).
+    // react = hur offret reagerar (huvudet knycks bakåt, viker sig om magen, snurrar runt ...)
+    // lunge = hjälten tar ett kort kliv framåt under uppladdningen så närkampsrörelser når fram.
+    const PUNCH_CHAIN = {
+        jab:      { startup: 0.06, active: 0.07, recovery: 0.15, dmg: 8,  range: 168, rage: 5,  blockable: true, knock: 10, stun: 0.24, name: 'Rak vänster', react: 'head' },
+        haymaker: { startup: 0.17, active: 0.09, recovery: 0.27, dmg: 13, range: 178, rage: 8,  blockable: true, knock: 26, stun: 0.38, name: 'Rallarsving', react: 'spin', lunge: 26 },
+        elbow:    { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.32, name: 'Armbåge', react: 'head', lunge: 46 },
+        elbowLow: { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.36, name: 'Armbåge i magen', react: 'body', lunge: 46 },
+        uppercut: { startup: 0.12, active: 0.08, recovery: 0.29, dmg: 15, range: 166, rage: 9,  blockable: true, knock: 22, stun: 0.45, name: 'Uppercut', react: 'up', lunge: 22 },
+        headbutt: { startup: 0.13, active: 0.07, recovery: 0.27, dmg: 14, range: 150, rage: 9,  blockable: true, knock: 18, stun: 0.48, name: 'Skallning', react: 'head', lunge: 46 }
+    };
+    const KICK_CHAIN = {
+        frontkick:  { startup: 0.12, active: 0.09, recovery: 0.26, dmg: 12, range: 198, rage: 8,  blockable: true, knock: 30, stun: 0.32, name: 'Framspark', react: 'body' },
+        roundhouse: { startup: 0.17, active: 0.10, recovery: 0.31, dmg: 16, range: 206, rage: 9,  blockable: true, knock: 26, stun: 0.42, name: 'Rundspark', react: 'spin' },
+        knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: 'Knä i magen', react: 'body', lunge: 30 },
+        knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: 'Knä i skrevet', react: 'groin', lunge: 30 }
+    };
+    Object.keys(PUNCH_CHAIN).forEach(k => { PUNCH_CHAIN[k].v = k; });
+    HERO_MOVES.grapple.react = 'spin'; HERO_MOVES.furia.react = 'up';
+    EM._CHAINS = { PUNCH_CHAIN, KICK_CHAIN, HERO_MOVES };
+    Object.keys(KICK_CHAIN).forEach(k => { KICK_CHAIN[k].v = k; });
+    const FEMALE_HEROES = { gomez: true, villalba: true };
+    const CLOSE_RANGE = 142; // närmare än så blir sparken ett knä (fienden står normalt ~155 px bort, så man får kliva in)
+
+    // Fiendernas varianter (väljs slumpvis när de laddar)
+    const ENEMY_VARIANTS = {
+        assassin: { punch: ['thrust', 'slash'], kick: ['frontkick', 'roundhouse'] },
+        gaucho:   { punch: ['thrust', 'slash'], kick: ['frontkick', 'roundhouse'] },
+        skeleton: { punch: ['rapier', 'overhead'], kick: ['frontkick'] },
+        pombero:  { punch: ['claw'], kick: ['pounce'] },
+        lobizon:  { punch: ['claw'], kick: ['pounce'] }
+    };
+    const ENEMY_REACT = { thrust: 'head', slash: 'spin', frontkick: 'body', roundhouse: 'spin', rapier: 'body', overhead: 'head', claw: 'spin', pounce: 'body' };
+
+    // Expertkommentarer när en hjältinna sätter knät i en conquistador (det finns inget där)
+    const KNEE_CONQ_CUES = [
+        { speaker: 'claude', duration: 7.0,
+          title: '🩺 ÖVERLÄKARE DR. CLAUDE (Urologi, retroaktivt):',
+          text: '«Anatomiskt sett ett helt korrekt sikte. Tyvärr upphörde målorganet att existera omkring år 1590. Kvar finns ett bäcken, en pösbyxa och en mal. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.»',
+          voice: 'Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen.' },
+        { speaker: 'gemini', duration: 7.0,
+          title: '🧠 PROF. GEMINI (Kastrationsteori):',
+          text: '«Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip II:s regering. Det är som att sparka på ett minnesmärke. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.»',
+          voice: 'Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä.' }
+    ];
+    // Har man redan sett pissförsöket (arkadläget visar det alltid före conquistadorerna) byter Gemini replik
+    const KNEE_CONQ_CUE_PISS = { speaker: 'gemini', duration: 7.0,
+        title: '🧠 PROF. GEMINI (Inlärningspsykologi):',
+        text: '«Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan – och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä.»',
+        voice: 'Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä.' };
+    KNEE_CONQ_CUES.push({ speaker: 'claude', duration: 6.5,
+        title: '🩺 ÖVERLÄKARE DR. CLAUDE (Forskningsetik):',
+        text: '«Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.»',
+        voice: 'Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat.' });
+    const KNEE_FIRST_CUE = { speaker: 'gemini', duration: 6.5,
+        title: '🧠 PROF. GEMINI (Patriarkatets sårbarhet):',
+        text: '«Frys bilden! Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera knäskålens bana: ett precisionsinstrument. Och notera hans ansikte: ett barn som just fått veta att jultomten inte finns.»',
+        voice: 'Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns.' };
+
     // ───────── Fiendetyper ─────────
     // speed = gånghastighet, cd = vila mellan anfall, block = chans att parera ditt slag
     const ENEMY_STATS = {
@@ -79,6 +139,28 @@ window.EliteMelee = window.EliteMelee || {};
         },
         playWhoosh: function () {
             if (this._noiseBurst) this._noiseBurst(0.16, 'bandpass', 500, 2600, 0.16);
+        },
+        // Ihåligt "klonk" (knä mot bäckenben, skallning)
+        playHollowKnock: function (wood) {
+            this.initAudio(); if (!this.audioCtx) return;
+            const ac = this.audioCtx, now = ac.currentTime;
+            [wood ? 180 : 140, wood ? 420 : 310].forEach((f0, i) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = i ? 'triangle' : 'sine';
+                o.frequency.setValueAtTime(f0, now); o.frequency.exponentialRampToValueAtTime(f0 * 0.55, now + 0.18);
+                g.gain.setValueAtTime(i ? 0.18 : 0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + (i ? 0.12 : 0.3));
+                o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.32);
+            });
+        },
+        // Pipande falsett (knä i skrevet på en levande man)
+        playSqueak: function () {
+            this.initAudio(); if (!this.audioCtx) return;
+            const ac = this.audioCtx, now = ac.currentTime;
+            const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(700, now); o.frequency.exponentialRampToValueAtTime(2300, now + 0.35); o.frequency.exponentialRampToValueAtTime(1500, now + 0.9);
+            lfo.frequency.value = 22; lg.gain.value = 60; lfo.connect(lg); lg.connect(o.frequency);
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.16, now + 0.05); g.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+            o.connect(g); g.connect(ac.destination); o.start(now); lfo.start(now); o.stop(now + 1.0); lfo.stop(now + 1.0);
         },
 
         // ───────────────────────── FLYTANDE TEXT ─────────────────────────
@@ -152,9 +234,31 @@ window.EliteMelee = window.EliteMelee || {};
                     return;
                 }
             }
-            const move = HERO_MOVES[type];
+            let move = HERO_MOVES[type];
             if (!move) return;
-            hero.atk = { type, move, phase: 'startup', t: move.startup, landed: false };
+            // Kedjor: slag och sparkar varierar beroende på hur snabbt man trycker och hur nära man står
+            const nowMs = performance.now();
+            if (type === 'punch') {
+                const quick = nowMs - (hero._lastPunchAt || -9999) < 900;
+                hero._punchIdx = quick ? ((hero._punchIdx || 0) + 1) % 4 : 0;
+                hero._lastPunchAt = nowMs;
+                const i = hero._punchIdx;
+                if (i === 0) move = PUNCH_CHAIN.jab;
+                else if (i === 1) move = PUNCH_CHAIN.haymaker;
+                else if (i === 2) { hero._elbowLow = !hero._elbowLow; move = hero._elbowLow ? PUNCH_CHAIN.elbowLow : PUNCH_CHAIN.elbow; }
+                else { hero._fourth = !hero._fourth; move = hero._fourth ? PUNCH_CHAIN.uppercut : PUNCH_CHAIN.headbutt; }
+            } else if (type === 'kick') {
+                const dist = enemy.x - hero.x;
+                if (dist <= CLOSE_RANGE) move = FEMALE_HEROES[hero.key] ? KICK_CHAIN.knee_groin : KICK_CHAIN.knee;
+                else {
+                    const quick = nowMs - (hero._lastKickAt || -9999) < 1000;
+                    hero._kickIdx = quick ? ((hero._kickIdx || 0) + 1) % 2 : 0;
+                    move = hero._kickIdx ? KICK_CHAIN.roundhouse : KICK_CHAIN.frontkick;
+                }
+                hero._lastKickAt = nowMs;
+            }
+            hero.atk = { type, move, variant: move.v || type, phase: 'startup', t: move.startup, landed: false, lungeLeft: move.lunge || 0 };
+            if (move.v === 'haymaker' || move.v === 'roundhouse') this.playWhoosh();
             if (type === 'furia') {
                 hero.rage = 0;
                 this.cinemaBanner = '🔥 ¡GOLPE DE FURIA!';
@@ -169,6 +273,30 @@ window.EliteMelee = window.EliteMelee || {};
             const dist = e.x - hero.x;
             if (dist > move.range) { this.addFloat(hero.x + 60, hero.y - 250, 'miss', '#9e9e9e', 15); return; }
 
+            // ── Knä i skrevet på en conquistador: det finns ingenting där ──
+            if (move.v === 'knee_groin' && e.type === 'skeleton') {
+                atk.landed = true; this.comboHits = 0;
+                e._react = { kind: 'nothing', at: performance.now() };
+                hero.hp = Math.max(1, hero.hp - 3); hero.stun = 0.55; hero.atk = null; hero.buffer = null;
+                hero._react = { kind: 'kneeOuch', at: performance.now() };
+                this.playHollowKnock(); this.hitStop = 0.07; this.camShake = Math.max(this.camShake, 3);
+                this.addFloat(e.x - 25, e.y - 190, 'KLONK', '#d7ccc8', 26);
+                this.addFloat(e.x + 70, e.y - 250, '...ingenting där', '#b0bec5', 16);
+                this.addFloat(hero.x - 60, hero.y - 320, 'AJ, KNÄT!', '#ffab91', 18);
+                this.speakLine && this.speakLine('¿Hm?', 'es-ES', 0.3, 0.7);
+                setTimeout(() => { this.speakLine && this.speakLine('¡Ay, mi rodilla!', 'es-ES', 1.4, 1.05); }, 350);
+                // conquistadoren blir stående och tittar ner en stund (han vet inte riktigt vad som hände)
+                const ai0 = this._ensureAI(e); ai0.state = 'idle'; ai0.cd = Math.max(ai0.cd || 0, 1.4); ai0.variant = null;
+                this._kneeConqCount = (this._kneeConqCount || 0) + 1;
+                const n = this._kneeConqCount;
+                if (n <= KNEE_CONQ_CUES.length) {
+                    const cue = (n === 2 && this._pissSeen) ? KNEE_CONQ_CUE_PISS : KNEE_CONQ_CUES[n - 1];
+                    this._pendingCue = { cue, t: 0.55 };
+                }
+                this.updateTopBars();
+                return;
+            }
+
             const st = statsFor(e);
             const ai = this._ensureAI(e);
             const isLastSoldier = (this.gauntlet.stage === 'soldiers' && this.gauntlet.soldierKills === this.gauntlet.soldierTarget - 1);
@@ -179,6 +307,7 @@ window.EliteMelee = window.EliteMelee || {};
             const blockChance = ai.wake > 0 ? Math.min(0.7, st.block * 2.6) : st.block;
             if (move.blockable && ai.state === 'idle' && Math.random() < blockChance) {
                 ai.state = 'block'; ai.t = 0.35;
+                e._react = { kind: 'blocked', at: performance.now() };
                 const chip = Math.max(1, Math.round(move.dmg * 0.15));
                 e.hp = Math.max(1, e.hp - chip);
                 e.x += 12;
@@ -206,7 +335,20 @@ window.EliteMelee = window.EliteMelee || {};
 
             const dmg = Math.round(move.dmg * mult);
             e.hp = Math.max(0, e.hp - dmg);
-            if (!armored) { e.stun = move.stun * (heavy ? 0.6 : 1); ai.state = 'stun'; }
+            const groin = move.v === 'knee_groin';
+            if (!armored || groin) { e.stun = move.stun * (heavy && !groin ? 0.6 : 1); ai.state = 'stun'; }
+            e._react = { kind: armored && !groin ? 'blocked' : (move.react || (atk.type === 'kick' ? 'body' : 'head')), at: performance.now(), v: move.v };
+            if (groin) {
+                const cry = e.type === 'pombero' ? ['¡MI TABACO!', '¡Ayayay, mi tabaco!'] : (e.type === 'lobizon' ? ['¡AUUUUU!', '¡Auuuuu!'] : ['¡AY, MAMÁ!', '¡Aaay... mamá!']);
+                this.addFloat(e.x - 20, e.y - 330, cry[0], '#f48fb1', 26);
+                this.playSqueak();
+                this.slowMoTimer = 0.45; this.slowMoFactor = 0.35;   // låt ögonblicket sjunka in
+                setTimeout(() => { this.speakLine && this.speakLine(cry[1], 'es-ES', 2.0, 1.15); }, 120);
+                if (!this._kneeFirstDone && e.type !== 'skeleton') { this._kneeFirstDone = true; this._pendingCue = { cue: KNEE_FIRST_CUE, t: 0.32 }; }
+            } else if (move.v && move.v !== 'jab' && move.v !== 'frontkick') {
+                this.addFloat(e.x - 40, e.y - 345, move.name.toUpperCase() + '!', '#ffcc80', 17);
+            }
+            if (move.v === 'headbutt') this.playHollowKnock(true);
             e.hitFlash = 0.14;
             e.x += move.knock;
             if (e.injuries) e.injuries.bloodCoat = Math.min(0.9, (e.injuries.bloodCoat || 0) + 0.035);
@@ -246,6 +388,7 @@ window.EliteMelee = window.EliteMelee || {};
                 this.comboHits = 0;
                 e.stun = 0; ai.state = 'idle'; ai.cd = 0.15; ai.wake = 0.7;
                 hero.atk = null; hero.buffer = null; hero.stun = 0.3; hero.x -= 46;
+                hero._react = { kind: 'shove', at: performance.now() };
                 this.camShake = Math.max(this.camShake, 8);
                 this.addFloat(e.x - 20, e.y - 290, 'SLITER SIG LOSS!', '#ff8a65', 18);
             }
@@ -276,8 +419,11 @@ window.EliteMelee = window.EliteMelee || {};
                     else if (dist < MIN_GAP + 18) e.x += st.speed * 0.4 * dt;    // ta ett halvt steg bakåt
                     if (ai.cd <= 0 && dist <= kr) {
                         ai.moveKey = (dist > pr || Math.random() < 0.38) ? 'kick' : 'punch';
+                        const vars = (ENEMY_VARIANTS[e.subType === 'gaucho' ? 'gaucho' : e.type] || ENEMY_VARIANTS.assassin)[ai.moveKey];
+                        ai.variant = vars[(Math.random() * vars.length) | 0];
                         ai.state = 'windup';
                         ai.t = st.moves[ai.moveKey].startup * armMult;
+                        ai.dur = ai.t;
                         this.playWhoosh();
                     }
                     break;
@@ -288,6 +434,7 @@ window.EliteMelee = window.EliteMelee || {};
                         ai.state = 'active';
                         const mv = st.moves[ai.moveKey];
                         ai.t = mv.active + mv.recovery * armMult;
+                        ai.dur = ai.t; ai.act = mv.active;
                         this._resolveEnemyHit(e, mv);
                     }
                     break;
@@ -313,7 +460,9 @@ window.EliteMelee = window.EliteMelee || {};
                 hero.rage = clamp((hero.rage || 0) + 4, 0, 100);
                 this.playBlockClang(); this.camShake = Math.max(this.camShake, 4);
                 this.addFloat(hero.x + 20, hero.y - 270, 'BLOCK', '#80deea', 18);
+                hero._react = { kind: 'blocked', at: performance.now() };
             } else {
+                hero._react = { kind: ENEMY_REACT[(e.ai && e.ai.variant) || ''] || 'head', at: performance.now() };
                 if (hero.atk && hero.atk.phase === 'startup') { dmg *= 1.25; this.addFloat(hero.x, hero.y - 300, 'KONTRAD!', '#ff8a80', 18); }
                 dmg = Math.round(dmg);
                 hero.hp = Math.max(0, hero.hp - dmg);
@@ -471,6 +620,12 @@ window.EliteMelee = window.EliteMelee || {};
 
             if (hero.atk) {
                 const a = hero.atk;
+                // närkampsrörelser kliver fram mot fienden under uppladdningen
+                if (a.phase === 'startup' && a.lungeLeft > 0) {
+                    const gap = e.x - hero.x - Math.max(MIN_GAP + 4, a.move.range - 30);
+                    const step = Math.min(a.lungeLeft, Math.max(0, gap), a.move.lunge * dt / Math.max(0.05, a.move.startup) * 1.1);
+                    hero.x += step; a.lungeLeft -= Math.max(step, a.move.lunge * dt / Math.max(0.05, a.move.startup));
+                }
                 a.t -= dt;
                 if (a.t <= 0) {
                     if (a.phase === 'startup') {
@@ -493,6 +648,11 @@ window.EliteMelee = window.EliteMelee || {};
                 const b = hero.buffer;
                 if (b.age > 0.25) hero.buffer = null;
                 else if (!hero.atk || (hero.atk.landed && hero.atk.phase !== 'startup')) { hero.buffer = null; this.performAttack(b.type); }
+            }
+
+            if (this._pendingCue) {
+                this._pendingCue.t -= dt;
+                if (this._pendingCue.t <= 0) { const c = this._pendingCue.cue; this._pendingCue = null; if (this.startAcademicCue) this.startAcademicCue(c); return; }
             }
 
             this._updateEnemyAI(dt);
