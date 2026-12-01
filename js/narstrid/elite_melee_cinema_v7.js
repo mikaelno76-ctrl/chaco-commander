@@ -623,7 +623,7 @@ window.EliteMelee = window.EliteMelee || {};
             { t: 41.0, run: () => {
                 S.pomberoHeroReact = true;
                 const hKey = S.hero ? S.hero.key : 'bloom';
-                if (hKey === 'gomez' || hKey === 'villalba') S.speakLine && S.speakLine('Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå.', 'sv-SE', 1.05, 0.95);
+                if (hKey === 'gomez' || hKey === 'villalba') S.speakLine && S.speakLine('Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo.', 'es-ES', 1.05, 0.95);
             } },
             { t: 44.0, run: () => {
                 S.pomberoHeroReact = false; S.pomberoLine = 20; ps().held = 'flask'; ps().heldT = 0; ps().holdFor = 99; ps().triumph = 0;

@@ -56,6 +56,9 @@
         '#ark-skip{bottom:16px;display:none;background:rgba(90,30,130,.75)!important;}',
         // under expertfrysningen: spelknapparna tonas ned (varje tryck hoppar ändå vidare) och hoppa-knappen flyttas upp
         '#ark-pad.frys button:not(#ark-skip){opacity:.12;}',
+        '#ark-pad.scen button#ark-left,#ark-pad.scen button#ark-right,#ark-pad.scen button#ark-block,#ark-pad.scen button#ark-punch,#ark-pad.scen button#ark-kick,#ark-pad.scen button#ark-grab,#ark-pad.scen button#ark-x{opacity:0;pointer-events:none;transition:opacity .25s;}',
+        // i de målade scenerna ligger expertrutan överst – då hamnar hoppa-knappen nederst
+        '#ark-pad.frys.topp #ark-skip{top:auto;bottom:16px;}',
         '#ark-pad.frys #ark-skip{top:50px;bottom:auto;}',
         '#ark-again{bottom:46%;display:none;background:rgba(150,25,20,.85)!important;font-size:18px!important;padding:14px 26px;}',
         '#ark-back{bottom:calc(46% - 64px);display:none;}',
@@ -156,9 +159,12 @@
         // livsmätarna behövs inte under mellansekvenserna (filmernas rubriker ligger där)
         const scen = !(EM.phase === 'fighting' || EM.phase === 'dizzy' || EM.phase === 'over');
         hud.classList.toggle('scen', scen);
+        pad.classList.toggle('scen', scen);                        // stridsknapparna behövs inte i filmerna – där står undertexten
+        document.body.classList.toggle('ark-strid', !scen);
         var over = EM.phase === 'over' && !EM._arkWon;
         show('ark-skip', !!EM.academicFreezeActive && !over);
         pad.classList.toggle('frys', !!EM.academicFreezeActive && !over);
+        pad.classList.toggle('topp', (EM.phase === 'takeover_anim' && EM.usurper && EM.usurper.stage === 'pombero_cana_autopsy') || EM.phase === 'enemy_fatality_anim');
         show('ark-again', over);
         show('ark-back', over);
         var x = document.getElementById('ark-x');
@@ -166,16 +172,16 @@
     }
     requestAnimationFrame(tick);
 
-    // ---------- Svenska röster ----------
+    // ---------- Röster och undertexter ----------
     // Undertexterna i de målade scenerna byter rad via EM.pomberoLine och EM._mier.line.
-    // Vi lyssnar på bytena och spelar motsvarande svenska replik (ljudfil eller talsyntes).
+    // Vi lyssnar på bytena och spelar motsvarande replik (spanska/guaraní) med stor svensk undertext.
     var R = window.ArkadRoster;
     var senast = { pomb: null, mier: null };
     function rosterTick() {
         if (!R) return;
         var u = EM.usurper;
         var pomb = (u && u.stage === 'pombero_cana_autopsy') ? (EM.pomberoLine || 0) : null;
-        if (pomb !== null && pomb !== senast.pomb) R.sag('pombero_' + (pomb < 10 ? '0' : '') + pomb);
+        if (pomb !== null && pomb !== senast.pomb && R.pombId(pomb)) R.sag(R.pombId(pomb));
         senast.pomb = pomb;
         var mier = (EM.phase === 'enemy_fatality_anim' && EM.enemyFatalityStage !== 'gut_rip' && EM._mier) ? EM._mier.line : null;
         // (rad 0 återkommer mitt i scenen som tom undertext – den ska bara sägas en gång)
@@ -195,6 +201,12 @@
             var id = R.SPEAK_MAP[text];
             if (id) R.sag(id);
         };
+    }
+
+    // De målade scenernas egna undertexter (små, tre språk) ersätts av den stora svenska undertexten
+    if (EM._cine && EM._cine.FX && EM._cine.FX.subtitles) {
+        var origSub = EM._cine.FX.subtitles;
+        EM._cine.FX.subtitles = function () { if (A.playing && R) return; return origSub.apply(this, arguments); };
     }
 
     // Röstfilerna är längre än scenernas tidslinjer. Medan en karaktär fortfarande pratar
@@ -265,6 +277,7 @@
         A.playing = true;
         EM._arkPiss = false; EM._pissVictimColor = null;
         EM._pissSeen = false; EM._kneeConqCount = 0; EM._kneeFirstDone = false; EM._pendingCue = null;
+        EM._villa = null; EM.pomberoDuration = 60;
         if (R) { R.aktiv = true; R.tyst(); }
         rot.style.animation = 'none'; void rot.offsetWidth; rot.style.animation = '';
         EM.startAmbush(A.heroKey);

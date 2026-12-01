@@ -175,6 +175,17 @@ window.EliteMelee = window.EliteMelee || {};
             [2.5, { fs: 0.7, fe: 1.2, bs: 0.6, be: 1.5, lean: 0.25, dy: 20, sh: 16 }, 'io']
         ],
 
+        // Villalbas flygande knä (efter nobben): ner på huk, språng, knät före – och landa tungt
+        leap: [
+            [0.18, { dy: 32, lean: 0.36, fs: 0.2, fe: 1.4, bs: -0.5, be: 1.0, head: 0.25, sh: -6 }, 'out'],
+            [0.34, { air: 1, dy: -34, lean: 0.08, fs: 1.2, fe: 1.2, bs: 0.8, be: 1.6, fh: 1.3, fk: -2.2, bh: -0.4, bk: -1.2, head: 0.0, sh: 2 }, 'out'],
+            [0.75, { air: 1, dy: -48, lean: 0.04, fs: 1.6, fe: 0.5, bs: 1.3, be: 0.8, fh: 1.5, fk: -2.3, bh: -0.5, bk: -1.4, head: -0.1, sh: 8 }, 'io'],
+            [1.0, { air: 1, dy: -26, lean: 0.25, fs: 1.3, fe: 1.0, bs: 1.2, be: 1.1, fh: 1.78, fk: -2.4, bh: -0.3, bk: -1.0, head: 0.15, sh: 22 }, 'in'],
+            [1.7, { air: 1, dy: -6, lean: 0.22, fs: 1.0, fe: 1.3, bs: 0.9, be: 1.4, fh: 1.2, fk: -1.8, bh: 0.1, bk: -0.9, sh: 18 }, 'in'],
+            [2.1, { air: 0, dy: 34, lean: 0.3, sh: 10, fs: 0.6, fe: 1.8, bs: 0.7, be: 1.9 }, 'in'],
+            [2.7, { dy: 14, lean: 0.12, sh: 4 }, 'io']
+        ],
+
         // ── Soldaterna ──
         thrust: [   // stick med bajonett/sabel: dra tillbaka till höften, håll kvar (synlig varning!), stöt
             [0.35, { fs: -0.3, fe: 1.9, tw: -0.45, lean: -0.12, dy: 16, sh: -8, head: 0.1 }, 'out'],
@@ -323,9 +334,11 @@ window.EliteMelee = window.EliteMelee || {};
     }
 
     // Fötterna står på riktiga platser i världen och tar steg när kroppen kommit för långt ifrån dem
-    function updateFeet(a, st, dir, dtS, inAction, Pik) {
+    function updateFeet(a, st, dir, dtS, inAction, Pik, air) {
         const stance = STANCE[st.type];
         const des = [a.bx + dir * stance[0], a.bx + dir * stance[1]];
+        // i luften följer fötterna med kroppen – de landar under den i stället för att kliva ikapp efteråt
+        if (air) { for (let i = 0; i < 2; i++) { a.feet[i].x = des[i]; a.feet[i].step = null; a.feet[i].lift = 0; } a.stepBob = 0; return; }
         let stepping = -1;
         for (let i = 0; i < 2; i++) {
             const ft = a.feet[i];
@@ -608,7 +621,7 @@ window.EliteMelee = window.EliteMelee || {};
         }
 
         // ── fötter och ben ──
-        updateFeet(a, st, dir, dtS, !!a.act, Pik);
+        updateFeet(a, st, dir, dtS, !!a.act, Pik, P.air > 0.5);
         const space3d = EMs._poseSpace === '3d';
         solveLegs(a, P, Pik, dir, EMs._poseK || 1, space3d ? 0 : 12, space3d ? 0 : -10);
 

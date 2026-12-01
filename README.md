@@ -58,6 +58,12 @@ Den gamla grafiken finns kvar i koden: tas de tre filerna bort ur `ladda_narstri
 - **Gómez och Villalba** sätter knät i skrevet i stället. Mot den odöda conquistadoren händer ingenting (KLONK), hon slår knät mot bäckenbenet, och Dr. Claude och Prof. Gemini kommenterar (högst tre gånger per omgång).
 - Nya repliker för knät står sist i `docs/ROSTMANUS_arkad.md`.
 
+## Röster och undertexter i arkaden (december 2026)
+
+Karaktärerna pratar **spanska** (paraguayanskt *vos*), **El Pombero guaraní** och **Sensei Takeda japanska**. Allt de säger visas som stor, osensurerad svensk undertext längst ned (`js/narstrid/arkad_roster.js`). Dr. Claude och Prof. Gemini pratar svenska i sin egen ruta. Tills det finns inspelningar läser telefonens talsyntes upp replikerna; manuset med filnamn finns i `docs/ROSTMANUS_arkad.md`. De gamla svenska karaktärsinspelningarna ligger i `ljud/roster/svenska_karaktarer/`.
+
+**Villalba och El Pombero** (`js/narstrid/elite_melee_villalba.js`): spelar man Villalba får Pombero-scenen ett eget slut. Hon drabbas av en oemotståndlig åtrå och bekänner den i fyra repliker med mörk baryton, han ber henne hjälpa till att leta efter spriten i stället, Prof. Gemini är tacksam för nobben, och striden börjar med att hon flyger på honom med ett flygande knä. Gómez och de manliga hjältarna får scenen som förut.
+
 ## Saknas fortfarande (koden hänvisar dit men filerna är inte uppladdade)
 - Fiendebilder i `portraits/enemies/` och helkroppsbilder i `portraits/*_fullbody/`
   (används bara av de arkiverade gamla närstridsfilerna)

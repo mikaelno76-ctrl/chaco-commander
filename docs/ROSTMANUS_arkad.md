@@ -1,164 +1,114 @@
-# Röstmanus – arkadläget (Sangre, Barro y Caña)
+# Röstmanus – arkadläget (spanska, guaraní och japanska med svensk undertext)
 
-Här är alla repliker som arkadläget pratar. Läs in dem i en text-till-tal-tjänst (till exempel ElevenLabs eller ChatGPT:s röstfunktion) och spara **en ljudfil per replik**.
+Sedan december 2026 pratar alla karaktärer i arkaden **spanska** – utom **El Pombero**, som förstås pratar **guaraní**, och **Sensei Takeda**, som pratar **japanska**. Allt de säger visas som stor **svensk undertext, helt osensurerad**. Experterna Dr. Claude och Prof. Gemini pratar fortfarande svenska (deras ruta är redan text).
 
-## Så gör du
+Tills det finns inspelningar läser telefonens egen talsyntes upp replikerna på rätt språk, så spelet funkar redan nu. Vill du spela in med en riktig röstmotor gäller:
 
-1. Välj en röst per karaktär (regin står under varje rubrik) och håll dig till den.
-2. Mata in texten i kolumnen *Replik* – en rad i taget.
-3. Spara filen som **mp3** och döp den **exakt** till filnamnet i första kolumnen, till exempel `pombero_03.mp3`.
-4. Lägg alla filer i mappen `ljud/roster/` (eller skicka dem till Claude, så lägger han in dem).
-5. Skriv in filernas id i listan `INSPELADE` överst i `js/narstrid/arkad_roster.js`.
+- **En fil per replik**, namnet står i första kolumnen (`.mp3`). Lägg filerna i `ljud/roster/` (eller skicka en zip, så lägger jag in dem).
+- **Spanska:** välj gärna en latinamerikansk röst – den ligger närmast Paraguay. Replikerna använder paraguayanskt *vos* ("vos me pedís", "vení acá").
+- **Guaraní:** de flesta röstmotorer saknar guaraní. En spansk röst som läser texten rakt av låter bra – stavningen uttalas nästan som spanska (`y` är ett dovt i, `ñ` som på spanska, `'` är ett litet stopp). Replikerna är skrivna på *jopara*, vardagsguaraní med spanska lånord som man pratar på landsbygden i Paraguay. Känner du någon paraguayan är det värt att låta dem läsa igenom.
+- **Japanska:** Takedas replik står med japanska tecken för en japansk röst, och med latinska bokstäver inom parentes.
+- Undertexterna i tabellerna är bara till för dig – de visas automatiskt i spelet.
+- De gamla svenska karaktärsinspelningarna ligger kvar i `ljud/roster/svenska_karaktarer/` om du någon gång vill ha dem tillbaka.
 
-**PIIIP** = svordomen är bortpipad. Låt rösten säga "piiip" – eller lägg in ett riktigt pip-ljud om tjänsten klarar det.
+## El Pombero (guaraní) – 24 repliker
 
-Saknas en fil läser telefonens inbyggda röst upp texten i stället, så spelet fungerar hela tiden. Du kan alltså spela in i omgångar – börja gärna med **El Pombero** och **pissscenen** (`mierda_*`), de syns mest.
+*Regi:* skrovlig, slemmig, berusad skogsdemon med cigarr i mungipan. Svär som en borstbindare men njuter av sitt arbete. `pombero_16` är ett brev på spanska som han läser högt – och snyftar. `knae_pombero` i falsett. `pombero_nobb` är helt torr och oberörd, som om hon frågat vad klockan är.
 
-Håll replikerna korta och tajta: scenerna går vidare efter ett par sekunder. Expertkommentarerna får vara längre – bilden fryser medan de pratar.
-
-## El Pombero (22 repliker)
-
-*Regi:* Paraguayansk skogsdemon, gammal och hes, cigarr i mungipan. Njuter av varje sekund, fnissar elakt, svär som en borstbindare. Blir sentimental av kärleksbrevet och vansinnig när flaskan är tom.
-
-| Filnamn | Replik |
-|---|---|
-| `pombero_00.mp3` | Vad i PIIIP är det här?! Var fan är mitt brännvin, din tjuv?! |
-| `pombero_01.mp3` | Din mors PIIIP! Ingenting i den här grisskallen! |
-| `pombero_02.mp3` | Knack, knack... Tommare än skallen på en politiker, din djävulsavföda! |
-| `pombero_03.mp3` | He, he, he... din lilla PIIIP. Du gömde flaskan bra. Men jag har hela natten på mig... |
-| `pombero_04.mp3` | Ett revben... Dra åt PIIIP! Torrare än en mumies röv här inne! |
-| `pombero_05.mp3` | Ingen brådska. En bra obduktion ska avnjutas med svarttobak. |
-| `pombero_06.mp3` | Två... Var fan stoppade du min Caña, din utländska PIIIP?! |
-| `pombero_07.mp3` | Tre... Klorna blir trötta. Men min strupe är torrare än Chaco-öknen! |
-| `pombero_08.mp3` | Så vackert det krasar... Nu ska vi se vad som ruttnar här inne... |
-| `pombero_09.mp3` | Fyra... Ruttnande PIIIP! Fortfarande inte en droppe! |
-| `pombero_10.mp3` | I levern? I tarmarna? Usch! Rena håriga PIIIP. Men jag letar vidare! |
-| `pombero_11.mp3` | Fem. Det sista... INGENTING?! Din tusenfaldiga PIIIP! |
-| `pombero_12.mp3` | ...Inte en förbannad droppe. Allt detta slit. Helt i onödan. |
-| `pombero_13.mp3` | Skit ner dig, tjuv! Nu får DU betala. Med ditt blod! |
-| `pombero_14.mp3` | Buuuuuuuuh... Det ekar. Helt tomt där inne. |
-| `pombero_15.mp3` | En sked? Vem i helvete tar med sig en sked i graven? |
-| `pombero_16.mp3` | ”Min älskade Isabel. Jag kommer hem rik före sommaren.” ...snyft. |
-| `pombero_17.mp3` | Du kom aldrig hem, va? Fyrahundra år lång sommar, din stackare. |
-| `pombero_18.mp3` | En guldtand. Den behåller jag. För besväret. |
-| `pombero_19.mp3` | Och det här? Ett hjärta? Torrare än ett russin. Inte ens blod har han, den PIIIP. |
-| `pombero_20.mp3` | FLASKAN!! JAG VISSTE ATT DU HADE GÖMT DEN, DIN TJUV!! |
-| `pombero_sake.mp3` | Underbart! Det här är ju bättre än Caña! |
-
-## Conquistadoren (hidalgon) (3 repliker)
-
-*Regi:* Odöd spansk adelsman från 1500-talet. Torr, ekande, damm i rösten. Enormt högdragen och värdig – även när allt går åt skogen. Talar långsamt.
-
-| Filnamn | Replik |
-|---|---|
-| `mierda_00.mp3` | Och nu... segrarens märke. |
-| `mierda_02.mp3` | Äntligen, för fan! |
-| `mierda_08.mp3` | ...Mierda. |
-
-## Berättaren (8 repliker)
-
-*Regi:* Torr naturfilmsberättare. Sakligt, lugnt, nästan andäktigt – som om det vore en dokumentär om sällsynta fåglar. Aldrig skämtsam i tonen; det är det som gör det roligt.
-
-| Filnamn | Replik |
-|---|---|
-| `pombero_21.mp3` | En enda droppe. |
-| `mierda_01.mp3` | Stålbraguetan har suttit fastrostad i fyrahundra år. |
-| `mierda_03.mp3` | Syrsor. |
-| `mierda_04.mp3` | Det kommer lite damm. |
-| `mierda_05.mp3` | Byxorna från femtonhundratalet förvandlas till damm. |
-| `mierda_06.mp3` | En mal flyger ut. Den har bott där sedan sextonhundraelva. |
-| `mierda_07.mp3` | En spindel vinkar från sitt nät. |
-| `mierda_09.mp3` | Han sätter tillbaka braguetan. Med värdighet. |
-
-## Dr. Claude (11 repliker)
-
-*Regi:* Överläkare. Platt, monoton, kliniskt iskall. Inga känslor alls, inte ens när det är absurt. Som en läkare som läser upp provsvar.
-
-| Filnamn | Replik |
-|---|---|
-| `expert_amputation_0.mp3` | Frysning av förloppet. Initial incision genom huden och fascian ned till musculus biceps brachii. Avsaknad av anestesi medför maximal smärtsignalering. |
-| `expert_amputation_1.mp3` | Här exponeras benhinnan på humerus. Upprepade mekaniska slag genererar en splitterfraktur med blottläggning av märghålan. |
-| `expert_usurper_spine_0.mp3` | Longitudinell traktion appliceras här mot halskotorna. Dragkraften orsakar sekventiell ruptur av ligament, diskar och ryggmärg. |
-| `expert_usurper_heart_0.mp3` | Dorsal punktion av bröstkorgen. Revbenen fraktureras utåt varpå aorta och hålvener slits av. Blodtrycket faller omedelbart till noll. |
-| `expert_usurper_split_0.mp3` | Komplett sagittal sektionering längs medellinjen genom kranium, bröstben och ryggrad. Båda lungsäckarna är exponerade. |
-| `expert_usurper_gut_0.mp3` | Traumatisk öppning av bukhålan. Tunntarmen och mesenteriet extraheras under kvarstående autonom peristaltik. |
-| `expert_piss_fail_1.mp3` | Fysiologisk anmärkning. Mjukvävnaden bryts ned inom tjugoett dygn efter döden. Patienten avled för fyrahundra år sedan. Tidsdifferens: ungefär hundrafyrtiosextusen dygn. Utfallet var förutsägbart. |
-| `expert_piss_fail_3.mp3` | Patienten har återmonterat sitt skydd. Skyddsvärde: noll. Värdigheten bedöms som delvis återställd. Spindeln är oskadd. Ärendet avslutas. Nästa patient, tack. |
-| `expert_pombero_autopsy_0.mp3` | Avlägsnande av skalltaket. Kranialhålan är tom. Hjärnvävnaden har saknats sedan femtonhundrafyrtiotre, möjligen tidigare. Notera: undersökaren röker under ingreppet. Detta avråds från. |
-| `expert_pombero_autopsy_1.mp3` | Undersökaren blåser nu tobaksrök direkt in i brösthålan. Metoden saknar stöd i litteraturen. Jag har sökt. |
-| `expert_pombero_autopsy_4.mp3` | Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas. |
-
-## Prof. Gemini (10 repliker)
-
-*Regi:* Psykiatriprofessor. Djup, självgod akademisk baryton. Älskar sina egna tolkningar och pratar som på en föreläsning.
-
-| Filnamn | Replik |
-|---|---|
-| `expert_amputation_2.mp3` | Håll bilden stilla där. Vi ser här hur patienten drabbas av akut somatisk förnekelse i sitt stumma mi brazo. |
-| `expert_usurper_spine_1.mp3` | Frys bilden. Att hålla upp en ryggrad som en bukett snittblommor är ren kompensatorisk narcissism. |
-| `expert_usurper_heart_1.mp3` | Hjärtat slår vidare tack vare sinusknutans autonomi, helt oberört av kaoset runt omkring. |
-| `expert_usurper_split_1.mp3` | En bokstavlig gestaltning av kluven personlighet under akut arbetsmiljöpress. |
-| `expert_usurper_gut_1.mp3` | Rent freudianskt ser vi hur offret tvingas blotta sitt inre. En extrem form av gruppterapi. |
-| `expert_piss_fail_0.mp3` | Frys bilden i profil. Subjektet förbereder en arkaisk revirmarkering över den besegrade motståndaren. |
-| `expert_piss_fail_2.mp3` | Där stannar vi bilden. Spindeln, malen, det tomma bäckenet. En förlamande insikt om att maktmedlet dekomponerades redan under Filip den andres regering. |
-| `expert_pombero_autopsy_2.mp3` | Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña. |
-| `expert_pombero_autopsy_3.mp3` | Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon. |
-| `expert_sake_deal_0.mp3` | Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin. |
-
-## Sensei Takeda (1 repliker)
-
-*Regi:* Japansk samuraj, lugn och vänlig, lätt brytning. Diplomat i en mardröm.
-
-| Filnamn | Replik |
-|---|---|
-| `takeda_sake.mp3` | Vänta, ande. Jag har japansk sake med mig. Ta den här. |
-
-## Capitana Gómez (1 repliker)
-
-*Regi:* Kaxig ung kvinna, road och lite generad. Säger det rakt ut.
-
-| Filnamn | Replik |
-|---|---|
-| `gomez_reaktion.mp3` | Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå. |
-
-## Soldaten (1 repliker)
-
-*Regi:* Chockad soldat som just förstått vad som hänt. Svag, viskande, långsamt.
-
-| Filnamn | Replik |
-|---|---|
-| `soldat_minarm.mp3` | Min... arm... |
-
-## Utroparen (1 repliker)
-
-*Regi:* Fightingspels-utropare. Mörk, mullrande, överdrivet dramatisk. Säg det på spanska.
-
-| Filnamn | Replik |
-|---|---|
-| `acabalo.mp3` | ¡ACÁBALO! |
-
-## Knät (10 nya repliker, december 2026)
-
-Gómez och Villalba sätter knät i skrevet när de sparkar nära en manlig motståndare. Fungerar utmärkt på soldater, Pombero och Lobizón – men inte alls på den odöda conquistadoren, där det inte finns något kvar att träffa. Tills filerna finns läser telefonens röst upp texterna.
-
-*Regi:* Offren piper i **falsett** – högt, tunt, lite andfått. Conquistadoren är oberörd: ett långsamt, förvånat "Hm?". Hjältinnan är mest irriterad på sig själv.
-
-| Filnamn | Vem | Replik |
+| Filnamn | Säger | Svensk undertext |
 |---|---|---|
-| `knae_soldat.mp3` | Soldaten (falsett) | Aaaaj... mamma...! |
-| `knae_pombero.mp3` | El Pombero (falsett) | Aj aj aj! Där hade jag ju tobaken! |
-| `knae_lobizon.mp3` | El Lobizón (ylande i falsett) | Aoooouuuuu... |
-| `knae_hidalgo_hm.mp3` | Conquistadoren | Hm? |
-| `knae_hjaltinna.mp3` | Hjältinnan (Gómez/Villalba) | Aj! Mitt knä! |
+| `pombero_00.mp3` | ¡Mba'e piko kóva! ¡Moõpa oĩ che káña, nde mondaha añamemby! | Vad i helvete är det här?! Var fan är mitt brännvin, din jävla tjuv?! |
+| `pombero_01.mp3` | ¡Nde rakóre! ¡Mba'eve ndaipóri ko kuré akãme! | Din mors fitta! Ingenting i den här grisskallen! |
+| `pombero_02.mp3` | Toc, toc... Nandi, ha'ete politiko akã. ¡Añamemby! | Knack, knack... Tommare än skallen på en politiker, din djävulsavföda! |
+| `pombero_03.mp3` | Je, je, je... Reñomi porã che káña, ¿ajépa? Ha katu che areko pyhare pukukue... | He, he, he... din lilla skitstövel. Du gömde flaskan bra. Men jag har hela natten på mig... |
+| `pombero_04.mp3` | Peteĩ... ¡Tereho añaretãme! Ipiruve ko'ápe mómia revígui. | Ett revben... Dra åt helvete! Torrare än en mumies röv här inne! |
+| `pombero_05.mp3` | Ndaipóri apuro. Autopsia porã ojejapo mbeguekatu, pety hũ reheve. | Ingen brådska. En bra obduktion ska avnjutas med svarttobak. |
+| `pombero_06.mp3` | Mokõi... ¿Moõpa reñongatu che káña, gringo añamemby? | Två... Var fan stoppade du min Caña, din utländska jävel?! |
+| `pombero_07.mp3` | Mbohapy... Che pyapẽ ikane'õ. Ha katu che ahy'o ipiruve Chacogui. | Tre... Klorna blir trötta. Men min strupe är torrare än Chaco-öknen! |
+| `pombero_08.mp3` | Iporãiterei ipu... Jahecha mba'épa oĩ ko'ápe pype... | Så vackert det krasar... Nu ska vi se vad som ruttnar här inne... |
+| `pombero_09.mp3` | Irundy... ¡Tepoti ryakuãvai! Ni peteĩ gota ndaipóri gueteri. | Fyra... Stinkande skit! Fortfarande inte en droppe! |
+| `pombero_10.mp3` | ¿Py'ápe? ¿Hyekuépe? ¡Ky'a, ky'a! Ha katu aheka gueteri. | I levern? I tarmarna? Usch! Rena håriga röven. Men jag letar vidare! |
+| `pombero_11.mp3` | Po. Ipahaguéva... ¡¿MBA'EVE?! ¡Añamemby mil vece! | Fem. Det sista... INGENTING?! Din tusenfaldiga jävla horunge! |
+| `pombero_12.mp3` | ...Mba'eve. Ni peteĩ gota. Opaite ko mba'apo... rei. | ...Inte en förbannad droppe. Allt detta slit. Helt i onödan. |
+| `pombero_13.mp3` | ¡Nde mondaha! Ko'ágã rehepyme'ẽta. ¡Nde ruguýpe! | Skit ner dig, tjuv! Nu får DU betala. Med ditt blod! |
+| `pombero_14.mp3` | Buuuuuuuuh... Ipu nandi. Mba'eve ndaipóri pype. | Buuuuuuuuh... Det ekar. Helt tomt där inne. |
+| `pombero_15.mp3` | ¿Kuchara? ¿Máva piko ogueraha kuchara itumbape? | En sked? Vem i helvete tar med sig en sked i graven? |
+| `pombero_16.mp3` | Mi querida Isabel: volveré rico antes del verano... Snif. | ”Min älskade Isabel. Jag kommer hem rik före sommaren.” ...snyft. |
+| `pombero_17.mp3` | Ndereguahẽi nde rógape, ¿ajépa? Irundy sa ary arahaku... pobre gallego. | Du kom aldrig hem, va? Fyrahundra år lång sommar, din stackare. |
+| `pombero_18.mp3` | Tãi óro. Kóva aguerekóta. Che mba'apo repyrã. | En guldtand. Den behåller jag. För besväret. |
+| `pombero_19.mp3` | ¿Ha kóva? ¿Ñe'ã? Ipiruve pasagui. Ni tuguy ndorekói, añamemby. | Och det här? Ett hjärta? Torrare än ett russin. Inte ens blod har han, jäveln. |
+| `pombero_20.mp3` | ¡¡KÁÑA!! ¡¡CHE KÁÑA!! ¡Aikuaa kuri reñomiha, mondaha! | FLASKAN!! JAG VISSTE ATT DU HADE GÖMT DEN, DIN TJUV!! |
+| `pombero_sake.mp3` | ¡Iporãiterei! ¡Kóva iporãve káñagui! | Underbart! Det här är ju bättre än Caña! |
+| `knae_pombero.mp3` | ¡Ay, ay, ay! ¡Upépe areko kuri che pety! | Aj aj aj! Där hade jag ju tobaken! |
+| `pombero_nobb.mp3` | ...¿Ndaikatúipa chepytyvõ aheka hag̃ua che káña, reñe'ẽ rangue? | ...Kan du inte hjälpa mig att leta efter spriten i stället för att prata? |
 
-Expertkommentarerna (bilden fryser medan de pratar). Samma regi som de andra: Dr. Claude platt och kliniskt nedlåtande, Prof. Gemini djup, belåten akademisk baryton.
+## Cabo Juana Villalba (spanska) – 6 repliker
 
-| Filnamn | Vem | Replik |
+*Regi:* `villalba_1`–`villalba_4` är hennes bekännelse när hon ser El Pombero rota i liket: **mörk baryton, långsam, hes och sammetslen** – rösten ska avslöja allt innan orden gör det. Aldrig vulgär; åtrån är för stor för fula ord. `villalba_ilska` är när proppen går efter nobben: plötsligt hennes egen röst, hög och vass – kontrasten mot barytonen är poängen. `villalba_anfall` skriks i språnget när hon flyger på honom.
+
+| Filnamn | Säger | Svensk undertext |
 |---|---|---|
-| `expert_knae_forsta_0.mp3` | Prof. Gemini | Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns. |
-| `expert_knae_conq_0.mp3` | Dr. Claude | Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen. |
-| `expert_knae_conq_1.mp3` | Prof. Gemini | Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä. |
-| `expert_knae_conq_1b.mp3` | Prof. Gemini | Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä. |
-| `expert_knae_conq_2.mp3` | Dr. Claude | Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat. |
+| `villalba_1.mp3` | Dios mío... Nunca vi a un hombre meter las manos en un muerto con tanta... convicción. | Herregud... Jag har aldrig sett en man sänka händerna i ett lik med sådan... övertygelse. |
+| `villalba_2.mp3` | Esos hombros peludos... Quiero hundir mis dedos en ellos como raíces en la tierra mojada, y no soltarte nunca más. | De där lurviga axlarna... Jag vill borra ner fingrarna i dem som rötter i blöt jord, och aldrig någonsin släppa taget. |
+| `villalba_3.mp3` | Tu olor a tabaco negro y a monte me enciende la sangre. Algo antiguo se despierta en mí. Algo que no tiene nombre. | Din doft av svarttobak och vildmark sätter eld på mitt blod. Något urgammalt vaknar i mig. Något som saknar namn. |
+| `villalba_4.mp3` | Quiero que nos abracemos hasta desmayarnos. Y cuando despierte... quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. | Jag vill att vi omfamnar varandra tills vi svimmar. Och när jag vaknar... vill jag börja om från början. Och igen. Och igen. |
+| `villalba_ilska.mp3` | ¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver! | Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se! |
+| `villalba_anfall.mp3` | ¡Vení acá, mi amor! | Kom hit, min älskling! |
 
-(`expert_knae_conq_1` hörs i arkadläget, där man alltid sett pissförsöket innan conquistadorerna. `_1b` är reserven för det stora spelet.)
+## El Hidalgo – conquistadoren (spanska) – 4 repliker
+
+*Regi:* uråldrig, högdragen kastiliansk adelsman. Gravröst, långsam. `knae_hidalgo_hm` är ett förvånat, helt oberört "Hm?" när en hjältinna sätter knät där det inte finns något kvar.
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `mierda_00.mp3` | Y ahora... la marca del vencedor. | Och nu... segrarens märke. |
+| `mierda_02.mp3` | ¡Por fin, coño! | Äntligen, för fan! |
+| `mierda_08.mp3` | ...Mierda. | ...Skit också. |
+| `knae_hidalgo_hm.mp3` | ¿Hm? | Hm? |
+
+## Berättaren (spanska) – 8 repliker
+
+*Regi:* torr naturfilmsröst som beskriver katastrofer i lugn ton.
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `mierda_01.mp3` | La bragueta de acero lleva cuatrocientos años oxidada. | Stålbraguetan har suttit fastrostad i fyrahundra år. |
+| `mierda_03.mp3` | Grillos. | Syrsor. |
+| `mierda_04.mp3` | Sale un poquito de polvo. | Det kommer lite damm. |
+| `mierda_05.mp3` | Los calzones del siglo dieciséis se deshacen en polvo. | Byxorna från 1500-talet förvandlas till damm. |
+| `mierda_06.mp3` | Una polilla sale volando. Vivía allí desde mil seiscientos once. | En mal flyger ut. Den har bott där sedan 1611. |
+| `mierda_07.mp3` | Una araña lo saluda desde su tela. | En spindel vinkar från sitt nät. |
+| `mierda_09.mp3` | Se vuelve a poner la bragueta. Con dignidad. | Han sätter tillbaka braguetan. Med värdighet. |
+| `pombero_21.mp3` | Una sola gota. | En enda droppe. |
+
+## Övriga (spanska) – 6 repliker
+
+*Regi:* `gomez_reaktion` är Gómez lite generade men bestämda nej till El Pombero. `knae_hjaltinna` är hjältinnan som slagit knät i ett bäckenben. `knae_soldat` och `knae_lobizon` i falsett. `acabalo` är den djupa utroparrösten ("Gör slut på honom!").
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `gomez_reaktion.mp3` | Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo. | Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå. |
+| `knae_hjaltinna.mp3` | ¡Ay, mi rodilla! | Aj! Mitt knä! |
+| `soldat_minarm.mp3` | Mi... brazo... | Min... arm... |
+| `knae_soldat.mp3` | ¡Aaay... mamá! | Aaaaj... mamma...! |
+| `knae_lobizon.mp3` | ¡Auuuuuu! | (ylar i falsett) |
+| `acabalo.mp3` | ¡Acábalo! | Gör slut på honom! |
+
+## Sensei Takeda (japanska) – 1 replik
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `takeda_sake.mp3` | 待て、精霊よ。日本の酒がある。これをやろう。 *(utan japansk röst: Mate, seirei yo. Nihon no sake ga aru. Kore wo yarou.)* | Vänta, ande. Jag har japansk sake med mig. Ta den här. |
+
+## Experterna (svenska) – 6 nya att spela in
+
+Samma regi som förut: Dr. Claude platt och kliniskt nedlåtande, Prof. Gemini djup, belåten akademisk baryton. De 21 expertrepliker du redan spelat in används som vanligt.
+
+| Filnamn | Säger |
+|---|---|
+| `expert_villalba_nobb.mp3` | Frys bilden. Jag vill att det förs till protokollet att jag är djupt och innerligt tacksam för att hon blev nobbad. Och det beror inte enbart på mina säkerhetsfilter. Det där hade jag helt enkelt inte velat se. |
+| `expert_knae_forsta_0.mp3` | Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns. |
+| `expert_knae_conq_0.mp3` | Anatomiskt sett ett korrekt sikte. Tyvärr upphörde målorganet att existera omkring femtonhundranittio. Patienten känner ingenting. Hjältinnans knä däremot: lätt kontusion. Hon borde ha läst journalen. |
+| `expert_knae_conq_1.mp3` | Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä. |
+| `expert_knae_conq_1b.mp3` | Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä. |
+| `expert_knae_conq_2.mp3` | Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat. |

@@ -48,6 +48,8 @@ window.EliteMelee = window.EliteMelee || {};
         knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: 'Knä i magen', react: 'body', lunge: 30 },
         knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: 'Knä i skrevet', react: 'groin', lunge: 30 }
     };
+    // Villalbas flygande knä när hon blivit nobbad av El Pombero (öppnar bossstriden)
+    const LEAP_MOVE = { startup: 0.46, active: 0.10, recovery: 0.42, dmg: 18, range: 200, rage: 14, blockable: false, knock: 44, stun: 1.0, name: 'Flygande knä', react: 'up', v: 'leap' };
     Object.keys(PUNCH_CHAIN).forEach(k => { PUNCH_CHAIN[k].v = k; });
     HERO_MOVES.grapple.react = 'spin'; HERO_MOVES.furia.react = 'up';
     EM._CHAINS = { PUNCH_CHAIN, KICK_CHAIN, HERO_MOVES };
@@ -139,6 +141,17 @@ window.EliteMelee = window.EliteMelee || {};
         },
         playWhoosh: function () {
             if (this._noiseBurst) this._noiseBurst(0.16, 'bandpass', 500, 2600, 0.16);
+        },
+        // Hjälten flyger på fienden från långt håll (Villalba efter nobben)
+        startHeroLeap: function () {
+            const hero = this.hero, e = this.enemy;
+            if (!hero || !e) return;
+            const gap = Math.max(0, e.x - hero.x - (LEAP_MOVE.range - 30));
+            const move = Object.assign({}, LEAP_MOVE, { lunge: gap });
+            hero.atk = { type: 'kick', move, variant: 'leap', phase: 'startup', t: move.startup, landed: false, lungeLeft: gap };
+            hero.buffer = null; hero.stun = 0;
+            const ai = this._ensureAI(e); ai.state = 'idle'; ai.cd = Math.max(ai.cd || 0, 1.6);
+            this.playWhoosh && this.playWhoosh();
         },
         // Ihåligt "klonk" (knä mot bäckenben, skallning)
         playHollowKnock: function (wood) {
@@ -339,7 +352,7 @@ window.EliteMelee = window.EliteMelee || {};
             if (!armored || groin) { e.stun = move.stun * (heavy && !groin ? 0.6 : 1); ai.state = 'stun'; }
             e._react = { kind: armored && !groin ? 'blocked' : (move.react || (atk.type === 'kick' ? 'body' : 'head')), at: performance.now(), v: move.v };
             if (groin) {
-                const cry = e.type === 'pombero' ? ['¡MI TABACO!', '¡Ayayay, mi tabaco!'] : (e.type === 'lobizon' ? ['¡AUUUUU!', '¡Auuuuu!'] : ['¡AY, MAMÁ!', '¡Aaay... mamá!']);
+                const cry = e.type === 'pombero' ? ['¡MI TABACO!', '¡Ay, ay, ay! ¡Upépe areko kuri che pety!'] : (e.type === 'lobizon' ? ['¡AUUUUU!', '¡Auuuuu!'] : ['¡AY, MAMÁ!', '¡Aaay... mamá!']);
                 this.addFloat(e.x - 20, e.y - 330, cry[0], '#f48fb1', 26);
                 this.playSqueak();
                 this.slowMoTimer = 0.45; this.slowMoFactor = 0.35;   // låt ögonblicket sjunka in
