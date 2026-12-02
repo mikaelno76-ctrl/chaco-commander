@@ -1,0 +1,298 @@
+[
+ {
+  "id": "villalba_ep1",
+  "vem": "villalba",
+  "sprak": "es",
+  "text": "Che... o sea... solo por una cuestión práctica, por la misión y eso... si uno llegara a pasar por estos lados otra vez. Digamos... la semana que viene. O mañana. O esta noche, si me da por cruzar el río a nado... ¿vos seguís por acá, no?",
+  "svenska": "Du... alltså, bara rent praktiskt, för uppdragets skull och så... om man skulle råka ha vägarna förbi de här trakterna igen någon gång. Typ nästa vecka. Eller i morgon. Eller i natt, om jag bara råkar simma tillbaka över floden... är du kvar här då eller?",
+  "regi": "Villalba: kontrollerad, mörk och sammetslen; rösten spricker när hon blir nervös."
+ },
+ {
+  "id": "pombero_ep1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Eju, eju. Ha katu egueru nde káña, che ndame'ẽi ni peteĩ gota.",
+  "svenska": "Ja visst, kom du. Men ta med egen sprit, för av den här delar jag inte med mig en enda droppe.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "villalba_ep2",
+  "vem": "villalba",
+  "sprak": "es",
+  "text": "Es que... como obviamente necesitás a alguien que te ordene tus cosas... no es imposible que pierda a la tropa y aparezca justo acá en unos días. O en unas horas. Por pura casualidad, claro. Si estás libre.",
+  "svenska": "Jag bara tänkte, eftersom du uppenbarligen behöver någon som håller ordning på dina grejer... det är ju inte omöjligt att jag råkar tappa bort truppen och hamnar precis här om några dagar. Eller timmar. Rent slumpmässigt alltså. Om du råkar vara ledig.",
+  "regi": "Villalba: kontrollerad, mörk och sammetslen; rösten spricker när hon blir nervös."
+ },
+ {
+  "id": "pombero_ep2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ejapo ne rembipota. Che aime peteĩ yvyra guýpe. Ani nderesarái pe káña, térã ereke okápe.",
+  "svenska": "Gör som du vill, jag sitter väl under något träd i närheten. Glöm inte brännvinet bara, annars får du sova ute.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "villalba_ep3",
+  "vem": "villalba",
+  "sprak": "es",
+  "text": "...Nado, si hace falta. Juro que nado.",
+  "svenska": "...Jag simmar om det behövs. Jag svär att jag simmar.",
+  "regi": "Villalba: kontrollerad, mörk och sammetslen; rösten spricker när hon blir nervös."
+ },
+ {
+  "id": "takeda_ep",
+  "vem": "takeda",
+  "sprak": "ja",
+  "text": "やれやれ。",
+  "svenska": "Suck. Det här kommer att sluta illa.",
+  "regi": "Takeda: formell, väl avvägd; suckar när det går åt skogen."
+ },
+ {
+  "id": "expert_epilog_gemini",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. Det vi bevittnar är ingen kärlekshistoria. Det är en färdplan. Hon har just planerat tre oavsiktliga återkomster, en simtur över en flod och ett strategiskt bortglömt förband. Vi ska inte kalla det förföljelse. Vi ska kalla det logistik. Och vi ska föra till protokollet att han inte har en aning.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_bloom_1",
+  "vem": "bloom",
+  "sprak": "es",
+  "text": "Pombero, esas patadas... ¿cómo hacés para sacar tanta energía de un solo golpe? Mostrame, aunque sea una vez.",
+  "svenska": "Pombero, de där sparkarna... hur får du så mycket energi ur ett enda slag? Visa mig, bara en gång.",
+  "regi": "Bloom: eliteutbildad, kaxig men ödmjuk i förhandlingen."
+ },
+ {
+  "id": "ep_pombero_bloom_1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri patada.",
+  "svenska": "Visst, visst. Men en teknik mot en flaska sprit. Ingen sprit, ingen spark.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "ep_bloom_2",
+  "vem": "bloom",
+  "sprak": "es",
+  "text": "Dale, dale. ¿Y si te pago la mitad ahora y la otra mitad cuando me salga el giro completo?",
+  "svenska": "Kör, kör. Och om jag betalar hälften nu och andra hälften när jag klarar hela svängen?",
+  "regi": "Bloom: eliteutbildad, kaxig men ödmjuk i förhandlingen."
+ },
+ {
+  "id": "ep_pombero_bloom_2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Che ndaikuaái crédito. Pe káña, ko'ágã.",
+  "svenska": "Jag känner inte till kredit. Spriten, nu.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "expert_epilog_bloom",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. En eliteutbildad närstridsman köper just sparkteknik av en varelse utan skor, och betalar i sprit. Vi noterar att detta är världens första kampsportsskola med alkohol som terminsavgift, och att eleven inte ser något problem i det.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_bloom_3",
+  "vem": "bloom",
+  "sprak": "es",
+  "text": "Trato hecho. Pero que conste: la patada voladora ya casi me salía.",
+  "svenska": "Överenskommet. Men notera att flygsparken nästan satt redan.",
+  "regi": "Bloom: eliteutbildad, kaxig men ödmjuk i förhandlingen."
+ },
+ {
+  "id": "ep_arandu_1",
+  "vem": "arandu",
+  "sprak": "es",
+  "text": "Pombero, vos que mandás en el monte... ¿me enseñarías un hechizo? Uno chiquito, nada serio. Que las moscas se aparten, por ejemplo.",
+  "svenska": "Pombero, du som rår över urskogen... skulle du lära mig en förtrollning? En liten, inget allvarligt. Att flugorna håller sig borta, till exempel.",
+  "regi": "Arandú: lugn, skogsaktig, lätt torr humor."
+ },
+ {
+  "id": "ep_pombero_arandu_1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri magia.",
+  "svenska": "Det går, det går. Men mot en flaska sprit. Ingen sprit, ingen magi.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "ep_arandu_2",
+  "vem": "arandu",
+  "sprak": "es",
+  "text": "Los espíritus del monte aceptan ofrendas de maíz, de miel... ¿el aguardiente también cuenta como ofrenda?",
+  "svenska": "Skogens andar tar emot offer av majs och honung... räknas brännvin också som offer?",
+  "regi": "Arandú: lugn, skogsaktig, lätt torr humor."
+ },
+ {
+  "id": "ep_pombero_arandu_2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Che ha'e pe espíritu. Ha che ahayhu káña.",
+  "svenska": "Jag är anden. Och jag älskar sprit.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "expert_epilog_arandu",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. En shaman förhandlar om ett trolldomsavtal med en varelse som tar betalt i sprit. Vi påpekar att detta historiskt sett är hur många ritualer har finansierats, och att prisnivån här åtminstone är tydlig.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_arandu_3",
+  "vem": "arandu",
+  "sprak": "es",
+  "text": "Está bien, está bien. Pero que quede claro: la ofrenda es para el monte, no para tu garganta.",
+  "svenska": "Jaja, okej. Men det ska vara klart: offret är till urskogen, inte till din strupe.",
+  "regi": "Arandú: lugn, skogsaktig, lätt torr humor."
+ },
+ {
+  "id": "ep_rojas_1",
+  "vem": "rojas",
+  "sprak": "es",
+  "text": "Che, Pombero... ¿cómo hacés para acercarte por detrás y quebrarle las costillas a uno sin que se dé cuenta? Es pura curiosidad profesional. Táctica, nada más.",
+  "svenska": "Du, Pombero... hur gör du för att smyga upp bakom någon och knäcka revbenen utan att de märker det? Ren yrkesnyfikenhet. Taktik, inget annat.",
+  "regi": "Rojas: stolt och försvarande, \"taktik, inte fusk\"."
+ },
+ {
+  "id": "ep_pombero_rojas_1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ikatu. Peteĩ botella káña rehe. Ha pe truco primero: ani ehechauka nde py.",
+  "svenska": "Det går. En flaska sprit. Och första tricket: visa inte dina fötter.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "ep_rojas_2",
+  "vem": "rojas",
+  "sprak": "es",
+  "text": "¿Y algo todavía más sucio? Con arena, con barro... algo de lo que uno se avergüence... digo, se enorgullezca.",
+  "svenska": "Och något ännu fulare? Med sand, med lera... något man skäms för... jag menar, är stolt över.",
+  "regi": "Rojas: stolt och försvarande, \"taktik, inte fusk\"."
+ },
+ {
+  "id": "ep_pombero_rojas_2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Pe káña ha'e pe precio. Opa.",
+  "svenska": "Spriten är priset. Punkt.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "expert_epilog_rojas",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. En man som enligt egen utsago aldrig fuskat tar nu privatlektioner i fusk. Vi noterar att Pombero är den ende i rummet som inte ens låtsas att det är en moralfråga.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_rojas_3",
+  "vem": "rojas",
+  "sprak": "es",
+  "text": "Esto no es trampa, es doctrina militar. Y la pago con orgullo... y con aguardiente.",
+  "svenska": "Det här är inget fusk, det är militär doktrin. Och jag betalar med stolthet... och med brännvin.",
+  "regi": "Rojas: stolt och försvarande, \"taktik, inte fusk\"."
+ },
+ {
+  "id": "ep_gomez_1",
+  "vem": "gomez",
+  "sprak": "es",
+  "text": "Pombero, ¿cómo hacés para partir una costilla limpia, sin astillas? Como médica, es de un interés... anatómico.",
+  "svenska": "Pombero, hur klarar du att bryta ett revben rent, utan splitter? Som läkare är det av ett... anatomiskt intresse.",
+  "regi": "Gómez: klinisk, sval, lite hotfull."
+ },
+ {
+  "id": "ep_pombero_gomez_1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ikatu. Peteĩ botella káña rehe. Anestesia ndaipóri.",
+  "svenska": "Det går. En flaska sprit. Ingen bedövning.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "ep_gomez_2",
+  "vem": "gomez",
+  "sprak": "es",
+  "text": "En mi consultorio la anestesia es opcional, de todos modos. ¿Me mostrás el ángulo del codo?",
+  "svenska": "På min mottagning är bedövning ändå frivillig. Visar du mig armbågsvinkeln?",
+  "regi": "Gómez: klinisk, sval, lite hotfull."
+ },
+ {
+  "id": "ep_pombero_gomez_2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Primero pe káña. Upéi pe codo.",
+  "svenska": "Först spriten. Sedan armbågen.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "expert_epilog_gomez",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. En läkare begär en demonstration av ett rent revbensbrott, rent anatomiskt, och betalar i sprit. Vi noterar att kunskapsutbyte mot alkohol är ett ämne som flera akutmottagningar känner igen.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_gomez_3",
+  "vem": "gomez",
+  "sprak": "es",
+  "text": "Anotado. Y ojo: si me mentís con el ángulo, el próximo paciente sos vos.",
+  "svenska": "Antecknat. Och akta dig: ljuger du om vinkeln är nästa patient du.",
+  "regi": "Gómez: klinisk, sval, lite hotfull."
+ },
+ {
+  "id": "ep_takeda_1",
+  "vem": "takeda",
+  "sprak": "ja",
+  "text": "ポンベロ殿。酒が尽きない瓶の秘密を、教えてはもらえぬか。",
+  "svenska": "Herr Pombero. Skulle ni kunna avslöja hemligheten bakom en flaska som aldrig tar slut?",
+  "regi": "Takeda: formell, väl avvägd; suckar när det går åt skogen."
+ },
+ {
+  "id": "ep_pombero_takeda_1",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Ikatu. Ha katu peteĩ botella káña rehe. Nde sake ndaha'éi káña.",
+  "svenska": "Visst. Men mot en flaska sprit. Din sake är ingen riktig sprit.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "ep_takeda_2",
+  "vem": "takeda",
+  "sprak": "ja",
+  "text": "無礼な。これは千年の伝統ぞ。……では、二本でどうだ。",
+  "svenska": "Hur vågar ni. Det här är tusen år av tradition... Nåväl. Vad sägs om två flaskor?",
+  "regi": "Takeda: formell, väl avvägd; suckar när det går åt skogen."
+ },
+ {
+  "id": "ep_pombero_takeda_2",
+  "vem": "pombero",
+  "sprak": "gn",
+  "text": "Mokõi botella. Ojapo.",
+  "svenska": "Två flaskor. Då kör vi.",
+  "regi": "Pombero: slö, torr, likgiltig, lite hes. Aldrig stressad. Alltid redo för en klunk."
+ },
+ {
+  "id": "expert_epilog_takeda",
+  "vem": "gemini",
+  "sprak": "sv",
+  "text": "Frys bilden. En samuraj betalar två flaskor för att få veta hur en flaska kan sluta ta slut. Vi lämnar den ekonomiska logiken därhän och noterar bara att ingen i rummet verkar bekymrad.",
+  "svenska": "",
+  "regi": "Prof. Gemini: torr, akademisk, nästan sorgsen över logiken."
+ },
+ {
+  "id": "ep_takeda_3",
+  "vem": "takeda",
+  "sprak": "ja",
+  "text": "……武士道とは、時に交渉でもある。",
+  "svenska": "...Bushido är ibland också förhandling.",
+  "regi": "Takeda: formell, väl avvägd; suckar när det går åt skogen."
+ }
+]
