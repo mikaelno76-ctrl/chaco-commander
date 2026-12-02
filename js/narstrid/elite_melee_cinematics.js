@@ -396,6 +396,7 @@ Object.assign(window.EliteMelee, {
         ctx.fillStyle = '#d50000'; ctx.fillRect(-6, -17, 4, 4); ctx.fillRect(2, -17, 4, 4);
         ctx.restore();
 
+        if (this._epi) { ctx.restore(); return; }   // Villalbas epilog har egna undertexter
         ctx.save();
         ctx.fillStyle = 'rgba(8, 10, 14, 0.94)'; ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 2.5;
         ctx.fillRect(w * 0.08, h - 108, w * 0.84, 88); ctx.strokeRect(w * 0.08, h - 108, w * 0.84, 88);

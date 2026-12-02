@@ -1034,7 +1034,7 @@ window.EliteMelee = window.EliteMelee || {};
             }
 
             // 2. Om Sensei Takedas Sake-deal körs i 3D: Rita den japanska/guaraní-undertextrutan i HUD-lagret!
-            if (this.phase === 'sake_diplomacy_anim') {
+            if (this.phase === 'sake_diplomacy_anim' && !this._epi) {
                 const t = this.sakeDiplomacyTimer || 0;
                 ctx.save();
                 ctx.fillStyle = 'rgba(8, 10, 14, 0.92)';

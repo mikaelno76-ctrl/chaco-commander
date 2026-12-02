@@ -203,7 +203,7 @@ window.EliteMelee = window.EliteMelee || {};
         ctx.font = 'bold 13px Georgia'; ctx.fillStyle = rage ? '#ff6e6e' : '#ff8fb8';
         ctx.fillText('CABO JUANA VILLALBA:', boxX + 125, boxY + 32);
         ctx.font = 'italic 13px Georgia'; ctx.fillStyle = '#ffffff';
-        const rader = rage
+        const rader = V.rader ? V.rader : rage
             ? ['Har just blivit nobbad', 'för en flaska brännvin.', 'Ingen pardon längre.']
             : (V.line >= 3 ? ['Pulsen: 160.', 'Pupillerna: hjärtformade.', 'Knäna: opålitliga.'] : ['Andas tungt.', 'Har slutat blinka.', 'Ser bara axlarna.']);
         ctx.fillText(rader[0], boxX + 125, boxY + 58);

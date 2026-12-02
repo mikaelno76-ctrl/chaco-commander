@@ -148,3 +148,15 @@ Regi: han reser sig och stönar, tänder en cigarr som en underarm, är dryg, ö
 | `expert_pombero_autopsy_5.mp3` | Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det. |
 
 *Regi:* Dr. Claude, platt och kliniskt nedlåtande.
+
+## Villalbas avsked (efter Sake-diplomatin, bara Villalba)
+
+| Id | Språk | Replik | Regi |
+|---|---|---|---|
+| villalba_ep1 | es | Che... o sea... solo por una cuestión práctica... esta noche, si me da por cruzar el río a nado... ¿vos seguís por acá, no? | Låtsas oberörd, men rösten är för hög |
+| pombero_ep1 | gn | Eju, eju. Ha katu egueru nde káña, che ndame'ẽi ni peteĩ gota. | Axelryckning, uttråkad |
+| villalba_ep2 | es | Es que... como obviamente necesitás a alguien que te ordene tus cosas... Por pura casualidad, claro. | Allt mindre diskret |
+| pombero_ep2 | gn | Ejapo ne rembipota. Che aime peteĩ yvyra guýpe. Ani nderesarái pe káña, térã ereke okápe. | Har slutat lyssna |
+| villalba_ep3 | es | ...Nado, si hace falta. Juro que nado. | Lågt, nästan viskande |
+| takeda_ep | ja | やれやれ。 | Suck |
+| expert_epilog_gemini | sv | Prof. Gemini: "Vi ska inte kalla det förföljelse. Vi ska kalla det logistik." | Torr |
