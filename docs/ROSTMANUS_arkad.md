@@ -160,3 +160,36 @@ Regi: han reser sig och stönar, tänder en cigarr som en underarm, är dryg, ö
 | villalba_ep3 | es | ...Nado, si hace falta. Juro que nado. | Lågt, nästan viskande |
 | takeda_ep | ja | やれやれ。 | Suck |
 | expert_epilog_gemini | sv | Prof. Gemini: "Vi ska inte kalla det förföljelse. Vi ska kalla det logistik." | Torr |
+
+
+## Avskedet för övriga hjältar (spelas efter Sake-diplomatin)
+
+Pombero tar alltid betalt i sprit.
+
+| Id | Språk | Replik | Svenska |
+|---|---|---|---|
+| ep_bloom_1 | es | Pombero, esas patadas... ¿cómo hacés para sacar tanta energía de un solo golpe? Mostrame, aunque sea una vez. | Pombero, de där sparkarna... hur får du så mycket energi ur ett enda slag? Visa mig, bara en gång. |
+| ep_pombero_bloom_1 | gn | Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri patada. | Visst, visst. Men en teknik mot en flaska sprit. Ingen sprit, ingen spark. |
+| ep_bloom_2 | es | Dale, dale. ¿Y si te pago la mitad ahora y la otra mitad cuando me salga el giro completo? | Kör, kör. Och om jag betalar hälften nu och andra hälften när jag klarar hela svängen? |
+| ep_pombero_bloom_2 | gn | Che ndaikuaái crédito. Pe káña, ko'ágã. | Jag känner inte till kredit. Spriten, nu. |
+| ep_bloom_3 | es | Trato hecho. Pero que conste: la patada voladora ya casi me salía. | Överenskommet. Men notera att flygsparken nästan satt redan. |
+| ep_arandu_1 | es | Pombero, vos que mandás en el monte... ¿me enseñarías un hechizo? Uno chiquito, nada serio. Que las moscas se aparten, por ejemplo. | Pombero, du som rår över urskogen... skulle du lära mig en förtrollning? En liten, inget allvarligt. Att flugorna håller sig borta, till exempel. |
+| ep_pombero_arandu_1 | gn | Ikatu, ikatu. Ha katu peteĩ botella káña rehe. Káña ndaipóri, ndaipóri magia. | Det går, det går. Men mot en flaska sprit. Ingen sprit, ingen magi. |
+| ep_arandu_2 | es | Los espíritus del monte aceptan ofrendas de maíz, de miel... ¿el aguardiente también cuenta como ofrenda? | Skogens andar tar emot offer av majs och honung... räknas brännvin också som offer? |
+| ep_pombero_arandu_2 | gn | Che ha'e pe espíritu. Ha che ahayhu káña. | Jag är anden. Och jag älskar sprit. |
+| ep_arandu_3 | es | Está bien, está bien. Pero que quede claro: la ofrenda es para el monte, no para tu garganta. | Jaja, okej. Men det ska vara klart: offret är till urskogen, inte till din strupe. |
+| ep_rojas_1 | es | Che, Pombero... ¿cómo hacés para acercarte por detrás y quebrarle las costillas a uno sin que se dé cuenta? Es pura curiosidad profesional. Táctica, nada más. | Du, Pombero... hur gör du för att smyga upp bakom någon och knäcka revbenen utan att de märker det? Ren yrkesnyfikenhet. Taktik, inget annat. |
+| ep_pombero_rojas_1 | gn | Ikatu. Peteĩ botella káña rehe. Ha pe truco primero: ani ehechauka nde py. | Det går. En flaska sprit. Och första tricket: visa inte dina fötter. |
+| ep_rojas_2 | es | ¿Y algo todavía más sucio? Con arena, con barro... algo de lo que uno se avergüence... digo, se enorgullezca. | Och något ännu fulare? Med sand, med lera... något man skäms för... jag menar, är stolt över. |
+| ep_pombero_rojas_2 | gn | Pe káña ha'e pe precio. Opa. | Spriten är priset. Punkt. |
+| ep_rojas_3 | es | Esto no es trampa, es doctrina militar. Y la pago con orgullo... y con aguardiente. | Det här är inget fusk, det är militär doktrin. Och jag betalar med stolthet... och med brännvin. |
+| ep_gomez_1 | es | Pombero, ¿cómo hacés para partir una costilla limpia, sin astillas? Como médica, es de un interés... anatómico. | Pombero, hur klarar du att bryta ett revben rent, utan splitter? Som läkare är det av ett... anatomiskt intresse. |
+| ep_pombero_gomez_1 | gn | Ikatu. Peteĩ botella káña rehe. Anestesia ndaipóri. | Det går. En flaska sprit. Ingen bedövning. |
+| ep_gomez_2 | es | En mi consultorio la anestesia es opcional, de todos modos. ¿Me mostrás el ángulo del codo? | På min mottagning är bedövning ändå frivillig. Visar du mig armbågsvinkeln? |
+| ep_pombero_gomez_2 | gn | Primero pe káña. Upéi pe codo. | Först spriten. Sedan armbågen. |
+| ep_gomez_3 | es | Anotado. Y ojo: si me mentís con el ángulo, el próximo paciente sos vos. | Antecknat. Och akta dig: ljuger du om vinkeln är nästa patient du. |
+| ep_takeda_1 | ja | ポンベロ殿。酒が尽きない瓶の秘密を、教えてはもらえぬか。 | Herr Pombero. Skulle ni kunna avslöja hemligheten bakom en flaska som aldrig tar slut? |
+| ep_pombero_takeda_1 | gn | Ikatu. Ha katu peteĩ botella káña rehe. Nde sake ndaha'éi káña. | Visst. Men mot en flaska sprit. Din sake är ingen riktig sprit. |
+| ep_takeda_2 | ja | 無礼な。これは千年の伝統ぞ。……では、二本でどうだ。 | Hur vågar ni. Det här är tusen år av tradition... Nåväl. Vad sägs om två flaskor? |
+| ep_pombero_takeda_2 | gn | Mokõi botella. Ojapo. | Två flaskor. Då kör vi. |
+| ep_takeda_3 | ja | ……武士道とは、時に交渉でもある。 | ...Bushido är ibland också förhandling. |
