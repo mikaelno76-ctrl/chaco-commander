@@ -42,7 +42,8 @@ window.EliteMelee = window.EliteMelee || {};
     while (base.length < 22) base.push({ g: '', e: '', s: '' });
     EM.pomberoLinesData = base.concat(LINES);
 
-    const SLUT = 81.0;          // Villalbas version av scenen är längre än de vanliga 60 sekunderna
+    const SH = EM.POMB_SHIFT || 0;   // rökpausen i den vanliga scenen flyttar allt efter den
+    const SLUT = 81.0 + SH;          // Villalbas version av scenen är längre än de vanliga 60 sekunderna
 
     function villalbaEvents(S) {
         const ps = () => S._pomb, V = () => S._villa || {};
@@ -70,7 +71,7 @@ window.EliteMelee = window.EliteMelee || {};
             { t: 60.6, run: () => { V().line = 4; say(25, T.v4, 0.2, 0.82); ps().dig = 1.0; } },
             { t: 64.2, run: gräv(1.4) },
             // Han slutar gräva. Tittar upp. Lång paus.
-            { t: 67.8, run: () => { S.pomberoHeroReact = true; S.pomberoPauseUntil = 74.5; } },
+            { t: 67.8, run: () => { S.pomberoHeroReact = true; S.pomberoPauseUntil = 74.5 + SH; } },
             { t: 69.4, run: () => { S.pomberoLine = 26; if (S.speakLine) S.speakLine(T.nobb, 'es-PY', 0.3, 0.8); } },
             // (74.0: Prof. Gemini fryser bilden – se elite_melee_academics.js)
             { t: 74.4, run: () => {
@@ -89,11 +90,11 @@ window.EliteMelee = window.EliteMelee || {};
     const origStart = EM.startPomberoCanaSearchCutscene;
     EM.startPomberoCanaSearchCutscene = function () {
         const r = origStart.apply(this, arguments);
-        this.pomberoDuration = 60;
+        this.pomberoDuration = 60 + SH;
         this._villa = null;
         if (this.hero && this.hero.key === 'villalba' && Array.isArray(this._pomberoEv)) {
             this._villa = { pip: false, mood: null, line: 0, leap: true };
-            this._pomberoEv = this._pomberoEv.filter(e => e.t < 41.0).concat(villalbaEvents(this));
+            this._pomberoEv = this._pomberoEv.filter(e => e.t < 41.0 + SH).concat(villalbaEvents(this).map(e => ({ t: e.t + SH, run: e.run })));
             this.pomberoDuration = SLUT;
         }
         return r;
@@ -107,7 +108,7 @@ window.EliteMelee = window.EliteMelee || {};
         if (villa && villa.leap && this.phase === 'fighting') {
             villa.leap = false;
             this._villa = null;
-            this.pomberoDuration = 60;
+            this.pomberoDuration = 60 + SH;
             const h = this.hero, e = this.enemy;
             if (h && e) {
                 e.x = Math.min(720, h.x + 330);

@@ -287,6 +287,33 @@ window.EliteMelee = window.EliteMelee || {};
         } else if (kind === 'heart') {
             ctx.fillStyle = '#4a2a20'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.bezierCurveTo(-4, -14, -16, -10, -13, 2); ctx.bezierCurveTo(-11, 9, -4, 12, 0, 18); ctx.bezierCurveTo(4, 12, 11, 9, 13, 2); ctx.bezierCurveTo(16, -10, 4, -14, 0, -6); ctx.fill();
             ctx.strokeStyle = '#2a140e'; ctx.lineWidth = 1; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-9 + i * 5, -4); ctx.quadraticCurveTo(-7 + i * 5, 4, -10 + i * 5, 10); ctx.stroke(); }
+        } else if (kind === 'rib') {
+            // halva revbenet: böjd benpipa med skarp, flisig brottända (vänster) och ledänden (höger)
+            ctx.strokeStyle = '#e2d7b8'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-22, 8); ctx.quadraticCurveTo(-2, -16, 26, -2); ctx.stroke();
+            ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.lineCap = 'butt'; ctx.fillStyle = '#efe6cc';
+            ctx.beginPath(); ctx.moveTo(-26, 9); ctx.lineTo(-30, 2); ctx.lineTo(-23, 5); ctx.lineTo(-24, -3); ctx.lineTo(-19, 4); ctx.lineTo(-19, 11); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#7a1a1a'; ctx.beginPath(); ctx.arc(-22, 6, 2.6, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#d8ccae'; ctx.beginPath(); ctx.arc(26, -2, 4.2, 0, TAU); ctx.fill();
+        } else if (kind === 'rib_half') {
+            ctx.strokeStyle = '#e2d7b8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-12, 4); ctx.quadraticCurveTo(0, -9, 14, -1); ctx.stroke();
+            ctx.fillStyle = '#efe6cc'; ctx.beginPath(); ctx.moveTo(-15, 5); ctx.lineTo(-18, -1); ctx.lineTo(-11, 2); ctx.closePath(); ctx.fill();
+        } else if (kind === 'chip') {
+            ctx.fillStyle = '#efe6cc'; ctx.beginPath(); ctx.moveTo(-3, -2); ctx.lineTo(3, -3); ctx.lineTo(1, 3); ctx.closePath(); ctx.fill();
+        } else if (kind === 'sock') {
+            ctx.fillStyle = '#7a3b2e'; ctx.beginPath(); ctx.moveTo(-6, -22); ctx.lineTo(8, -22); ctx.lineTo(8, 2); ctx.quadraticCurveTo(24, 6, 20, 18); ctx.quadraticCurveTo(8, 22, -4, 14); ctx.lineTo(-6, 2); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#d9c8a0'; for (let k = 0; k < 3; k++) ctx.fillRect(-6, -18 + k * 8, 14, 3.2);
+            ctx.fillStyle = '#1a0e08'; ctx.beginPath(); ctx.ellipse(12, 10, 4, 3, 0.5, 0, TAU); ctx.fill(); // hål på tån
+            ctx.strokeStyle = 'rgba(40,20,10,0.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-6, -22); ctx.lineTo(8, -22); ctx.stroke();
+        } else if (kind === 'duck') {
+            ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.ellipse(0, 4, 14, 10, 0, 0, TAU); ctx.fill();
+            ctx.beginPath(); ctx.arc(10, -8, 8, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#ff7a00'; ctx.beginPath(); ctx.moveTo(16, -9); ctx.lineTo(26, -6); ctx.lineTo(16, -4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(11, -10, 1.6, 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.ellipse(-4, 0, 6, 3, -0.3, 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(120,20,20,0.55)'; ctx.beginPath(); ctx.arc(-9, 8, 3, 0, TAU); ctx.fill(); // blod efter bröstkorgen
         } else if (kind === 'flask' || kind === 'flask_open') {
             const g = ctx.createLinearGradient(-14, 0, 14, 0); g.addColorStop(0, '#3a1e0e'); g.addColorStop(0.5, '#7a4523'); g.addColorStop(1, '#2a150a');
             ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-4, -22); ctx.lineTo(4, -22); ctx.quadraticCurveTo(18, -10, 15, 10); ctx.quadraticCurveTo(0, 22, -15, 10); ctx.quadraticCurveTo(-18, -10, -4, -22); ctx.fill();
@@ -337,16 +364,23 @@ window.EliteMelee = window.EliteMelee || {};
         ctx.fillStyle = cav; ctx.beginPath(); ctx.ellipse(372, cy - 8, 66, 20, 0, 0, TAU); ctx.fill();
         // ryggrad i botten av hålan
         for (let v = 0; v < 8; v++) { ctx.fillStyle = '#7c6f53'; ctx.beginPath(); ctx.ellipse(318 + v * 15, cy - 4, 5, 3.5, 0, 0, TAU); ctx.fill(); }
-        // revben: hela bågar över hålan, brutna böjs upp och ut
+        // revben: hela bågar över hålan. Brutna: bara en kort, vass stump kvar vid ryggraden (andra halvan är i Pomberos hand)
         for (let i = 0; i < 5; i++) {
             const rx = 322 + i * 25, broken = i < st.ribs;
             ctx.strokeStyle = '#e2d7b8'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
             ctx.beginPath();
-            if (!broken) { ctx.moveTo(rx - 8, cy + 10); ctx.quadraticCurveTo(rx, cy - 34, rx + 10, cy + 8); }
-            else { ctx.moveTo(rx - 8, cy + 10); ctx.quadraticCurveTo(rx - 14, cy - 14, rx - 20, cy - 44); }
-            ctx.stroke();
-            ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
-            if (broken) { ctx.fillStyle = '#7a1a1a'; ctx.beginPath(); ctx.arc(rx - 20, cy - 44, 3, 0, TAU); ctx.fill(); }
+            if (!broken) { ctx.moveTo(rx - 8, cy + 10); ctx.quadraticCurveTo(rx, cy - 34, rx + 10, cy + 8); ctx.stroke(); ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 1.2; ctx.stroke(); }
+            else {
+                // stumpen på ryggradssidan: kort och snett avbruten
+                ctx.moveTo(rx - 8, cy + 10); ctx.quadraticCurveTo(rx - 10, cy - 2, rx - 9, cy - 11); ctx.stroke();
+                ctx.lineCap = 'butt';
+                ctx.fillStyle = '#efe6cc';
+                ctx.beginPath(); ctx.moveTo(rx - 12, cy - 10); ctx.lineTo(rx - 10.5, cy - 20); ctx.lineTo(rx - 8, cy - 12); ctx.lineTo(rx - 5.5, cy - 17); ctx.lineTo(rx - 5.5, cy - 9); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#7a1a1a'; ctx.beginPath(); ctx.arc(rx - 8.5, cy - 12, 3.2, 0, TAU); ctx.fill();
+                ctx.fillStyle = 'rgba(120,10,12,0.8)'; ctx.fillRect(rx - 9.5, cy - 9, 2, 12);
+                // blodstrimma nedför pinnen
+                ctx.strokeStyle = 'rgba(110,8,10,0.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(rx - 8.5, cy - 9); ctx.lineTo(rx - 8, cy + 8); ctx.stroke();
+            }
         }
         ctx.lineCap = 'butt';
         // mässingskant på harnesken
@@ -395,9 +429,15 @@ window.EliteMelee = window.EliteMelee || {};
         const bx = p.x, by = p.y;
         const lean = p.lean || 0;
         ctx.save();
-        // fötter/knän (hukande)
+        // fötter/knän (hukande). När han reser sig står fötterna kvar på golvet och två lurviga ben sträcks upp till kroppen
+        const fy = p.footY != null ? p.footY : by;
+        if (p.footY != null && fy - by < -8) {
+            ctx.fillStyle = '#1d1612';
+            [[-34, -8], [30, 8]].forEach(([dx, sk]) => { ctx.beginPath(); ctx.moveTo(bx + dx - 20, by + 58); ctx.lineTo(bx + dx + 20, by + 58); ctx.lineTo(bx + dx + 15 + sk * 0.2, fy + 92); ctx.lineTo(bx + dx - 15 + sk * 0.2, fy + 92); ctx.closePath(); ctx.fill(); });
+            ctx.strokeStyle = 'rgba(100,72,48,0.6)'; ctx.lineWidth = 2; for (let k = 0; k < 14; k++) { const yy = by + 62 + k * ((fy + 90 - (by + 62)) / 14); ctx.beginPath(); ctx.moveTo(bx - 52 + (k % 2) * 4, yy); ctx.lineTo(bx - 50 + (k % 2) * 4, yy + 9); ctx.moveTo(bx + 20 + (k % 2) * 4, yy); ctx.lineTo(bx + 22 + (k % 2) * 4, yy + 9); ctx.stroke(); }
+        }
         ctx.fillStyle = '#16110d';
-        blobPath(ctx, [[bx - 60, by + 92], [bx - 20, by + 70], [bx + 30, by + 74], [bx + 70, by + 96], [bx + 20, by + 104], [bx - 40, by + 104]]); ctx.fill();
+        blobPath(ctx, [[bx - 60, fy + 92], [bx - 20, fy + 70], [bx + 30, fy + 74], [bx + 70, fy + 96], [bx + 20, fy + 104], [bx - 40, fy + 104]]); ctx.fill();
         // kroppen (pälsboll)
         ctx.translate(bx, by); ctx.rotate(lean); ctx.translate(-bx, -by);
         const body = ctx.createRadialGradient(bx - 30, by - 10, 10, bx, by + 10, 95);
@@ -517,9 +557,10 @@ window.EliteMelee = window.EliteMelee || {};
         ctx.globalCompositeOperation = 'source-over';
         // cigarren
         if (p.cig) {
-            ctx.save(); ctx.translate(-30, 26); ctx.rotate(p.cigAngle || 0.35);
+            ctx.save(); ctx.translate(-30, 26); ctx.rotate(p.cigAngle || 0.35); if (p.cigBig) ctx.scale(1.5, 1.5);
             const cg = ctx.createLinearGradient(0, -4, 0, 4); cg.addColorStop(0, '#c49a62'); cg.addColorStop(0.5, '#8a5f33'); cg.addColorStop(1, '#4a2f17');
             ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(-40, -3.5); ctx.lineTo(-40, 3.5); ctx.lineTo(0, 4); ctx.fill();
+            if (p.cigBig) { ctx.fillStyle = '#b3202a'; ctx.fillRect(-14, -4.2, 5, 8.4); ctx.fillStyle = '#e8c15a'; ctx.fillRect(-12.2, -4.2, 1.4, 8.4); } // kubanskt cigarrband
             ctx.fillStyle = '#7a7470'; ctx.fillRect(-44, -3.3, 5, 6.6); // aska
             if (p.cigLit) {
                 const em = 4 + Math.abs(Math.sin(now * 0.012)) * 2 + (p.puff || 0) * 3;
@@ -580,13 +621,28 @@ window.EliteMelee = window.EliteMelee || {};
     const EM = window.EliteMelee;
 
     // Tidslinjen (sekunder). Varje steg sätter undertext och rörelse.
+    // Mitt i obduktionen tar El Pombero en rökpaus (BREAK_AT …) – allt som händer efter den är flyttat SHIFT sekunder.
+    const BREAK_AT = 32.2, SHIFT = 24;
+    EM.POMB_SHIFT = SHIFT; EM.POMB_BREAK_AT = BREAK_AT;
     function buildPomberoTimeline(self) {
-        const S = self, ps = () => S._pomb;
-        const rib = (n, line, txt, beep) => () => {
+        const S = self, ps = () => S._pomb, SH = (t) => t + SHIFT;
+        // Hur länge han håller kvar sin halva av revbenet innan han gör sig av med det
+        const HOLD = { shoulder: 1.3, aside: 1.25, tooth: 2.5, point: 2.2, break2: 1.15 };
+        const chips = (x, y, n) => { for (let k = 0; k < n; k++) ps().tossed.push({ kind: 'chip', x, y, vx: -90 + Math.random() * 180, vy: -150 - Math.random() * 120, rot: Math.random() * 6, vr: 8 + Math.random() * 10, t: 0 }); };
+        // Revbenet knäcks av – ett kort, torrt KNAK. Han håller kvar sin halva och gör sedan olika saker med den.
+        const rib = (n, line, txt, beep, mode) => () => {
             S.pomberoRibs = n; S.pomberoLine = line;
-            S.playBoneCrunch(true); if (beep) S.playCensorBeep(0.34);
+            S.playBoneCrunch(true);
+            if (SFX.noise) SFX.noise(S, 0.06, 'highpass', 2600, 5200, 0.5);            // det torra smattret när benet går av
+            setTimeout(() => { if (S._pomb) S.playBoneCrunch(false); }, 90);
+            if (beep) S.playCensorBeep(0.34);
             S.camShake = 10 + n * 3; ps().dig = 0.5;
-            ps().splats.push({ x: 300 + n * 25, y: 290, t: 0 });
+            const rx = 322 + (n - 1) * 25;
+            ps().splats.push({ x: rx - 8, y: 308, t: 0 });
+            chips(rx - 8, 308, 6);
+            ps().flash = 1;                                                              // en blixtsnabb vit knäckstjärna
+            ps().crackX = rx - 8; ps().crackT = 0;
+            const st = ps(); st.held = 'rib'; st.ribMode = mode; st.heldT = 0; st.holdFor = HOLD[mode]; st.snap2 = false;
             S.addLog(txt, '#ffab40');
         };
         const find = (kind, line, log, holdFor) => () => {
@@ -605,53 +661,75 @@ window.EliteMelee = window.EliteMelee || {};
             { t: 7.0, run: () => { S.pomberoLine = 2; S.pomberoPauseUntil = 9; S.playBoneCrunch(false); setTimeout(() => S.playBoneCrunch(false), 220); } },
             { t: 9.0, run: () => { S.pomberoLine = 14; ps().horn = 0; SFX.horn(S); S.addLog('📯 [BUUUUH]: Han blåser i skallen som i ett lur. Det ekar tomt i hela katakomben.', '#ffcc80'); } },
             { t: 11.5, run: () => { S.pomberoLine = 3; S.pomberoGrinUntil = 15; S.speakLine && S.speakLine('je, je, je...', 'es-PY', 0.2, 0.7); } },
-            { t: 13.0, run: rib(1, 4, '🦴 [REVBEN #1]: *KNAK!* "¡Nde rakóre!"', true) },
+            { t: 13.0, run: rib(1, 4, '🦴 [REVBEN #1]: *KNAK!* Det går av med ett skarpt knäck. Han slänger halvan över axeln. "¡Nde rakóre!"', true, 'shoulder') },
             { t: 15.0, run: find('spoon', 15, '🥄 [FYND #1]: En rostig sked från 1540-talet. Han kastar den över axeln.', 1.5) },
             { t: 17.0, run: () => { S.pomberoLine = 5; S.pomberoPauseUntil = 19.5; S.playCigarettePuff(); ps().blowSmoke = 1.6; S.addLog('🚬 [BLOSS]: Han blåser ut röken rakt ner i bröstkorgen. "Ingen brådska."', '#ffd54f'); } },
-            { t: 19.5, run: rib(2, 6, '🦴 [REVBEN #2]: *KRAAK!* "¿Dónde metiste mi Caña?"', true) },
+            { t: 19.5, run: rib(2, 6, '🦴 [REVBEN #2]: *KRAAK!* Benet brister. Halvan lägger han nonchalant åt sidan, som om det vore en servett. "¿Dónde metiste mi Caña?"', true, 'aside') },
             { t: 21.5, run: () => { find('letter', 16, '💌 [FYND #2]: Ett kärleksbrev, aldrig skickat: "Min älskade Isabel..." El Pombero läser. Han snyftar.', 4.6)(); SFX.paper(S); } },
             { t: 24.4, run: () => { ps().tearT = 0; } },
             { t: 26.0, run: () => { S.pomberoLine = 17; } },
-            { t: 27.5, run: rib(3, 7, '🦴 [REVBEN #3]: *KNAK!* Klorna blir trötta.', false) },
+            { t: 27.5, run: rib(3, 7, '🦴 [REVBEN #3]: *KNAK!* Han granskar den vassa brottändan, flinar – och petar sig i tänderna med den.', false, 'tooth') },
             { t: 29.5, run: () => { S.pomberoLine = 8; S.pomberoGrinUntil = 32; S.playTendonSnap && S.playTendonSnap(); } },
-            { t: 31.0, run: rib(4, 9, '🦴 [REVBEN #4]: *KRRRAK!* "¡Ndaipóri mba\'eve gueteri!"', true) },
-            { t: 33.0, run: () => { find('tooth', 18, '🦷 [FYND #3]: En guldtand. Han biter i den för att se att den är äkta – och stoppar den i hattbandet.', 2.3)(); } },
-            { t: 34.0, run: () => SFX.bite(S) },
-            { t: 35.8, run: () => { S.pomberoLine = 10; S.pomberoPauseUntil = 37.2; SFX.squelch(S); S.camShake = 8; ps().dig = 1.2; } },
-            { t: 37.2, run: () => { find('heart', 19, '🫀 [FYND #4]: Ett hjärta, intorkat som ett russin. Han luktar på det och slänger det.', 1.4)(); } },
-            { t: 39.6, run: rib(5, 11, '🦴 [REVBEN #5]: *KRAAAK!* "...¡¿MBA\'EVE?!"', true) },
-            { t: 41.0, run: () => {
+            { t: 31.0, run: rib(4, 9, '🦴 [REVBEN #4]: *KRRRAK!* Han knäcker halvan i två till med tummen och slänger bitarna åt var sitt håll. "¡Ndaipóri mba\'eve gueteri!"', true, 'break2') },
+
+            // ───────────── RÖKPAUSEN ─────────────
+            { t: BREAK_AT, run: () => {
+                const st = ps(); st.held = null; st.standTarget = 1;
+                S.pomberoLine = 28; S.pomberoGrinUntil = 0;
+                S.playTendonSnap && S.playTendonSnap(); S.camShake = 5;
+                S.addLog('🧍 [PAUS]: El Pombero reser sig, knäpper ryggen med ett ljud som en trasig dörr och suckar tungt.', '#ffd54f');
+            } },
+            { t: BREAK_AT + 1.8, run: () => {
+                const st = ps(); st.cigBig = true; st.cigLit = true; SFX.match(S); st.puff = 1.4;
+                S.addLog('🚬 Han plockar fram en cigarr stor som en underarm och tänder den med eftertryck.', '#ffd54f');
+            } },
+            { t: BREAK_AT + 3.4, run: () => { const st = ps(); st.puff = 1.8; st.blowUp = 2.4; S.playCigarettePuff && S.playCigarettePuff(); } },
+            { t: BREAK_AT + 5.4, run: () => { S.pomberoLine = 29; S.addLog('💨 "Den här kommer från Kuba, din stackare."', '#ffd54f'); } },
+            { t: BREAK_AT + 8.0, run: () => { const st = ps(); st.puff = 1.8; st.blowUp = 2.8; st.ring = 0; S.playCigarettePuff && S.playCigarettePuff(); } },
+            { t: BREAK_AT + 9.4, run: () => { S.pomberoLine = 30; ps().philo = true; S.addLog('🧠 [VISDOM]: Han blickar upp mot katakombens tak och förklarar livets mening för ett lik.', '#b39ddb'); } },
+            { t: BREAK_AT + 13.0, run: () => { S.pomberoLine = 31; ps().philo = false; ps().stomp = 0; SFX.squelch(S); S.camShake = 9; S.addLog('🥾 Han sparkar till liket i sidan. "Inte ens ett tack!"', '#ff8a65'); } },
+            { t: BREAK_AT + 15.2, run: () => { const st = ps(); S.pomberoLine = 32; st.standTarget = 0; st.dig = 1.0; S.addLog('⚒️ "Nåväl. Tillbaka till arbetet." Han sätter sig på huk igen.', '#ffd54f'); } },
+            // ── efter pausen: fler fynd, och de blir inte mindre märkliga ──
+            { t: BREAK_AT + 17.4, run: () => { find('sock', 33, '🧦 [FYND #3]: En strumpa. En enda. Randig. Med hål på stortån.', 2.5)(); SFX.paper(S); } },
+            { t: BREAK_AT + 21.0, run: () => { find('duck', 34, '🦆 [FYND #4]: En gul gummianka. Den piper. I en conquistadors bröstkorg. Han ställer inga frågor.', 2.6)(); S.playSqueak && S.playSqueak(); } },
+
+            { t: SH(33.0), run: () => { find('tooth', 18, '🦷 [FYND #5]: En guldtand. Han biter i den för att se att den är äkta – och stoppar den i hattbandet.', 2.3)(); } },
+            { t: SH(34.0), run: () => SFX.bite(S) },
+            { t: SH(35.8), run: () => { S.pomberoLine = 10; S.pomberoPauseUntil = SH(37.2); SFX.squelch(S); S.camShake = 8; ps().dig = 1.2; } },
+            { t: SH(37.2), run: () => { find('heart', 19, '🫀 [FYND #6]: Ett hjärta, intorkat som ett russin. Han luktar på det och slänger det.', 1.4)(); } },
+            { t: SH(39.6), run: rib(5, 11, '🦴 [REVBEN #5]: *KRAAAK!* Han pekar med sin halva på liket som med en pekpinne. "...¡¿MBA\'EVE?!"', true, 'point') },
+            { t: SH(41.0), run: () => {
                 S.pomberoHeroReact = true;
                 const hKey = S.hero ? S.hero.key : 'bloom';
                 if (hKey === 'gomez' || hKey === 'villalba') S.speakLine && S.speakLine('Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo.', 'es-ES', 1.05, 0.95);
             } },
-            { t: 44.0, run: () => {
+            { t: SH(44.0), run: () => {
                 S.pomberoHeroReact = false; S.pomberoLine = 20; ps().held = 'flask'; ps().heldT = 0; ps().holdFor = 99; ps().triumph = 0;
                 SFX.sting(S); S.camShake = 6;
-                S.cinemaBanner = '🍶 ¡LA BOTA!'; S.addLog('🍶‼️ [FYND #5]: Längst in, under det sista revbenet: en läderflaska!', '#69f0ae');
+                S.cinemaBanner = '🍶 ¡LA BOTA!'; S.addLog('🍶‼️ [FYND #7]: Längst in, under det sista revbenet: en läderflaska!', '#69f0ae');
             } },
-            { t: 46.6, run: () => { ps().held = 'flask_open'; SFX.uncork(S); ps().drink = 0; ps().hatFall = 0; } },
-            { t: 47.6, run: () => { S.pomberoLine = 21; ps().drop = 0; } },
-            { t: 49.25, run: () => { SFX.plip(S); ps().drop = -1; } },
-            { t: 50.4, run: () => {
-                S.pomberoLine = 12; S.pomberoPauseUntil = 54; ps().held = null; ps().sad = true;
+            { t: SH(46.6), run: () => { ps().held = 'flask_open'; SFX.uncork(S); ps().drink = 0; ps().hatFall = 0; } },
+            { t: SH(47.6), run: () => { S.pomberoLine = 21; ps().drop = 0; } },
+            { t: SH(49.25), run: () => { SFX.plip(S); ps().drop = -1; } },
+            { t: SH(50.4), run: () => {
+                S.pomberoLine = 12; S.pomberoPauseUntil = SH(54); ps().held = null; ps().sad = true;
                 ps().tossed.push({ kind: 'flask_open', x: 470, y: 150, vx: 30, vy: 20, rot: 0.4, vr: 2, t: 0 });
                 S.speakLine && S.speakLine("Mba'eve...", 'es-PY', 0.2, 0.6);
                 S.cinemaBanner = '';
                 S.addLog('😔 [EN DROPPE]: En enda droppe. Cigarren hänger. "...Ni una gota."', '#b0bec5');
             } },
-            { t: 54.5, run: () => {
+            { t: SH(54.5), run: () => {
                 S.pomberoLine = 13; ps().sad = false; ps().rage = 0; ps().hatFall = -1; // smäller på sig hatten igen
                 S.playCensorBeep(0.4); S.camShake = 22;
                 S.speakLine && S.speakLine('Nde mondaha!', 'es-PY', 0.15, 0.7);
                 S.addLog('😡🔥 [RASERIET]: Han fimpar cigarren mot ett revben och vänder sig mot dig.', '#ff5252');
             } },
-            { t: 55.6, run: () => { ps().cigLit = false; SFX.noise(S, 0.3, 'highpass', 4000, 2000, 0.2); } }
+            { t: SH(55.6), run: () => { ps().cigLit = false; SFX.noise(S, 0.3, 'highpass', 4000, 2000, 0.2); } }
         ];
     }
 
     Object.assign(EM, {
-        pomberoDuration: 60,
+        pomberoDuration: 60 + SHIFT,
 
         startPomberoCanaSearchCutscene: function () {
             this.phase = 'takeover_anim';
@@ -659,7 +737,7 @@ window.EliteMelee = window.EliteMelee || {};
             this.pomberoSearchTimer = 0; this.pomberoSearchStep = 0; this.pomberoSmokePuffs = [];
             this.pomberoRibs = 0; this.pomberoSkullOpen = false; this.pomberoGrinUntil = 0; this.pomberoPauseUntil = 0;
             this.pomberoLine = 0; this.pomberoHeroReact = false;
-            this._pomb = { cigLit: false, puff: 0, held: null, heldT: 0, holdFor: 0, tossed: [], splats: [], lidT: -1, dig: 0, horn: -1, tearT: -1, blowSmoke: 0, drop: -2, drink: -1, triumph: -1, sad: false, rage: -1, toothInHat: false, hatFall: -1 };
+            this._pomb = { cigLit: false, puff: 0, held: null, heldT: 0, holdFor: 0, tossed: [], splats: [], lidT: -1, dig: 0, horn: -1, tearT: -1, blowSmoke: 0, drop: -2, drink: -1, triumph: -1, sad: false, rage: -1, toothInHat: false, hatFall: -1, stand: 0, standTarget: 0, cigBig: false, blowUp: 0, philo: false, flash: 0, crackT: -1, crackX: 0, stomp: -1, ribMode: null, snap2: false };
             this._pomberoEv = buildPomberoTimeline(this);
             this.usurper = { who: 'pombero', type: 'pombero', name: 'EL POMBERO', x: 620, y: 432, stage: 'pombero_cana_autopsy', timer: 0 };
             this.speakLine && this.speakLine('Moõpa oĩ che káña, nde mondaha!', 'es-PY', 0.25, 0.78);
@@ -680,6 +758,12 @@ window.EliteMelee = window.EliteMelee || {};
             // cigarrök
             if (st.cigLit && Math.random() < 0.22) this.pomberoSmokePuffs.push({ x: st.cigTipX || 400, y: st.cigTipY || 200, vx: -14 + Math.random() * 12, vy: -18 - Math.random() * 12, r: 3 + Math.random() * 4, a: 0.32 });
             if (st.blowSmoke > 0) { st.blowSmoke -= rawDt; if (Math.random() < 0.5) this.pomberoSmokePuffs.push({ x: 390 + Math.random() * 20, y: 232, vx: -50 + Math.random() * 30, vy: 34 + Math.random() * 26, r: 6 + Math.random() * 8, a: 0.38 }); }
+            // ställningen: huka (0) ↔ stå och sträcka på sig (1)
+            st.stand += (st.standTarget - st.stand) * Math.min(1, rawDt * 3.2);
+            if (st.blowUp > 0) { st.blowUp -= rawDt; if (Math.random() < 0.75) this.pomberoSmokePuffs.push({ x: (st.cigTipX || 400) - 4 + Math.random() * 14, y: (st.cigTipY || 120) - 6, vx: -26 + Math.random() * 18, vy: -62 - Math.random() * 44, r: 7 + Math.random() * 9, a: 0.42 }); }
+            if (st.flash > 0) st.flash = Math.max(0, st.flash - rawDt * 4.5);
+            if (st.crackT >= 0) { st.crackT += rawDt; if (st.crackT > 0.5) st.crackT = -1; }
+            if (st.stomp >= 0) st.stomp += rawDt;
             smokeStep(this.pomberoSmokePuffs, rawDt);
             if (this.pomberoSmokePuffs.length > 160) this.pomberoSmokePuffs.splice(0, this.pomberoSmokePuffs.length - 160);
             st.puff = Math.max(0, st.puff - rawDt * 1.5);
@@ -689,8 +773,21 @@ window.EliteMelee = window.EliteMelee || {};
             if (st.tearT >= 0) st.tearT += rawDt;
             if (st.held) {
                 st.heldT += rawDt;
+                if (st.held === 'rib' && st.ribMode === 'break2' && !st.snap2 && st.heldT > 0.55) {
+                    st.snap2 = true; this.playBoneCrunch(false); if (SFX.noise) SFX.noise(this, 0.05, 'highpass', 3000, 5000, 0.45); this.camShake = Math.max(this.camShake || 0, 6);
+                }
                 if (st.heldT > st.holdFor && st.held !== 'skull_shake') {
-                    if (st.held === 'tooth') { st.toothInHat = true; }
+                    if (st.held === 'rib') {
+                        const hx0 = st.handX || 450, hy0 = st.handY || 220, m = st.ribMode;
+                        const pc = (kind, vx, vy, vr, dx) => st.tossed.push({ kind, x: hx0 + (dx || 0), y: hy0, vx, vy, rot: 0.3, vr, t: 0 });
+                        if (m === 'shoulder') pc('rib', 170 + Math.random() * 50, -270, 9);                  // över axeln, utan att titta
+                        else if (m === 'aside') pc('rib', -45, -40, 1.4);                                    // läggs nonchalant åt sidan
+                        else if (m === 'tooth') pc('rib', 230, -150, 15);                                    // flickas bort efter tandpetandet
+                        else if (m === 'point') pc('rib', 12, 0, 2.2);                                       // tappas rakt ner, tråkigt
+                        else if (m === 'break2') { pc('rib', -90, -180, -8, -12); pc('rib_half', 130, -230, 11, 12); }
+                        SFX.clatter(this);
+                    }
+                    else if (st.held === 'tooth') { st.toothInHat = true; }
                     else if (st.held !== 'flask' && st.held !== 'flask_open') {
                         // kastas över axeln
                         st.tossed.push({ kind: st.held, x: st.handX || 470, y: st.handY || 200, vx: 140 + Math.random() * 60, vy: -260, rot: 0, vr: st.held === 'letter' ? 1.5 : 9, t: 0, flutter: st.held === 'letter' });
@@ -730,7 +827,7 @@ window.EliteMelee = window.EliteMelee || {};
             const t = this.pomberoSearchTimer;
             ctx.save();
             // långsam kameraåkning in mot liket under hela scenen + skak
-            const zoom = 1 + clamp(t / 60, 0, 1) * 0.12 + (st.triumph >= 0 && st.triumph < 0.6 ? (0.6 - st.triumph) * 0.08 : 0);
+            const zoom = 1 + clamp(t / (60 + SHIFT), 0, 1) * 0.12 + (st.triumph >= 0 && st.triumph < 0.6 ? (0.6 - st.triumph) * 0.08 : 0);
             const shx = this.camShake > 0 ? (Math.random() - 0.5) * this.camShake * 0.5 : 0, shy = this.camShake > 0 ? (Math.random() - 0.5) * this.camShake * 0.5 : 0;
             ctx.translate(W / 2 + shx, 250 + shy); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -250);
 
@@ -748,7 +845,8 @@ window.EliteMelee = window.EliteMelee || {};
             // ── El Pomberos pose beror på vad han gör ──
             const paused = t < (this.pomberoPauseUntil || 0);
             const digBob = st.dig > 0 ? Math.sin(now * 0.04) * 6 * st.dig : Math.sin(now * 0.004) * 2;
-            const P = { x: 440, y: 222 + digBob, lean: -0.12, cig: true, cigLit: st.cigLit, puff: st.puff, grin: t < (this.pomberoGrinUntil || 0), goldTooth: st.toothInHat, toothInHat: st.toothInHat, eyeGlow: 1, look: -2, sad: st.sad };
+            const stand = st.stand || 0;
+            const P = { x: 440, y: 222 + digBob - 34 * stand, footY: 222, stand, cigBig: st.cigBig, lean: -0.12 + 0.17 * stand, cig: true, cigLit: st.cigLit, puff: st.puff, grin: t < (this.pomberoGrinUntil || 0), goldTooth: st.toothInHat, toothInHat: st.toothInHat, eyeGlow: 1, look: -2, sad: st.sad };
             let hl = [330 + Math.sin(now * 0.02) * 10, 300], hr = [400 + Math.cos(now * 0.02) * 12, 302]; // händerna rotar i bröstet
             let bendL = 1, bendR = -1;
             if (t < 2.0) { hl = [262, 300]; hr = [300, 296]; P.headTilt = -0.15; }                   // greppar skalltaket
@@ -757,7 +855,26 @@ window.EliteMelee = window.EliteMelee || {};
             if (st.held === 'letter') { hl = [380, 250]; hr = [420, 258]; P.headTilt = 0.32; P.headDX = -8; P.headDY = 6; P.look = -1; P.lean = -0.06; P.sad = true; }
             if (st.held === 'tooth') { hl = [436, 200]; hr = [430, 258]; P.headTilt = 0.05; P.grin = st.heldT > 1.0 && st.heldT < 1.8; P.mouthOpen = st.heldT > 0.8 && st.heldT <= 1.0 ? 0.8 : 0; }
             if (st.held === 'heart') { hl = [436, 206]; hr = [400, 300]; P.headTilt = 0.18; P.look = 2; }
-            if (st.held === 'spoon') { hl = [420, 220]; hr = [400, 300]; P.headTilt = 0.1; }
+            if (st.held === 'spoon' || st.held === 'sock' || st.held === 'duck') { hl = [420, 220]; hr = [400, 300]; P.headTilt = 0.1; if (st.held !== 'spoon') { P.look = 2; P.grin = st.held === 'duck' && st.heldT > 1.0; P.mouthOpen = st.held === 'sock' ? 0.7 : 0; } }
+            if (st.held === 'rib') {
+                const m = st.ribMode;
+                if (m === 'shoulder') { hl = [436, 206 - Math.min(1, st.heldT * 2) * 6]; P.grin = true; P.headTilt = -0.06; }
+                else if (m === 'aside') { hl = [392, 292 + Math.min(1, st.heldT) * 6]; P.look = -1; P.headTilt = 0.1; }
+                else if (m === 'tooth') { hl = [408, 186 + Math.sin(now * 0.03) * 2]; P.headTilt = -0.1; P.grin = st.heldT > 1.1; P.look = 2; }
+                else if (m === 'point') { hl = [352 + Math.sin(now * 0.013) * 9, 238 + Math.cos(now * 0.01) * 6]; P.headTilt = -0.16; P.mouthOpen = 0.6 + 0.4 * Math.sin(now * 0.02); P.cig = true; }
+                else if (m === 'break2') { const k = st.snap2 ? 1 : 0; hl = [398 - k * 14, 262 + k * 6]; hr = [432 + k * 16, 262 + k * 8]; P.grin = st.snap2; P.look = 0; }
+            }
+            // rökpausen: står upp, handen på ryggen, cigarren i mungipan, blicken uppåt när han filosoferar
+            if (stand > 0.05) {
+                hl = [P.x - 74 + Math.sin(now * 0.002) * 3, P.y + 22];
+                hr = [P.x - 60, P.y - 18];
+                P.headTilt = -0.12 * stand; P.look = 0; P.eyeGlow = 1;
+                const cyc = (now * 0.0012) % 4;                                   // handen går upp till cigarren och ner igen
+                if (st.puff > 0.2 || st.blowUp > 0) { hr = [P.x - 44, P.y - 46]; P.headTilt = -0.28; P.mouthOpen = st.blowUp > 0 ? 0.9 : 0; }
+                if (st.philo) { hr = [P.x + 16 + Math.sin(now * 0.003) * 8, P.y - 96 + Math.cos(now * 0.004) * 6]; hl = [P.x - 78, P.y + 14]; P.headTilt = -0.32; P.look = -2; P.mouthOpen = 0.55 + 0.35 * Math.sin(now * 0.013); }
+                if (st.stomp >= 0 && st.stomp < 0.5) { P.lean += 0.12; hr = [P.x + 24, P.y + 28]; P.headTilt = 0.1; P.grin = true; }
+                P.sad = false;
+            }
             if (st.held === 'flask') { const k = ease(st.heldT / 0.6); hr = [lerp(400, 476, k), lerp(300, 110, k)]; hl = [372, 286]; P.headTilt = -0.2; P.eyeGlow = 1.35; P.grin = true; P.lean = 0.05; }
             if (st.held === 'flask_open') {
                 const k = ease((st.drink || 0) / 0.9);
@@ -779,7 +896,7 @@ window.EliteMelee = window.EliteMelee || {};
             drawPomberoArm(ctx, sL[0], sL[1], hl[0], hl[1], bendL, now);
             st.handX = hl[0]; st.handY = hl[1];
             // cigarrens glödspets (för röken)
-            st.cigTipX = P.x - 18 - 30 - Math.cos(P.cigAngle || 0.35) * 41; st.cigTipY = P.y - 78 + 26 - Math.sin(P.cigAngle || 0.35) * 41;
+            const cl = 41 * (st.cigBig ? 1.5 : 1); st.cigTipX = P.x - 18 - 30 - Math.cos(P.cigAngle || 0.35) * cl; st.cigTipY = P.y - 78 + 26 - Math.sin(P.cigAngle || 0.35) * cl;
 
             // föremål i handen
             if (st.horn >= 0) drawLidHorn(ctx, 376, 168, -1.25);
@@ -793,6 +910,11 @@ window.EliteMelee = window.EliteMelee || {};
                     ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gl = ctx.createRadialGradient(hr[0] + 4, hr[1] - 20, 0, hr[0] + 4, hr[1] - 20, 70);
                     gl.addColorStop(0, 'rgba(255,230,150,' + (0.5 * (1 - st.heldT / 2.4)) + ')'); gl.addColorStop(1, 'rgba(255,200,100,0)'); ctx.fillStyle = gl; ctx.fillRect(hr[0] - 70, hr[1] - 90, 140, 140); ctx.restore();
                 }
+            }
+            else if (st.held === 'rib') {
+                const m = st.ribMode;
+                if (m === 'break2') { if (st.snap2) { drawItem(ctx, 'rib', hl[0], hl[1], -0.35, 1.1, now); drawItem(ctx, 'rib_half', hr[0], hr[1], 0.5, 1.1, now); } else drawItem(ctx, 'rib', (hl[0] + hr[0]) / 2, hl[1], 0, 1.35, now); }
+                else drawItem(ctx, 'rib', hl[0], hl[1] - 2, m === 'shoulder' ? -0.45 : (m === 'aside' ? 0.15 : (m === 'tooth' ? -1.0 : 0.5)), 1.3, now);
             }
             else if (st.held) drawItem(ctx, st.held, hl[0], hl[1] - 6, 0.3, 1.3, now);
 
@@ -812,6 +934,12 @@ window.EliteMelee = window.EliteMelee || {};
 
             // kastade föremål
             st.tossed.forEach(o => drawItem(ctx, o.kind, o.x, o.y, o.rot, 1.1, now));
+            // knäckstjärna där revbenet gick av
+            if (st.crackT >= 0) {
+                const k = st.crackT / 0.5; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,245,210,' + (0.95 * (1 - k)) + ')'; ctx.lineWidth = 2.4 * (1 - k) + 0.5; ctx.lineCap = 'round';
+                for (let a = 0; a < 9; a++) { const ang = a * 0.7 + 0.3, r0 = 5 + k * 12, r1 = 14 + k * 46 * (0.6 + 0.4 * ((a * 7) % 5) / 4); ctx.beginPath(); ctx.moveTo(st.crackX + Math.cos(ang) * r0, 306 + Math.sin(ang) * r0); ctx.lineTo(st.crackX + Math.cos(ang) * r1, 306 + Math.sin(ang) * r1); ctx.stroke(); }
+                ctx.restore();
+            }
             // hatten som trillat av när han lutade sig bakåt för att dricka
             if (st.hatFall >= 0) { const k = ease(st.hatFall / 0.7); drawHatAlone(ctx, lerp(440, 560, k), lerp(110, 360, k) - Math.sin(k * Math.PI) * 40, lerp(-0.4, 0.25, k) + k * 6.28, st.toothInHat); }
             smokeDraw(ctx, this.pomberoSmokePuffs);
@@ -821,6 +949,7 @@ window.EliteMelee = window.EliteMelee || {};
                 for (let i = 0; i < 4; i++) { const k = ((st.horn * 1.6 + i * 0.25) % 1); ctx.strokeStyle = 'rgba(255,230,180,' + (0.4 * (1 - k)) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(350, 190, 20 + k * 110, -0.6, 0.6); ctx.stroke(); }
             }
 
+            if (st.flash > 0) { ctx.save(); ctx.fillStyle = 'rgba(255,240,215,' + (0.26 * st.flash) + ')'; ctx.fillRect(0, 0, w, h); ctx.restore(); }
             lightPass(ctx, 200, 160, 900, now);
             // varm kantljus från facklan på Pomberos vänstra sida
             ctx.save(); ctx.globalCompositeOperation = 'lighter';

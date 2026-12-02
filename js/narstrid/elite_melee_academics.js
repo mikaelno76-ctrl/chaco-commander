@@ -140,6 +140,12 @@ window.EliteMelee = window.EliteMelee || {};
                 voice: 'Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.'
             },
             {
+                t: 38.4, abs: true, speaker: 'claude', duration: 8.0,
+                title: '🩺 ÖVERLÄKARE DR. CLAUDE (Palliativ filosofi):',
+                text: '«Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.»',
+                voice: 'Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.'
+            },
+            {
                 t: 41.4, speaker: 'gemini', duration: 8.2,
                 when: (S) => !!(S.hero && S.hero.key === 'gomez'),   // (Villalbas hjärna tar aldrig över – hon har en egen scen)
                 title: '🧠 PROF. GEMINI (Evolutionär attraktionspsykologi):',
@@ -290,7 +296,9 @@ window.EliteMelee = window.EliteMelee || {};
             for (let i = 0; i < list.length; i++) {
                 const item = list[i];
                 const key = sceneId + '_' + i;
-                if (t >= item.t && !this._triggeredAcademicKeys[key]) {
+                // (Pomberos rökpaus flyttar allt efter den; cues med abs:true står på scenens egen klocka)
+                const shift = (sceneId === 'pombero' && !item.abs && item.t > (this.POMB_BREAK_AT || 1e9)) ? (this.POMB_SHIFT || 0) : 0;
+                if (t >= item.t + shift && !this._triggeredAcademicKeys[key]) {
                     this._triggeredAcademicKeys[key] = true;
                     if (item.when && !item.when(this)) continue;   // kommentaren gäller inte den här hjälten
                     return this.startAcademicCue(item);

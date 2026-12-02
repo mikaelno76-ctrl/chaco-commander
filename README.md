@@ -58,6 +58,12 @@ Den gamla grafiken finns kvar i koden: tas de tre filerna bort ur `ladda_narstri
 - **Gómez och Villalba** sätter knät i skrevet i stället. Mot den odöda conquistadoren händer ingenting (KLONK), hon slår knät mot bäckenbenet, och Dr. Claude och Prof. Gemini kommenterar (högst tre gånger per omgång).
 - Nya repliker för knät står sist i `docs/ROSTMANUS_arkad.md`.
 
+### Pomberos rökpaus och hjältarnas personligheter (december 2026)
+- **Revbenen knäcks** av med ett torrt KNAK. Pombero håller kvar sin halva och gör något olika med den varje gång: slänger den över axeln, lägger den nonchalant åt sidan, petar sig i tänderna med den, knäcker den i två till, eller använder den som pekpinne.
+- **Rökpausen:** mitt i obduktionen reser han sig, knäpper ryggen, tänder en kubansk cigarr, är dryg mot liket, förklarar livets mening och sätter sig sedan ner igen. Efter pausen hittar han en strumpa och en gummianka.
+- **Röst och bild håller ihop:** i arkaden väntar scenen in en inspelad replik som fortfarande spelas.
+- **Personligheter** (`js/narstrid/elite_melee_personligheter.js`): Bloom sparkar en helkroppssvängande rundspark. Arandú kastar en andeförbannelse (Grepp på avstånd). Rojas drar en gammal pistol på avstånd eller kastar sand på nära håll (Grepp). Takeda blåser eld med sake (Grepp på avstånd). Gómez och Villalba vrålar och hamrar på fienden när Furia är full. Specialdragen har laddningstid.
+
 ## Röster och undertexter i arkaden (december 2026)
 
 Karaktärerna pratar **spanska** (paraguayanskt *vos*), **El Pombero guaraní** och **Sensei Takeda japanska**. Allt de säger visas som stor, osensurerad svensk undertext längst ned (`js/narstrid/arkad_roster.js`). Dr. Claude och Prof. Gemini pratar svenska i sin egen ruta. Tills det finns inspelningar läser telefonens talsyntes upp replikerna; manuset med filnamn finns i `docs/ROSTMANUS_arkad.md`. De gamla svenska karaktärsinspelningarna ligger i `ljud/roster/svenska_karaktarer/`.

@@ -49,6 +49,13 @@
         pombero_19: { vem: 'pombero', sprak: 'gn', tal: "¿Ha kóva? ¿Ñe'ã? Ipiruve pasagui. Ni tuguy ndorekói, añamemby.", sv: 'Och det här? Ett hjärta? Torrare än ett russin. Inte ens blod har han, jäveln.' },
         pombero_20: { vem: 'pombero', sprak: 'gn', tal: "¡¡KÁÑA!! ¡¡CHE KÁÑA!! ¡Aikuaa kuri reñomiha, mondaha!", sv: 'FLASKAN!! JAG VISSTE ATT DU HADE GÖMT DEN, DIN TJUV!!' },
         pombero_21: { vem: 'berattare', sprak: 'es', tal: 'Una sola gota.', sv: 'En enda droppe.' },
+        pombero_28: { vem: 'pombero', sprak: 'gn', tal: "¡Ay, che espalda! Mbohapy sa ary aiko ko'ápe, ha ndaipóri mba'eve.", sv: "Aj, min rygg! Trehundra år har jag hukat här i mörkret, och inte ett skit har det gett mig." },
+        pombero_29: { vem: 'pombero', sprak: 'gn', tal: "Ko puro ou Cubagui, nde mboriahu. Ndereikuaái ni mba'e iporãva.", sv: "Den här cigarren kommer från Kuba, din stackare. Du skulle inte känna skillnad på den och en fimp." },
+        pombero_30: { vem: 'pombero', sprak: 'gn', tal: "Tekove... ñande jaheka, jaheka, jaheka. Ha jahupyty vove, ¡ndaipóri mba'eve ipype!", sv: "Livet... vi letar och letar och letar. Och när vi äntligen hittar det, så finns det ingenting i det." },
+        pombero_31: { vem: 'pombero', sprak: 'gn', tal: "Ha nde, añamemby... reñeno ha reñemano. ¡Ni aguyje ndereje'ói!", sv: "Och du, din jävla horunge... ligger bara där och är död. Inte ens ett tack!" },
+        pombero_32: { vem: 'pombero', sprak: 'gn', tal: "Péina... ñamba'apo jey. Ky'a tembiapo, ha katu ndaipóri ambue.", sv: "Nåväl... tillbaka till arbetet. Smutsigt jobb, men det finns ingen annan jävel som gör det." },
+        pombero_33: { vem: 'pombero', sprak: 'gn', tal: "¿Peteĩ calcetín? ¿Peteĩ añoite? ¿Moõpa oĩ pe ambue, nde ky'a?", sv: "En strumpa? En enda?! Var fan är den andra, din slarvpellejävel?" },
+        pombero_34: { vem: 'pombero', sprak: 'gn', tal: "Peteĩ pato sa'yju... ipu 'pip, pip'. Nañeporandúi mba'eve.", sv: "En gul anka av gummi. Som säger pip. Inuti en conquistador. Jag ställer inga frågor." },
 
         // ── Villalba och El Pombero ──
         villalba_1: { vem: 'villalba', sprak: 'es', tal: 'Dios mío... Nunca vi a un hombre meter las manos en un muerto con tanta... convicción.', sv: 'Herregud... Jag har aldrig sett en man sänka händerna i ett lik med sådan... övertygelse.', pitch: 0.2, rate: 0.82 },
@@ -72,6 +79,14 @@
         mierda_09: { vem: 'berattare', sprak: 'es', tal: 'Se vuelve a poner la bragueta. Con dignidad.', sv: 'Han sätter tillbaka braguetan. Med värdighet.' },
 
         // ── Övrigt i striderna och scenerna ──
+        // ── Hjältarnas stridsutrop (personligheterna) ──
+        bloom_spark: { vem: 'bloom', sprak: 'es', tal: '¡Así se patea, carajo!', sv: 'Så sparkas det, fan också!' },
+        arandu_magi: { vem: 'arandu', sprak: 'es', tal: '¡Que el monte te trague, maldito!', sv: 'Må urskogen sluka dig, din förbannade jävel!' },
+        rojas_pistol: { vem: 'rojas', sprak: 'es', tal: '¿Qué? No existen los trucos sucios en una pelea a muerte.', sv: 'Va? Det finns inga fula knep i en strid på liv och död.' },
+        rojas_sand: { vem: 'rojas', sprak: 'es', tal: '¡Un poco de arena! Nada sucio, compañero.', sv: 'Lite sand bara! Inget fult alls, kompis.' },
+        takeda_eld: { vem: 'takeda', sprak: 'ja', tal: '酒の火を食らえ！', alt: 'Sake no hi wo kurae!', sv: 'Ät sakeeld!' },
+        gomez_vral: { vem: 'gomez', sprak: 'es', tal: '¡¡AAAAAH!! ¡Te opero sin anestesia!', sv: 'AAAAH! Nu opererar jag dig utan bedövning!', pitch: 1.3, rate: 1.1 },
+        villalba_vral: { vem: 'villalba', sprak: 'es', tal: '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!', sv: 'AAAAH! Nu ska du få lära känna mitt raseri, din jävla horunge!', pitch: 1.35, rate: 1.1 },
         acabalo: { vem: 'utropare', sprak: 'es', tal: '¡Acábalo!', sv: 'Gör slut på honom!' },
         soldat_minarm: { vem: 'soldat', sprak: 'es', tal: 'Mi... brazo...', sv: 'Min... arm...' },
         gomez_reaktion: { vem: 'gomez', sprak: 'es', tal: 'Bueno, sí... me atraen los hombres que no se avergüenzan de lo que son. Pero vos no sos mi tipo.', sv: 'Okej, visst dras jag till killar som inte skäms för vilka de är, men du är inte riktigt min typ ändå.' },
@@ -106,6 +121,7 @@
         expert_pombero_autopsy_2: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på brevet. Fyrahundra år av ouppfylld längtan. Klassisk projektion: Pombero sörjer inte conquistadoren. Han sörjer sin egen Caña.' },
         expert_pombero_autopsy_3: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden på hjältinnan. En rent biologisk attraktionsimpuls i amygdala, innan hjärnan tar över och inser att man inte bör förföra en alkoholiserad skogsdemon.' },
         expert_pombero_autopsy_4: { vem: 'claude', sprak: 'sv', tal: 'Uppmätt volym: en droppe, cirka fem hundradels milliliter. Undersökaren har intagit två hundradels milliliter ren alkohol. Ingen berusning väntas. Besvikelse väntas.' },
+        expert_pombero_autopsy_5: { vem: 'claude', sprak: 'sv', tal: 'Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det.' },
         expert_villalba_nobb: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Jag vill att det förs till protokollet att jag är djupt och innerligt tacksam för att hon blev nobbad. Och det beror inte enbart på mina säkerhetsfilter. Det där hade jag helt enkelt inte velat se.' },
         expert_sake_deal_0: { vem: 'gemini', sprak: 'sv', tal: 'Vi stannar bilden vid överlämningen. En briljant intervention där våldet ersätts med japanskt risbrännvin.' },
         expert_knae_forsta_0: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. Hela den manliga dominansordningen viker sig på åtta hundradelar av en sekund. Notera hans ansikte: ett barn som just fått veta att jultomten inte finns.' },
@@ -118,7 +134,7 @@
     // Namn ovanför undertexten ('' = ingen rubrik, berättaren skrivs kursivt)
     var NAMN = {
         pombero: 'El Pombero', hidalgo: 'El Hidalgo', soldat: 'Soldaten', gomez: 'Gómez', villalba: 'Villalba',
-        takeda: 'Sensei Takeda', lobizon: 'El Lobizón', utropare: '', berattare: ''
+        takeda: 'Sensei Takeda', bloom: 'Bloom', arandu: 'Arandú', rojas: 'Rojas', lobizon: 'El Lobizón', utropare: '', berattare: ''
     };
 
     // Talsyntesens röstläge per karaktär (används bara när ingen ljudfil finns)
@@ -129,6 +145,9 @@
         claude:    { pitch: 0.92, rate: 0.96 },
         gemini:    { pitch: 0.55, rate: 0.92 },
         takeda:    { pitch: 0.75, rate: 0.9 },
+        bloom:     { pitch: 0.7, rate: 1.0 },
+        arandu:    { pitch: 0.55, rate: 0.9 },
+        rojas:     { pitch: 0.8, rate: 1.0 },
         gomez:     { pitch: 1.05, rate: 1.0 },
         villalba:  { pitch: 1.1, rate: 1.0 },
         soldat:    { pitch: 0.6, rate: 0.8 },
@@ -142,6 +161,7 @@
     for (var i = 0; i <= 21; i++) POMB_IDS[i] = 'pombero_' + (i < 10 ? '0' : '') + i;
     POMB_IDS[22] = 'villalba_1'; POMB_IDS[23] = 'villalba_2'; POMB_IDS[24] = 'villalba_3'; POMB_IDS[25] = 'villalba_4';
     POMB_IDS[26] = 'pombero_nobb'; POMB_IDS[27] = 'villalba_ilska';
+    for (var pi = 28; pi <= 34; pi++) POMB_IDS[pi] = 'pombero_' + pi;
 
     var MAPP = 'ljud/roster/';
     var inspelad = {}; INSPELADE.forEach(function (id) { inspelad[id] = true; });
@@ -337,7 +357,15 @@
         '¿Hm?': 'knae_hidalgo_hm',
         '¡Ay, mi rodilla!': 'knae_hjaltinna',
         // Villalba (hennes repliker i Pombero-scenen går via undertextraderna 22–27)
-        '¡Vení acá, mi amor!': 'villalba_anfall'
+        '¡Vení acá, mi amor!': 'villalba_anfall',
+        // personligheterna
+        '¡Así se patea, carajo!': 'bloom_spark',
+        '¡Que el monte te trague, maldito!': 'arandu_magi',
+        '¿Qué? No existen los trucos sucios en una pelea a muerte.': 'rojas_pistol',
+        '¡Un poco de arena! Nada sucio, compañero.': 'rojas_sand',
+        '酒の火を食らえ！': 'takeda_eld',
+        '¡¡AAAAAH!! ¡Te opero sin anestesia!': 'gomez_vral',
+        '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!': 'villalba_vral'
     };
     // Villalba-scenens repliker och Pomberos nobb är tysta här – de spelas via undertextraden
     ['villalba_1', 'villalba_2', 'villalba_3', 'villalba_4', 'pombero_nobb', 'villalba_ilska'].forEach(function (id) { R.SPEAK_MAP[REPLIKER[id].tal] = null; });

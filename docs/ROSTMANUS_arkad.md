@@ -112,3 +112,39 @@ Samma regi som förut: Dr. Claude platt och kliniskt nedlåtande, Prof. Gemini d
 | `expert_knae_conq_1.mp3` | Fascinerande. Hon såg honom själv misslyckas med att urinera för bara en stund sedan, och ändå siktar hon exakt dit. Freud kallar det upprepningstvång. Jag kallar det slöseri med ett fullt fungerande knä. |
 | `expert_knae_conq_1b.mp3` | Fascinerande. Hon angriper en fallisk makt som varit rent symbolisk sedan Filip den andres regering. Freud hade kallat det förskjutning. Jag kallar det slöseri med ett fullt fungerande knä. |
 | `expert_knae_conq_2.mp3` | Tredje försöket. Utfall: identiskt. Inom medicinen kallar vi det här ett kontrollerat experiment. Inom psykiatrin kallar vi det något helt annat. |
+
+## Nytt: El Pombero tar en rökpaus (7 repliker, guaraní/jopara)
+
+Regi: han reser sig och stönar, tänder en cigarr som en underarm, är dryg, överlägsen och djupt uttråkad av liket. Visdomsorden (30) sägs nästan viskande, som om han avslöjade något stort. Strumpan och gummiankan (33–34) sägs med uppriktig, mild förvåning.
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `pombero_28.mp3` | ¡Ay, che espalda! Mbohapy sa ary aiko ko'ápe, ha ndaipóri mba'eve. | Aj, min rygg! Trehundra år har jag hukat här i mörkret, och inte ett skit har det gett mig. |
+| `pombero_29.mp3` | Ko puro ou Cubagui, nde mboriahu. Ndereikuaái ni mba'e iporãva. | Den här cigarren kommer från Kuba, din stackare. Du skulle inte känna skillnad på den och en fimp. |
+| `pombero_30.mp3` | Tekove... ñande jaheka, jaheka, jaheka. Ha jahupyty vove, ¡ndaipóri mba'eve ipype! | Livet... vi letar och letar och letar. Och när vi äntligen hittar det, så finns det ingenting i det. |
+| `pombero_31.mp3` | Ha nde, añamemby... reñeno ha reñemano. ¡Ni aguyje ndereje'ói! | Och du, din jävla horunge... ligger bara där och är död. Inte ens ett tack! |
+| `pombero_32.mp3` | Péina... ñamba'apo jey. Ky'a tembiapo, ha katu ndaipóri ambue. | Nåväl... tillbaka till arbetet. Smutsigt jobb, men det finns ingen annan jävel som gör det. |
+| `pombero_33.mp3` | ¿Peteĩ calcetín? ¿Peteĩ añoite? ¿Moõpa oĩ pe ambue, nde ky'a? | En strumpa? En enda?! Var fan är den andra, din slarvpellejävel? |
+| `pombero_34.mp3` | Peteĩ pato sa'yju... ipu 'pip, pip'. Nañeporandúi mba'eve. | En gul anka av gummi. Som säger pip. Inuti en conquistador. Jag ställer inga frågor. |
+
+## Nytt: hjältarnas stridsutrop (7 repliker)
+
+| Filnamn | Säger | Svensk undertext |
+|---|---|---|
+| `bloom_spark.mp3` | ¡Así se patea, carajo! | Så sparkas det, fan också! |
+| `arandu_magi.mp3` | ¡Que el monte te trague, maldito! | Må urskogen sluka dig, din förbannade jävel! |
+| `rojas_pistol.mp3` | ¿Qué? No existen los trucos sucios en una pelea a muerte. | Va? Det finns inga fula knep i en strid på liv och död. |
+| `rojas_sand.mp3` | ¡Un poco de arena! Nada sucio, compañero. | Lite sand bara! Inget fult alls, kompis. |
+| `takeda_eld.mp3` | 酒の火を食らえ！ | Ät sakeeld! |
+| `gomez_vral.mp3` | ¡¡AAAAAH!! ¡Te opero sin anestesia! | AAAAH! Nu opererar jag dig utan bedövning! |
+| `villalba_vral.mp3` | ¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta! | AAAAH! Nu ska du få lära känna mitt raseri, din jävla horunge! |
+
+*Regi:* Bloom är sammanbiten och stolt. Arandú sjunger nästan, lågt och mörkt. Rojas är lent ironisk, som en man som aldrig ljugit i sitt liv. Takeda kort och hårt, ett enda utandningsrop. Gómez och Villalba: börja med ett riktigt vrål (AAAAAH!) och säg sedan resten mellan hoppande andetag, rakt ut och vilt.
+
+## Nytt: expertkommentar under rökpausen (1 replik, svenska)
+
+| Filnamn | Säger |
+|---|---|
+| `expert_pombero_autopsy_5.mp3` | Undersökaren har avbrutit ingreppet för att redogöra för livets mening inför ett lik. Jag noterar att hans slutsats stämmer exakt med obduktionsfyndet: det finns ingenting i det. Cigarren är kubansk. Det är det enda i rummet som är det. |
+
+*Regi:* Dr. Claude, platt och kliniskt nedlåtande.
