@@ -19,10 +19,10 @@ window.EliteMelee = window.EliteMelee || {};
 
     // Repliker (samma texter står i arkad_roster.js – där får de svensk undertext och röst)
     const T = {
-        v1: 'Dios mío... Nunca vi a un hombre meter las manos en un muerto con tanta... convicción.',
-        v2: 'Esos hombros peludos... Quiero hundir mis dedos en ellos como raíces en la tierra mojada, y no soltarte nunca más.',
-        v3: 'Tu olor a tabaco negro y a monte me enciende la sangre. Algo antiguo se despierta en mí. Algo que no tiene nombre.',
-        v4: 'Quiero que nos abracemos hasta desmayarnos. Y cuando despierte... quiero empezar otra vez desde el principio. Y otra vez. Y otra vez.',
+        v1: 'Dios mío... mirá esos hombros... como raíces salvajes en tierra fértil. Nunca vi a un hombre meter las manos en un muerto con tanta convicción. Algo se me mueve adentro, algo muy hondo.',
+        v2: 'Siento un fuego que me sube desde las plantas de los pies, me atraviesa el vientre y me quema la garganta. Quiero hundir mis dedos en esos hombros peludos y no soltarte nunca más.',
+        v3: 'Tu olor a tabaco negro y a monte me enciende la sangre. Quiero perder toda la razón, entregarme a esa bestia hermosa, sin freno, sin vergüenza, sin mañana.',
+        v4: 'Quiero que nos abracemos hasta desmayarnos, hasta que el corazón se pare. Y cuando despierte, quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. Hasta que el mundo entero se haya quemado hasta las cenizas.',
         nobb: "...¿Ndaikatúipa chepytyvõ aheka hag̃ua che káña, reñe'ẽ rangue?",
         ilska: '¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver!',
         anfall: '¡Vení acá, mi amor!'
@@ -31,10 +31,10 @@ window.EliteMelee = window.EliteMelee || {};
 
     // Undertextrader för det stora spelet (rad 22–27 i Pombero-scenen)
     const LINES = [
-        /*22*/ { g: '', e: '«' + T.v1 + '»', s: 'Herregud... Jag har aldrig sett en man sänka händerna i ett lik med sådan... övertygelse.' },
-        /*23*/ { g: '', e: '«' + T.v2 + '»', s: 'De där lurviga axlarna... Jag vill borra ner fingrarna i dem som rötter i blöt jord, och aldrig någonsin släppa taget.' },
-        /*24*/ { g: '', e: '«' + T.v3 + '»', s: 'Din doft av svarttobak och vildmark sätter eld på mitt blod. Något urgammalt vaknar i mig. Något som saknar namn.' },
-        /*25*/ { g: '', e: '«' + T.v4 + '»', s: 'Jag vill att vi omfamnar varandra tills vi svimmar. Och när jag vaknar... vill jag börja om från början. Och igen. Och igen.' },
+        /*22*/ { g: '', e: '«' + T.v1 + '»', s: 'Herregud... se på de där axlarna... som vilda rötter i bördig jord. Jag har aldrig sett en man sänka händerna i ett lik med sådan övertygelse. Något rör sig inuti mig, något mycket djupt.' },
+        /*23*/ { g: '', e: '«' + T.v2 + '»', s: 'Jag känner en eld som stiger från fotsulorna, genom magen och bränner i halsen. Jag vill borra ner fingrarna i de där lurviga axlarna och aldrig någonsin släppa taget.' },
+        /*24*/ { g: '', e: '«' + T.v3 + '»', s: 'Din doft av svarttobak och vildmark sätter eld på mitt blod. Jag vill förlora allt förnuft, ge mig hän åt det där vackra odjuret, utan broms, utan skam, utan i morgon.' },
+        /*25*/ { g: '', e: '«' + T.v4 + '»', s: 'Jag vill att vi omfamnar varandra tills vi svimmar, tills hjärtat stannar. Och när jag vaknar vill jag börja om från början. Och igen. Och igen. Tills hela världen har brunnit ner till aska.' },
         /*26*/ { g: '"' + T.nobb + '"', e: '"...¿No podés ayudarme a buscar mi caña en vez de hablar?"', s: '...Kan du inte hjälpa mig att leta efter spriten i stället för att prata?' },
         /*27*/ { g: '', e: '«' + T.ilska + '»', s: 'Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se!' }
     ];
@@ -55,20 +55,20 @@ window.EliteMelee = window.EliteMelee || {};
                 V().pip = true; V().mood = 'love'; V().line = 1;
                 S.pomberoHeroReact = false;            // han märker ingenting – han letar
                 S.cinemaBanner = '💘 ¡AMOR A PRIMERA VISTA!';
-                say(22, T.v1, 0.2, 0.82);
+                say(22, T.v1, 0.25, 0.76);
                 ps().dig = 1.3;
                 S.addLog('💘 [VILLALBA]: Cabo Juana Villalba har slutat blinka.', '#ff80ab');
             } },
             { t: 44.2, run: gräv(1.4) },
-            { t: 47.6, run: () => { V().line = 2; S.cinemaBanner = ''; say(23, T.v2, 0.2, 0.82); ps().dig = 1.1; } },
+            { t: 47.6, run: () => { V().line = 2; S.cinemaBanner = ''; say(23, T.v2, 0.2, 0.8); ps().dig = 1.1; } },
             { t: 50.8, run: gräv(1.4) },
             { t: 54.0, run: () => {
-                V().line = 3; say(24, T.v3, 0.2, 0.82);
+                V().line = 3; say(24, T.v3, 0.16, 0.84);
                 const st = ps(); if (st) { st.puff = 1; st.blowSmoke = 1.8; }
                 if (S.playCigarettePuff) S.playCigarettePuff();
             } },
             { t: 57.6, run: gräv(1.3) },
-            { t: 60.6, run: () => { V().line = 4; say(25, T.v4, 0.2, 0.82); ps().dig = 1.0; } },
+            { t: 60.6, run: () => { V().line = 4; say(25, T.v4, 0.12, 0.9); ps().dig = 1.0; } },
             { t: 64.2, run: gräv(1.4) },
             // Han slutar gräva. Tittar upp. Lång paus.
             { t: 67.8, run: () => { S.pomberoHeroReact = true; S.pomberoPauseUntil = 74.5 + SH; } },

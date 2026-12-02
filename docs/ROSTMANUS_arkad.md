@@ -44,14 +44,14 @@ Tills det finns inspelningar läser telefonens egen talsyntes upp replikerna på
 
 ## Cabo Juana Villalba (spanska) – 6 repliker
 
-*Regi:* `villalba_1`–`villalba_4` är hennes bekännelse när hon ser El Pombero rota i liket: **mörk baryton, långsam, hes och sammetslen** – rösten ska avslöja allt innan orden gör det. Aldrig vulgär; åtrån är för stor för fula ord. `villalba_ilska` är när proppen går efter nobben: plötsligt hennes egen röst, hög och vass – kontrasten mot barytonen är poängen. `villalba_anfall` skriks i språnget när hon flyger på honom.
+*Regi:* `villalba_1`–`villalba_4` är hennes monolog när hon ser El Pombero rota i liket. Den ska **byggas upp som en feber**: börja nästan viskande och hypnotisk (1), låt rösten stiga (2 och 3) och spräck den sista (4) i en skälvande, nästan brusten fräsch passion. **Rösten ska komma underifrån: från nedre delen av magen, pressas upp genom hela kroppen och tvingas ut, hes, mörk och sammetslen, som om hon inte riktigt kan hålla tillbaka den.** Andas hörbart mellan meningarna. Ingen skådespelarvibrato, bara tyngd. Den mörka baryton-känslan ska finnas hela vägen, men intensiteten ökar för varje replik. Sista raden ('Hasta que el mundo entero se haya quemado hasta las cenizas') nästan viskad igen, som efter en explosion.
 
 | Filnamn | Säger | Svensk undertext |
 |---|---|---|
-| `villalba_1.mp3` | Dios mío... Nunca vi a un hombre meter las manos en un muerto con tanta... convicción. | Herregud... Jag har aldrig sett en man sänka händerna i ett lik med sådan... övertygelse. |
-| `villalba_2.mp3` | Esos hombros peludos... Quiero hundir mis dedos en ellos como raíces en la tierra mojada, y no soltarte nunca más. | De där lurviga axlarna... Jag vill borra ner fingrarna i dem som rötter i blöt jord, och aldrig någonsin släppa taget. |
-| `villalba_3.mp3` | Tu olor a tabaco negro y a monte me enciende la sangre. Algo antiguo se despierta en mí. Algo que no tiene nombre. | Din doft av svarttobak och vildmark sätter eld på mitt blod. Något urgammalt vaknar i mig. Något som saknar namn. |
-| `villalba_4.mp3` | Quiero que nos abracemos hasta desmayarnos. Y cuando despierte... quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. | Jag vill att vi omfamnar varandra tills vi svimmar. Och när jag vaknar... vill jag börja om från början. Och igen. Och igen. |
+| `villalba_1.mp3` | Dios mío... mirá esos hombros... como raíces salvajes en tierra fértil. Nunca vi a un hombre meter las manos en un muerto con tanta convicción. Algo se me mueve adentro, algo muy hondo. | Herregud... se på de där axlarna... som vilda rötter i bördig jord. Jag har aldrig sett en man sänka händerna i ett lik med sådan övertygelse. Något rör sig inuti mig, något mycket djupt. |
+| `villalba_2.mp3` | Siento un fuego que me sube desde las plantas de los pies, me atraviesa el vientre y me quema la garganta. Quiero hundir mis dedos en esos hombros peludos y no soltarte nunca más. | Jag känner en eld som stiger från fotsulorna, genom magen och bränner i halsen. Jag vill borra ner fingrarna i de där lurviga axlarna och aldrig någonsin släppa taget. |
+| `villalba_3.mp3` | Tu olor a tabaco negro y a monte me enciende la sangre. Quiero perder toda la razón, entregarme a esa bestia hermosa, sin freno, sin vergüenza, sin mañana. | Din doft av svarttobak och vildmark sätter eld på mitt blod. Jag vill förlora allt förnuft, ge mig hän åt det där vackra odjuret, utan broms, utan skam, utan i morgon. |
+| `villalba_4.mp3` | Quiero que nos abracemos hasta desmayarnos, hasta que el corazón se pare. Y cuando despierte, quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. Hasta que el mundo entero se haya quemado hasta las cenizas. | Jag vill att vi omfamnar varandra tills vi svimmar, tills hjärtat stannar. Och när jag vaknar vill jag börja om från början. Och igen. Och igen. Tills hela världen har brunnit ner till aska. |
 | `villalba_ilska.mp3` | ¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver! | Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se! |
 | `villalba_anfall.mp3` | ¡Vení acá, mi amor! | Kom hit, min älskling! |
 
@@ -133,8 +133,8 @@ Regi: han reser sig och stönar, tänder en cigarr som en underarm, är dryg, ö
 |---|---|---|
 | `bloom_spark.mp3` | ¡Así se patea, carajo! | Så sparkas det, fan också! |
 | `arandu_magi.mp3` | ¡Que el monte te trague, maldito! | Må urskogen sluka dig, din förbannade jävel! |
-| `rojas_pistol.mp3` | ¿Qué? No existen los trucos sucios en una pelea a muerte. | Va? Det finns inga fula knep i en strid på liv och död. |
-| `rojas_sand.mp3` | ¡Un poco de arena! Nada sucio, compañero. | Lite sand bara! Inget fult alls, kompis. |
+| `rojas_pistol.mp3` | ¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece. | Fult trick? Inte alls! Det är taktik. Avancerad militär strategi. Och jag är stolt över den. |
+| `rojas_sand.mp3` | ¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada! | Sand? Det är inget fult knep, det är taktisk fördel. Och jag skäms inte ett dugg! |
 | `takeda_eld.mp3` | 酒の火を食らえ！ | Ät sakeeld! |
 | `gomez_vral.mp3` | ¡¡AAAAAH!! ¡Te opero sin anestesia! | AAAAH! Nu opererar jag dig utan bedövning! |
 | `villalba_vral.mp3` | ¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta! | AAAAH! Nu ska du få lära känna mitt raseri, din jävla horunge! |

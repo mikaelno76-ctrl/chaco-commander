@@ -74,8 +74,8 @@ window.EliteMelee = window.EliteMelee || {};
     const BLOOM_KICK = { startup: 0.24, active: 0.11, recovery: 0.38, dmg: 24, range: 214, rage: 12, blockable: true, knock: 62, stun: 0.6, name: 'Svepande rundspark', react: 'spin', v: 'roundhouse_full', fx: 'arc', sound: 'whoosh' };
     const MOVES = {
         curse:  { startup: 0.62, active: 0.14, recovery: 0.4, dmg: 22, range: 560, rage: 10, blockable: false, knock: 34, stun: 0.7, name: 'Payé-förbannelse', react: 'up', v: 'curse', fx: 'bolt', col: '#9dff7a', shout: '¡Que el monte te trague, maldito!', cd: 4500 },
-        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: 'Pistolen', react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Qué? No existen los trucos sucios en una pelea a muerte.', cd: 5000 },
-        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: 'Sand i ögonen', react: 'head', v: 'sand', fx: 'sand', shout: '¡Un poco de arena! Nada sucio, compañero.', cd: 4000 },
+        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: 'Pistolen', react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', cd: 5000 },
+        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: 'Sand i ögonen', react: 'head', v: 'sand', fx: 'sand', shout: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', cd: 4000 },
         flame:  { startup: 0.7, active: 0.2, recovery: 0.46, dmg: 20, range: 330, rage: 10, blockable: false, knock: 24, stun: 0.8, name: 'Sake-eld', react: 'up', v: 'flame', fx: 'flame', shout: '酒の火を食らえ！', cd: 4800 }
     };
     const ROAR = { startup: 0.42, active: 0.62, recovery: 0.5, dmg: 28, range: 214, rage: 0, blockable: false, knock: 40, stun: 1.1, name: 'Vrålet', react: 'up', v: 'roar', fx: 'roar' };
@@ -127,13 +127,13 @@ window.EliteMelee = window.EliteMelee || {};
                 }
             } else if (f.type === 'gun') {                   // den gamla pistolen (flintlås-revolver) i Rojas näve
                 const p = S(f.x, f.y);
-                ctx.globalCompositeOperation = 'source-over'; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k, k); ctx.rotate(-0.05 - (f.t > 0.78 && f.t < 0.95 ? 0.35 : 0));
+                ctx.globalCompositeOperation = 'source-over'; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k * 1.9, k * 1.9); ctx.rotate(-0.05 - (f.t > 0.78 && f.t < 0.95 ? 0.35 : 0)); ctx.shadowColor = 'rgba(255,230,160,0.8)'; ctx.shadowBlur = 10;
                 ctx.fillStyle = '#2a2a2e'; ctx.fillRect(-4, -6, 40, 9); ctx.fillStyle = '#4b4b52'; ctx.fillRect(30, -5, 14, 6);          // pipa
                 ctx.fillStyle = '#5a3a20'; ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(-16, 8); ctx.lineTo(-22, 18); ctx.lineTo(-10, 16); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill();   // kolv
                 ctx.fillStyle = '#7a6a3a'; ctx.fillRect(-2, -9, 6, 4); ctx.beginPath(); ctx.arc(10, 2, 7, 0, TAU); ctx.fillStyle = '#3a3a40'; ctx.fill();   // trumma
                 ctx.restore();
             } else if (f.type === 'muzzle') {                // mynningsflamma + rökmoln
-                const p = S(f.x, f.y), r = 50 * k * (1 - u);
+                const p = S(f.x, f.y), r = 110 * k * (1 - u);
                 ctx.globalCompositeOperation = 'lighter';
                 const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, 'rgba(255,250,200,1)'); g.addColorStop(0.35, 'rgba(255,170,40,0.85)'); g.addColorStop(1, 'rgba(255,90,0,0)');
                 ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
@@ -141,7 +141,7 @@ window.EliteMelee = window.EliteMelee || {};
                 for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(p.x + 20 * k + i * 12 * k * u, p.y - 10 * k * u - i * 6 * k, (8 + i * 4) * k * (0.5 + u), 0, TAU); ctx.fill(); }
             } else if (f.type === 'tracer') {                // kulans streck
                 const a = S(f.x, f.y), b = S(f.tx, f.ty), q = clamp(u * 2.2, 0, 1), q0 = clamp(q - 0.35, 0, 1);
-                ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,235,170,' + (1 - u) + ')'; ctx.lineWidth = 3 * k; ctx.lineCap = 'round';
+                ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,235,170,' + (1 - u) + ')'; ctx.lineWidth = 7 * k; ctx.lineCap = 'round';
                 ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * q0, a.y + (b.y - a.y) * q0); ctx.lineTo(a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q); ctx.stroke();
             } else if (f.type === 'sandspray') {             // sand som flyger: många små korn i en båge
                 ctx.globalCompositeOperation = 'source-over';
@@ -150,6 +150,14 @@ window.EliteMelee = window.EliteMelee || {};
                     const x = f.x + (f.tx - f.x) * q + Math.sin(i * 12.9) * 14 * q, y = f.y + (f.ty - f.y) * q - Math.sin(q * Math.PI) * 46 + Math.cos(i * 7.3) * 10 * q;
                     const p = S(x, y); ctx.fillStyle = i % 3 ? 'rgba(206,172,110,' + (1 - u * 0.8) + ')' : 'rgba(150,118,70,' + (1 - u * 0.8) + ')';
                     ctx.beginPath(); ctx.arc(p.x, p.y, (3.2 + (i % 3) * 1.4) * k, 0, TAU); ctx.fill();
+                }
+            } else if (f.type === 'dust') {                  // stor sandmoln som slår upp i ansiktet och blir hängande
+                const p = S(f.x, f.y);
+                ctx.globalCompositeOperation = 'source-over';
+                for (let i = 0; i < 16; i++) {
+                    const a = i * 2.4, rr = (20 + u * 70 + (i % 4) * 12) * k, x = p.x + Math.cos(a) * rr * 0.9, y = p.y + Math.sin(a) * rr * 0.7 - u * 40 * k;
+                    const g = ctx.createRadialGradient(x, y, 0, x, y, (30 + u * 26) * k); g.addColorStop(0, 'rgba(214,180,120,' + (0.55 * (1 - u)) + ')'); g.addColorStop(1, 'rgba(180,140,90,0)');
+                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, (30 + u * 26) * k, 0, TAU); ctx.fill();
                 }
             } else if (f.type === 'flamecone') {             // eldkägla ur munnen
                 const a = S(f.x, f.y), b = S(f.tx, f.ty);
@@ -274,9 +282,9 @@ window.EliteMelee = window.EliteMelee || {};
         const hand = { x: hero.x + 96, y: hero.y - 205 }, face = { x: e.x - 10, y: e.y - 235 }, body = { x: e.x - 10, y: e.y - 190 };
         if (m.fx === 'arc') { addFx({ type: 'arc', x: hero.x + 90, y: hero.y - 160, life: 0.32 }); this.camShake = Math.max(this.camShake || 0, 16); if (inRange) this.addFloat(e.x + 20, e.y - 380, 'VIPLASH!', '#ffffff', 22); }
         else if (m.fx === 'bolt' && inRange) { addFx({ type: 'bolt', x: hero.x + 70, y: hero.y - 210, tx: body.x, ty: body.y, life: 0.7 }); addFx({ type: 'handglow', x: body.x, y: body.y, life: 0.5 }); }
-        else if (m.fx === 'tracer' && inRange) { addFx({ type: 'muzzle', x: hand.x + 36, y: hand.y - 4, life: 0.22 }); addFx({ type: 'tracer', x: hand.x + 44, y: hand.y - 4, tx: face.x, ty: face.y, life: 0.3 }); this.playBlockClang && 0; this.camShake = Math.max(this.camShake || 0, 12); }
+        else if (m.fx === 'tracer' && inRange) { addFx({ type: 'muzzle', x: hand.x + 36, y: hand.y - 4, life: 0.22 }); addFx({ type: 'tracer', x: hand.x + 44, y: hand.y - 4, tx: face.x, ty: face.y, life: 0.3 }); this.playBlockClang && 0; this.camShake = Math.max(this.camShake || 0, 14); this.addFloat(e.x + 10, e.y - 400, '¡TÁCTICA!', '#ffe082', 24); }
         else if (m.fx === 'tracer') { addFx({ type: 'muzzle', x: hand.x + 36, y: hand.y - 4, life: 0.22 }); }
-        else if (m.fx === 'sand' && inRange) { addFx({ type: 'sandspray', x: hand.x, y: hand.y + 10, tx: face.x, ty: face.y, life: 0.6 }); }
+        else if (m.fx === 'sand' && inRange) { addFx({ type: 'sandspray', x: hand.x, y: hand.y + 10, tx: face.x, ty: face.y, life: 0.7 }); addFx({ type: 'dust', x: face.x, y: face.y, life: 1.3 }); addFx({ type: 'dust', x: hero.x + 40, y: hero.y - 10, life: 0.9 }); this.addFloat(e.x, e.y - 400, '¡CEGADO!', '#e6c88a', 24); this.camShake = Math.max(this.camShake || 0, 8); }
         else if (m.fx === 'flame' && inRange) { addFx({ type: 'flamecone', x: hero.x + 62, y: hero.y - 238, tx: body.x, ty: body.y - 20, life: 0.8 }); addFx({ type: 'burn', x: body.x, y: body.y, life: 1.6 }); }
         else if (m.fx === 'roar' && inRange) {
             // fem snabba slag i rad medan hon skriker

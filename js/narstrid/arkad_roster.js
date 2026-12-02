@@ -58,10 +58,10 @@
         pombero_34: { vem: 'pombero', sprak: 'gn', tal: "Peteĩ pato sa'yju... ipu 'pip, pip'. Nañeporandúi mba'eve.", sv: "En gul anka av gummi. Som säger pip. Inuti en conquistador. Jag ställer inga frågor." },
 
         // ── Villalba och El Pombero ──
-        villalba_1: { vem: 'villalba', sprak: 'es', tal: 'Dios mío... Nunca vi a un hombre meter las manos en un muerto con tanta... convicción.', sv: 'Herregud... Jag har aldrig sett en man sänka händerna i ett lik med sådan... övertygelse.', pitch: 0.2, rate: 0.82 },
-        villalba_2: { vem: 'villalba', sprak: 'es', tal: 'Esos hombros peludos... Quiero hundir mis dedos en ellos como raíces en la tierra mojada, y no soltarte nunca más.', sv: 'De där lurviga axlarna... Jag vill borra ner fingrarna i dem som rötter i blöt jord, och aldrig någonsin släppa taget.', pitch: 0.2, rate: 0.82 },
-        villalba_3: { vem: 'villalba', sprak: 'es', tal: 'Tu olor a tabaco negro y a monte me enciende la sangre. Algo antiguo se despierta en mí. Algo que no tiene nombre.', sv: 'Din doft av svarttobak och vildmark sätter eld på mitt blod. Något urgammalt vaknar i mig. Något som saknar namn.', pitch: 0.2, rate: 0.82 },
-        villalba_4: { vem: 'villalba', sprak: 'es', tal: 'Quiero que nos abracemos hasta desmayarnos. Y cuando despierte... quiero empezar otra vez desde el principio. Y otra vez. Y otra vez.', sv: 'Jag vill att vi omfamnar varandra tills vi svimmar. Och när jag vaknar... vill jag börja om från början. Och igen. Och igen.', pitch: 0.2, rate: 0.82 },
+        villalba_1: { vem: 'villalba', sprak: 'es', tal: 'Dios mío... mirá esos hombros... como raíces salvajes en tierra fértil. Nunca vi a un hombre meter las manos en un muerto con tanta convicción. Algo se me mueve adentro, algo muy hondo.', sv: 'Herregud... se på de där axlarna... som vilda rötter i bördig jord. Jag har aldrig sett en man sänka händerna i ett lik med sådan övertygelse. Något rör sig inuti mig, något mycket djupt.', pitch: 0.25, rate: 0.76 },
+        villalba_2: { vem: 'villalba', sprak: 'es', tal: 'Siento un fuego que me sube desde las plantas de los pies, me atraviesa el vientre y me quema la garganta. Quiero hundir mis dedos en esos hombros peludos y no soltarte nunca más.', sv: 'Jag känner en eld som stiger från fotsulorna, genom magen och bränner i halsen. Jag vill borra ner fingrarna i de där lurviga axlarna och aldrig någonsin släppa taget.', pitch: 0.2, rate: 0.8 },
+        villalba_3: { vem: 'villalba', sprak: 'es', tal: 'Tu olor a tabaco negro y a monte me enciende la sangre. Quiero perder toda la razón, entregarme a esa bestia hermosa, sin freno, sin vergüenza, sin mañana.', sv: 'Din doft av svarttobak och vildmark sätter eld på mitt blod. Jag vill förlora allt förnuft, ge mig hän åt det där vackra odjuret, utan broms, utan skam, utan i morgon.', pitch: 0.16, rate: 0.84 },
+        villalba_4: { vem: 'villalba', sprak: 'es', tal: 'Quiero que nos abracemos hasta desmayarnos, hasta que el corazón se pare. Y cuando despierte, quiero empezar otra vez desde el principio. Y otra vez. Y otra vez. Hasta que el mundo entero se haya quemado hasta las cenizas.', sv: 'Jag vill att vi omfamnar varandra tills vi svimmar, tills hjärtat stannar. Och när jag vaknar vill jag börja om från början. Och igen. Och igen. Tills hela världen har brunnit ner till aska.', pitch: 0.12, rate: 0.9 },
         pombero_nobb: { vem: 'pombero', sprak: 'gn', tal: "...¿Ndaikatúipa chepytyvõ aheka hag̃ua che káña, reñe'ẽ rangue?", sv: '...Kan du inte hjälpa mig att leta efter spriten i stället för att prata?' },
         villalba_ilska: { vem: 'villalba', sprak: 'es', tal: '¿Que te ayude a buscar tu caña? ¿Te abro el alma de par en par y vos me pedís eso? ¡Se acabó la poesía, peludo de mierda! ¡Ahora vas a ver!', sv: 'Att jag ska hjälpa dig leta efter ditt brännvin?! Jag öppnar hela min själ för dig, och det är vad du ber om? Slut med poesin, din lurviga jävel! Nu jävlar ska du få se!', pitch: 1.3, rate: 1.12 },
         villalba_anfall: { vem: 'villalba', sprak: 'es', tal: '¡Vení acá, mi amor!', sv: 'Kom hit, min älskling!', pitch: 1.35, rate: 1.1 },
@@ -82,8 +82,8 @@
         // ── Hjältarnas stridsutrop (personligheterna) ──
         bloom_spark: { vem: 'bloom', sprak: 'es', tal: '¡Así se patea, carajo!', sv: 'Så sparkas det, fan också!' },
         arandu_magi: { vem: 'arandu', sprak: 'es', tal: '¡Que el monte te trague, maldito!', sv: 'Må urskogen sluka dig, din förbannade jävel!' },
-        rojas_pistol: { vem: 'rojas', sprak: 'es', tal: '¿Qué? No existen los trucos sucios en una pelea a muerte.', sv: 'Va? Det finns inga fula knep i en strid på liv och död.' },
-        rojas_sand: { vem: 'rojas', sprak: 'es', tal: '¡Un poco de arena! Nada sucio, compañero.', sv: 'Lite sand bara! Inget fult alls, kompis.' },
+        rojas_pistol: { vem: 'rojas', sprak: 'es', tal: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', sv: 'Fult trick? Inte alls! Det är taktik. Avancerad militär strategi. Och jag är stolt över den.' },
+        rojas_sand: { vem: 'rojas', sprak: 'es', tal: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', sv: 'Sand? Det är inget fult knep, det är taktisk fördel. Och jag skäms inte ett dugg!' },
         takeda_eld: { vem: 'takeda', sprak: 'ja', tal: '酒の火を食らえ！', alt: 'Sake no hi wo kurae!', sv: 'Ät sakeeld!' },
         gomez_vral: { vem: 'gomez', sprak: 'es', tal: '¡¡AAAAAH!! ¡Te opero sin anestesia!', sv: 'AAAAH! Nu opererar jag dig utan bedövning!', pitch: 1.3, rate: 1.1 },
         villalba_vral: { vem: 'villalba', sprak: 'es', tal: '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!', sv: 'AAAAH! Nu ska du få lära känna mitt raseri, din jävla horunge!', pitch: 1.35, rate: 1.1 },
@@ -361,8 +361,8 @@
         // personligheterna
         '¡Así se patea, carajo!': 'bloom_spark',
         '¡Que el monte te trague, maldito!': 'arandu_magi',
-        '¿Qué? No existen los trucos sucios en una pelea a muerte.': 'rojas_pistol',
-        '¡Un poco de arena! Nada sucio, compañero.': 'rojas_sand',
+        '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.': 'rojas_pistol',
+        '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!': 'rojas_sand',
         '酒の火を食らえ！': 'takeda_eld',
         '¡¡AAAAAH!! ¡Te opero sin anestesia!': 'gomez_vral',
         '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!': 'villalba_vral'
