@@ -11,8 +11,10 @@
 (function () {
     'use strict';
 
-    // ► Id:n som har en ljudfil i ljud/roster/ (än så länge bara experternas svenska repliker)
+    // ► Id:n som har en ljudfil i ljud/roster/ (experternas svenska repliker + de flesta karaktärsrösterna)
     var INSPELADE = [
+        // inspelade karaktärsröster (spanska/guaraní/japanska)
+        'acabalo', 'gomez_reaktion', 'soldat_minarm', 'takeda_sake', 'mierda_00', 'mierda_01', 'mierda_02', 'mierda_03', 'mierda_04', 'mierda_05', 'mierda_06', 'mierda_07', 'mierda_08', 'mierda_09', 'pombero_00', 'pombero_01', 'pombero_02', 'pombero_03', 'pombero_04', 'pombero_05', 'pombero_06', 'pombero_07', 'pombero_08', 'pombero_09', 'pombero_10', 'pombero_11', 'pombero_12', 'pombero_13', 'pombero_14', 'pombero_15', 'pombero_16', 'pombero_17', 'pombero_18', 'pombero_19', 'pombero_20', 'pombero_21',
         'expert_amputation_0', 'expert_amputation_1', 'expert_amputation_2',
         'expert_piss_fail_0', 'expert_piss_fail_1', 'expert_piss_fail_2', 'expert_piss_fail_3',
         'expert_pombero_autopsy_0', 'expert_pombero_autopsy_1', 'expert_pombero_autopsy_2',
