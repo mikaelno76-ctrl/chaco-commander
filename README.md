@@ -83,3 +83,6 @@ Karaktärerna pratar **spanska** (paraguayanskt *vos*), **El Pombero guaraní** 
 - Brasilianska soldater gingar i takt med berimbau och trumma (ljudet görs live i `elite_melee_arkad_fortsattning.js`) och slåss med martelo, meia-lua, au-spark och rasteira.
 - Sparkar en hjältinna en soldat i skrevet en andra gång på samma fiende fäller han henne, slår armbågen i hennes ansikte (-22 HP) och hon får ett kort stunt.
 - Röntgenbilderna är större och ritar riktiga skelettdelar: skalle, underkäke, revben, ryggrad, buk, bäcken, näsa och knä. De som utlöses av vanliga slag visas högst en gång per spelomgång.
+
+### Arkad: avrättningar per hjälte
+Egna slutscener (bara arkadläget, vanliga soldater): Rojas – specialstyrkans fältkanon avfyras på nära håll; Takeda – iaido; Arandú – andejaguaren Yaguareté; Bloom – spark genom tegelvägg; Gómez – jättespruta. Villalba behåller halshuggningen. Capoeiristerna får även en klappande publik. Fil: `js/narstrid/elite_melee_arkad_final.js`. Nya röstrader: `fin_*` i `arkad_roster.js` (TTS-reserv tills inspelningar finns).
