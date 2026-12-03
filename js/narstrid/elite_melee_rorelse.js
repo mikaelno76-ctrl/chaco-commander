@@ -57,6 +57,7 @@ window.EliteMelee = window.EliteMelee || {};
         conq:    { dy: 6, sh: 0, lean: 0.12, tw: 0, yaw: 0, head: 0.08, hy: 0, fs: 0, fe: 0, bs: 0, be: 0, wpn: 0, ca: 0, cb: 0.12, cw: 0, air: 0, fhy: 0, bhy: 0 },
         beast:   { dy: 26, sh: 0, lean: 0.36, tw: 0, yaw: 0, head: -0.16, hy: 0, fs: 0.6, fe: 0.75, bs: 0.38, be: 0.65, wpn: 0, ca: 0, cb: 0, cw: 0, air: 0, fhy: 0, bhy: 0 }
     };
+    GUARD.capoeira = Object.assign({}, GUARD.soldier, { dy: 20, lean: 0.16, head: 0.1, fs: 0.2, fe: 1.7, bs: 0.9, be: 1.6 });
     const BLOCK = {
         human:   { dy: 18, lean: -0.02, head: 0.3, tw: -0.12, fs: 0.95, fe: 2.35, bs: 0.85, be: 2.42, wpn: -1.1 },
         soldier: { dy: 16, lean: -0.04, head: 0.26, tw: -0.12, fs: 1.0, fe: 1.9, bs: 0.85, be: 2.3, wpn: -1.4 },
@@ -64,7 +65,7 @@ window.EliteMelee = window.EliteMelee || {};
         beast:   { dy: 30, lean: 0.25, head: 0.2, fs: 1.1, fe: 1.8, bs: 0.9, be: 1.9 }
     };
     // Fötternas viloplats i px framför höften: [bakre, främre]
-    const STANCE = { human: [-38, 34], soldier: [-32, 30], conq: [-30, 28], beast: [-44, 42] };
+    const STANCE = { human: [-38, 34], soldier: [-32, 30], conq: [-30, 28], beast: [-44, 42], capoeira: [-50, 46] };
 
     function styleFor(f, isHero) {
         if (isHero) {
@@ -77,6 +78,7 @@ window.EliteMelee = window.EliteMelee || {};
         if (f.type === 'skeleton') return { type: 'conq', hz: 0.42, amp: 2.2, sway: 1 };
         if (f.type === 'pombero') return { type: 'beast', hz: 0.95, amp: 3.0, sway: 1.4 };
         if (f.type === 'lobizon') return { type: 'beast', hz: 1.35, amp: 3.4, sway: 1 };
+        if (f.type === 'assassin' && f.nation === 'bra') return { type: 'capoeira', hz: 0.9, amp: 6, sway: 1.8 };   // ginga: rytmisk, låg och svängande
         if (f.subType === 'gaucho') return { type: 'soldier', hz: 1.3, amp: 2.4, sway: 1 };
         return { type: 'soldier', hz: 1.12, amp: 2.0, sway: 0.8 };
     }
@@ -418,7 +420,12 @@ window.EliteMelee = window.EliteMelee || {};
         P.dy += bob * st.amp * (1 - 0.7 * a.walkAmt);
         P.lean += Math.sin(ph + 0.6) * 0.02 * st.sway;
         P.head += -Math.sin(ph + 1.0) * 0.025;
-        if (st.type === 'human' || st.type === 'soldier') {
+        if (st.type === 'capoeira') {                  // GINGA: tungan förs från fot till fot i takt med berimbaun
+            const g = Math.sin(ph * 0.5), g2 = Math.cos(ph * 0.5);
+            P.sh += g * 15; P.tw += g * 0.34; P.yaw += g2 * 0.16; P.dy += 8 * Math.abs(g2);
+            P.fs += g2 * 0.55; P.fe -= g2 * 0.3; P.bs -= g2 * 0.55; P.be += g2 * 0.3;
+            P.head += g * 0.1; P.lean += Math.abs(g) * 0.1;
+        } else if (st.type === 'human' || st.type === 'soldier') {
             P.fs += Math.sin(ph + 0.4) * 0.05; P.fe -= Math.sin(ph + 0.4) * 0.06;
             P.bs += Math.sin(ph + 1.1) * 0.05; P.be -= Math.sin(ph + 1.1) * 0.07;
             P.tw += Math.sin(ph * 0.5) * 0.05;

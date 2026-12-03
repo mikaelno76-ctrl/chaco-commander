@@ -78,3 +78,8 @@ Karaktärerna pratar **spanska** (paraguayanskt *vos*), **El Pombero guaraní** 
 - Arkaden kör 2 soldater och sedan 2 zombiekonquistadorer (storspelet har kvar 6 + 3).
 - När zombien reser sig ur mörkret bakom den sista soldaten visas en närbild: blåslaget, skräckslaget ansikte, ett skelettansikte som lyfter sig över axeln och en handskbeklädd benhand som sluter sig om ansiktet (`elite_melee_arkad_forbattring.js`).
 - El Pombero läser Isabels brev och berättar att de träffades genom Relationspiloten (https://relationspiloten.pages.dev/). Därefter kan spelaren kopiera adressen, mejla den till sig själv, öppna den eller tacka nej.
+
+## Arkadläget: capoeira, jiu-jitsu och röntgen
+- Brasilianska soldater gingar i takt med berimbau och trumma (ljudet görs live i `elite_melee_arkad_fortsattning.js`) och slåss med martelo, meia-lua, au-spark och rasteira.
+- Sparkar en hjältinna en soldat i skrevet en andra gång på samma fiende fäller han henne, slår armbågen i hennes ansikte (-22 HP) och hon får ett kort stunt.
+- Röntgenbilderna är större och ritar riktiga skelettdelar: skalle, underkäke, revben, ryggrad, buk, bäcken, näsa och knä. De som utlöses av vanliga slag visas högst en gång per spelomgång.
