@@ -73,3 +73,8 @@ Karaktärerna pratar **spanska** (paraguayanskt *vos*), **El Pombero guaraní** 
 ## Saknas fortfarande (koden hänvisar dit men filerna är inte uppladdade)
 - Fiendebilder i `portraits/enemies/` och helkroppsbilder i `portraits/*_fullbody/`
   (används bara av de arkiverade gamla närstridsfilerna)
+
+## Arkadläget: kortare uppmarsch, skräckgreppet och Relationspiloten
+- Arkaden kör 2 soldater och sedan 2 zombiekonquistadorer (storspelet har kvar 6 + 3).
+- När zombien reser sig ur mörkret bakom den sista soldaten visas en närbild: blåslaget, skräckslaget ansikte, ett skelettansikte som lyfter sig över axeln och en handskbeklädd benhand som sluter sig om ansiktet (`elite_melee_arkad_forbattring.js`).
+- El Pombero läser Isabels brev och berättar att de träffades genom Relationspiloten (https://relationspiloten.pages.dev/). Därefter kan spelaren kopiera adressen, mejla den till sig själv, öppna den eller tacka nej.

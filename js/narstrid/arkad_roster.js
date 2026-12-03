@@ -142,6 +142,11 @@
         ep_pombero_takeda_2: { vem: 'pombero', sprak: 'gn', tal: 'Mokõi botella. Ojapo.', sv: 'Två flaskor. Då kör vi.' },
         expert_epilog_takeda: { vem: 'gemini', sprak: 'sv', tal: 'Frys bilden. En samuraj betalar två flaskor för att få veta hur en flaska kan sluta ta slut. Vi lämnar den ekonomiska logiken därhän och noterar bara att ingen i rummet verkar bekymrad.' },
         ep_takeda_3: { vem: 'takeda', sprak: 'ja', tal: '……武士道とは、時に交渉でもある。', alt: 'Bushidō to wa, toki ni kōshō demo aru.', sv: '...Bushido är ibland också förhandling.' },
+        soldat_horror: { vem: 'soldat', sprak: 'es', tal: '¡No... no... por favor... mamá!', sv: 'Nej... nej... snälla... mamma!', pitch: 1.9, rate: 0.95 },
+        pombero_rp_1: { vem: 'pombero', sprak: 'es', tal: 'Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic.', sv: 'Isabel... Vi träffades genom Relationspiloten. Ett spel där en AI låter dig spela en roll, och till slut visar den vem du klickar med.' },
+        pombero_rp_2: { vem: 'pombero', sprak: 'es', tal: 'Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático.', sv: 'Därför hade vi alltid något att prata om. Klick redan från första frågan! Till och med mina bakvända fötter tyckte hon var en charmig detalj.' },
+        pombero_rp_3: { vem: 'pombero', sprak: 'es', tal: 'Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev.', sv: 'Om du är ensam, blyg eller en gammal skogsgubbe... prova. relationspiloten.pages.dev' },
+        pombero_rp_4: { vem: 'pombero', sprak: 'es', tal: 'Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta.', sv: 'Det där... det borde man komma ihåg.' },
         // ── Hjältarnas stridsutrop (personligheterna) ──
         bloom_spark: { vem: 'bloom', sprak: 'es', tal: '¡Así se patea, carajo!', sv: 'Så sparkas det, fan också!' },
         arandu_magi: { vem: 'arandu', sprak: 'es', tal: '¡Que el monte te trague, maldito!', sv: 'Må urskogen sluka dig, din förbannade jävel!' },
