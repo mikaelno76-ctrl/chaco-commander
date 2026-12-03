@@ -349,7 +349,7 @@ window.EliteMelee = window.EliteMelee || {};
             EM._bjj = { t: 0, dur: 2.5, arg: e.nation === 'arg' };
             this.addFloat(e.x, e.y - 330, e.nation === 'arg' ? '¡OTRA VEZ NO!' : 'OJ! HAN KAN JIU-JITSU!', '#ffd54f', 22);
             this.addLog && this.addLog('🥋 [MOTATTACK]: Han hade väntat på exakt det där. Hon sparkade samma ställe två gånger.', '#ffd54f');
-            this.speakLine && this.speakLine('¿Otra vez ahí? ¡Tomá esto!', 'es-ES', 0.7, 1.05);
+            (window.ArkadRoster && ArkadRoster.aktiv && ArkadRoster.REPLIKER.soldat_bjj) ? ArkadRoster.sag('soldat_bjj') : (this.speakLine && this.speakLine('¿Otra vez ahí? ¡Tomá esto!', 'es-ES', 0.7, 1.05));
             return;
         }
         const hpFore = e ? e.hp : 0;

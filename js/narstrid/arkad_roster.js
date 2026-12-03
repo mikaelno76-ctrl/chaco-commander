@@ -147,6 +147,7 @@
         pombero_rp_2: { vem: 'pombero', sprak: 'es', tal: 'Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático.', sv: 'Därför hade vi alltid något att prata om. Klick redan från första frågan! Till och med mina bakvända fötter tyckte hon var en charmig detalj.' },
         pombero_rp_3: { vem: 'pombero', sprak: 'es', tal: 'Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev.', sv: 'Om du är ensam, blyg eller en gammal skogsgubbe... prova. relationspiloten.pages.dev' },
         pombero_rp_4: { vem: 'pombero', sprak: 'es', tal: 'Eso... habría que acordarse de eso. Mba\'e... ñañemomandu\'áta.', sv: 'Det där... det borde man komma ihåg.' },
+        soldat_bjj: { vem: 'soldat', sprak: 'es', tal: '¿Otra vez ahí? ¡Tomá esto!', sv: 'Där igen? Ta den här!', pitch: 0.7, rate: 1.05 },
         fin_rojas_1: { vem: 'rojas', sprak: 'es', tal: '¡Listos, muchachos!', sv: 'Redo, grabbar!' },
         fin_rojas_2: { vem: 'rojas', sprak: 'es', tal: 'Eso no fue un truco sucio. Fue artillería.', sv: 'Det där var inget fult knep. Det var artilleri.' },
         fin_soldat: { vem: 'soldat', sprak: 'es', tal: '¿Y eso qué es...?', sv: 'Vad är det där...?', pitch: 1.7, rate: 0.95 },
