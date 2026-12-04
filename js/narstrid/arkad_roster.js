@@ -13,7 +13,7 @@
 
     // ► Id:n som har en ljudfil i ljud/roster/ (experternas svenska repliker + de flesta karaktärsrösterna)
     var INSPELADE = [
-        'fin_arandu_1', 'fin_bloom_1', 'fin_rojas_2', 'fin_soldat', 'fin_takeda_2', 'pombero_rp_1', 'pombero_rp_2', 'pombero_rp_3', 'pombero_rp_4', 'soldat_bjj', 'soldat_horror', 
+        'fin_arandu_1', 'fin_gomez_1', 'fin_gomez_2', 'fin_rojas_1', 'fin_bloom_1', 'fin_rojas_2', 'fin_soldat', 'fin_takeda_2', 'pombero_rp_1', 'pombero_rp_2', 'pombero_rp_3', 'pombero_rp_4', 'soldat_bjj', 'soldat_horror', 
         // inspelade karaktärsröster (spanska/guaraní/japanska)
         'acabalo', 'gomez_reaktion', 'soldat_minarm', 'takeda_sake', 'mierda_00', 'mierda_01', 'mierda_02', 'mierda_03', 'mierda_04', 'mierda_05', 'mierda_06', 'mierda_07', 'mierda_08', 'mierda_09', 'pombero_00', 'pombero_01', 'pombero_02', 'pombero_03', 'pombero_04', 'pombero_05', 'pombero_06', 'pombero_07', 'pombero_08', 'pombero_09', 'pombero_10', 'pombero_11', 'pombero_12', 'pombero_13', 'pombero_14', 'pombero_15', 'pombero_16', 'pombero_17', 'pombero_18', 'pombero_19', 'pombero_20', 'pombero_21',
         'knae_pombero', 'pombero_nobb', 'pombero_sake', 'villalba_1', 'villalba_2', 'villalba_3', 'villalba_4', 'villalba_anfall', 'villalba_ilska',
