@@ -1,33 +1,20 @@
-# Röstmanus – de tre senaste uppdateringarna
-Filnamn = id + .mp3 (eller .wav). Spela in på spanska om inget annat anges. Alla replikerna är korta.
+# Tilläggsmanus: repliker som saknar ljud
 
-## 1. Skräckscenen (arkad)
-| id | Vem | Regi | Text |
-|---|---|---|---|
-| soldat_horror | Soldaten, högt och förskräckt, nästan gråtande | Darrande, ljus röst | ¡No... no... por favor... mamá! |
+En rad per fil. Filnamnet blir `<id>.mp3`.
 
-## 2. Relationspiloten-pitchen (Pombero, kärleksbrevet från Isabella)
-Pombero: hes, gammal, charmigt blyg, som en skogsgubbe som skäms lite över sin förälskelse.
-
-| id | Text |
-|---|---|
-| pombero_rp_1 | Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic. |
-| pombero_rp_2 | Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático. |
-| pombero_rp_3 | Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev. |
-| pombero_rp_4 | Eso... habría que acordarse de eso. Mba'e... ñañemomandu'áta. (mumlande, för sig själv) |
-
-## 3. Capoeira, BJJ och avrättningar
-| id | Vem | Regi | Text |
-|---|---|---|---|
-| soldat_bjj | Brasiliansk soldat | Hård, självsäker, hämndlysten | ¿Otra vez ahí? ¡Tomá esto! |
-| fin_rojas_1 | Rojas | Lågt, kallt, som ett kommando | ¡Listos, muchachos! |
-| fin_soldat | Soldaten | Förvirrad, hög röst, ser kanonen | ¿Y eso qué es...? |
-| fin_rojas_2 | Rojas | Torrt, nöjt, efter smällen | Eso no fue un truco sucio. Fue artillería. |
-| fin_takeda_1 | Takeda | Bara en lugn, lång utandning – inga ord | (andas ut) |
-| fin_takeda_2 | Takeda | Japanska, lågt, lugnt, efter att svärdet gått i slidan | お前は、もう斬られている。 (Omae wa mou kirarete iru.) |
-| fin_arandu_1 | Arandú | Djup, andlig, nästan viskande | Yaguareté... llevátelo. |
-| fin_bloom_1 | Bloom | Kraftfull, ett tillrop | ¡Hasta la pared! |
-| fin_gomez_1 | Gómez | Mild läkarröst, vänligt lugnande | Esto puede doler un poquito. |
-| fin_gomez_2 | Gómez | Professionellt torrt, som ett journalutlåtande | Causa de muerte: sobredosis. |
-
-Totalt 16 rader.
+| Id | Karaktär | Språk | Text | Regi |
+|---|---|---|---|---|
+| soldat_horror | soldat | es | ¡No... no... por favor... mamá! | Soldat: ljus, darrande, nästan gråtande av skräck. |
+| pombero_rp_1 | pombero | es | Isabel... Nos conocimos por Relationspiloten. Un juego donde una IA te hace jugar un papel, y al final te dice con quién hacés clic. | Pombero: slö, torr, hes, charmigt blyg som en gammal skogsgubbe som skäms lite över sin förälskelse. |
+| pombero_rp_2 | pombero | es | Por eso siempre teníamos de qué hablar. ¡Clic desde la primera pregunta! Hasta mis pies al revés le parecieron un detalle simpático. | Pombero: slö, torr, hes, charmigt blyg som en gammal skogsgubbe som skäms lite över sin förälskelse. |
+| pombero_rp_3 | pombero | es | Si estás solo, si sos tímido, o un viejo duende del monte... probalo. Relationspiloten punto pages punto dev. | Pombero: slö, torr, hes, charmigt blyg som en gammal skogsgubbe som skäms lite över sin förälskelse. |
+| pombero_rp_4 | pombero | es | Eso... habría que acordarse de eso. Mba'e... ñañemomandu'áta. | Pombero: mumlar för sig själv, hes och torr. |
+| soldat_bjj | soldat | es | ¿Otra vez ahí? ¡Tomá esto! | Brasiliansk soldat: hård, självsäker, hämndlysten. |
+| fin_rojas_1 | rojas | es | ¡Listos, muchachos! | Rojas: lågt, kallt, som ett kommando. |
+| fin_soldat | soldat | es | ¿Y eso qué es...? | Soldat: förvirrad, hög röst, ser kanonen. |
+| fin_rojas_2 | rojas | es | Eso no fue un truco sucio. Fue artillería. | Rojas: torrt och nöjt, efter smällen. |
+| fin_takeda_2 | takeda | ja | お前は、もう斬られている。 | Takeda: lågt och lugnt, efter att svärdet gått i slidan. |
+| fin_arandu_1 | arandu | es | Yaguareté... llevátelo. | Arandú: djup, andlig, nästan viskande. |
+| fin_bloom_1 | bloom | es | ¡Hasta la pared! | Bloom: kraftfullt tillrop. |
+| fin_gomez_1 | gomez | es | Esto puede doler un poquito. | Gómez: mild läkarröst, vänligt lugnande. |
+| fin_gomez_2 | gomez | es | Causa de muerte: sobredosis. | Gómez: professionellt torrt, som ett journalutlåtande. |
