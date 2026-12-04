@@ -346,6 +346,7 @@
             if (R0.ja) { rost = R0.ja; lang = R0.ja.lang; }
             else { rost = R0.es; lang = R0.es ? R0.es.lang : 'es-MX'; text = r.alt || r.tal; }
         } else { rost = R0.es; lang = R0.es ? R0.es.lang : 'es-MX'; } // guaraní läses av en spansk röst – uttalet ligger nära
+        if (r.sprak !== 'sv' && !rost) { setTimeout(function () { klar(id); }, 400); return; } // ingen spansk röst på telefonen: tyst, undertexten bär repliken
         var u = new SpeechSynthesisUtterance(text);
         u.lang = lang; if (rost) u.voice = rost;
         var l = LAGE[r.vem] || {}; u.pitch = r.pitch || l.pitch || 1; u.rate = r.rate || l.rate || 1; u.volume = 0.98;

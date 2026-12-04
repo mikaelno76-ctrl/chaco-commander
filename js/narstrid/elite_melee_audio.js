@@ -13,6 +13,13 @@ Object.assign(window.EliteMelee, {
     speakLine: function(text, lang = 'es-ES', pitch = 0.6, rate = 0.85) {
         try {
             if ('speechSynthesis' in window) {
+                // Finns ingen röst på språket (t.ex. spanska på en svensk telefon) läser telefonen annars upp texten
+                // med sin svenska standardröst. Då är det bättre att vara tyst och låta undertexten bära repliken.
+                const pre = String(lang).slice(0, 2).toLowerCase();
+                if (pre !== 'sv') {
+                    const hit = window.speechSynthesis.getVoices().filter(function (v) { return String(v.lang).replace('_', '-').slice(0, 2).toLowerCase() === pre; })[0];
+                    if (!hit) return;
+                }
                 window.speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = lang; u.pitch = pitch; u.rate = rate; u.volume = 0.95;
