@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Fälttåget 1864–1870 – Paraguay 1864</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #17130d; color: #eadfc4; font-family: Georgia, 'Times New Roman', serif; overflow: hidden; overscroll-behavior: none; }
+  button { font-family: inherit; cursor: pointer; }
+  #spel { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; }
+  #duk { position: absolute; left: 0; top: 0; touch-action: none; display: block; }
+  #topp { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: 5px 10px; padding-top: max(5px, env(safe-area-inset-top)); background: linear-gradient(180deg, rgba(28,20,10,.96), rgba(28,20,10,.8)); border-bottom: 1px solid #6b5330; font-size: 14px; white-space: nowrap; }
+  #topp b { color: #f0d48a; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+  #topp span { color: #e3d6b4; }
+  #t-mal { margin-left: auto; }
+  #t-pre { color: #ffd84a !important; }
+  #b-meny { background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 17px; padding: 3px 10px; }
+  #toast { position: absolute; left: 50%; top: 48px; transform: translateX(-50%) translateY(-8px); background: rgba(24,17,8,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 7px 16px; border-radius: 8px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; max-width: 92vw; text-align: center; }
+  #toast.pa { opacity: 1; transform: translateX(-50%); }
+  #baner { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); background: rgba(96,22,16,.92); border: 1px solid #c98a6a; color: #ffe3d0; padding: 4px 14px; border-radius: 14px; font-size: 13px; pointer-events: none; white-space: nowrap; }
+  #panel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 6px 10px; padding-bottom: max(6px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(28,20,10,.97), rgba(28,20,10,.86)); border-top: 1px solid #6b5330; }
+  #p-bild { width: 56px; height: 48px; flex: none; }
+  #p-text { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.28; }
+  #p-namn { color: #f0d48a; font-size: 14px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #p-rad { color: #e3d6b4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #p-status { color: #c9b98e; font-style: italic; }
+  #knappar { display: flex; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; max-width: 50vw; }
+  #knappar button { background: linear-gradient(180deg, #6a5230, #4a3820); color: #f6e7bf; border: 1px solid #a8884e; border-radius: 7px; padding: 9px 11px; font-size: 14px; min-height: 40px; white-space: nowrap; }
+  #knappar #b-anfall { background: linear-gradient(180deg, #b3382c, #7c1f17); border-color: #f0a08a; font-weight: bold; letter-spacing: .5px; }
+  #knappar #b-slut { background: linear-gradient(180deg, #3d6b3a, #27482a); border-color: #8fbf7c; }
+  .skarm { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(ellipse at top, #3a2c18, #17130d 70%); padding: 16px max(14px, env(safe-area-inset-left)) 40px; }
+  .inne { max-width: 760px; margin: 0 auto; }
+  h1 { color: #f0d48a; font-size: 26px; margin: 6px 0 2px; letter-spacing: .5px; }
+  .under { color: #c9b98e; font-style: italic; margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+  h2 { color: #f0d48a; font-size: 17px; margin: 22px 0 8px; border-bottom: 1px solid #6b5330; padding-bottom: 4px; }
+  h2 span { display: inline-block; background: #6b5330; color: #fff2cf; border-radius: 4px; padding: 1px 8px; margin-right: 10px; font-size: 13px; }
+  .nod { background: rgba(60,46,26,.4); border: 1px solid #54421f; border-left: 4px solid #54421f; border-radius: 8px; padding: 9px 12px; margin: 7px 0; }
+  .nod .n-huvud b, .nod .n-text { opacity: .7; }
+  .nod.spelbar { border-color: #b8975a; border-left-color: #d9b45a; background: rgba(92,68,30,.65); cursor: pointer; }
+  .nod.spelbar .n-huvud b, .nod.spelbar .n-text { opacity: 1; }
+  .nod.hyp { margin-left: 26px; border-style: dashed; border-left-style: solid; border-left-color: #6f61a0; }
+  .nod.hyp.spelbar { border-left-color: #a48cf0; }
+  .n-huvud { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .n-huvud b { color: #f6e7bf; font-size: 16px; }
+  .n-datum { color: #c9b98e; font-size: 13px; }
+  .hyp .n-datum { color: #b9a8ee; font-style: italic; }
+  .spela { margin-left: auto; background: #3d6b3a; border: 1px solid #8fbf7c; color: #eaffdf; border-radius: 6px; padding: 3px 10px; font-size: 13px; white-space: nowrap; }
+  .kommer { margin-left: auto; color: #9a8c6c; font-size: 12px; font-style: italic; white-space: nowrap; }
+  .n-text { font-size: 13.5px; line-height: 1.42; color: #dccfae; margin-top: 4px; }
+  .n-krav { font-size: 12.5px; color: #b9a8ee; margin-top: 3px; font-style: italic; }
+  .medalj { font-size: 12px; border-radius: 10px; padding: 1px 9px; border: 1px solid; }
+  .m-lysande { color: #ffe07a; border-color: #ffe07a; } .m-seger { color: #cfe8b8; border-color: #9fcf86; } .m-taktisk { color: #d8d0c0; border-color: #a89e88; } .m-nederlag { color: #e59a8c; border-color: #b0564a; }
+  .lank { color: #d9b45a; font-size: 14px; background: none; border: 0; padding: 0; text-decoration: underline; }
+  .knapp { background: linear-gradient(180deg, #6a5230, #4a3820); color: #f6e7bf; border: 1px solid #a8884e; border-radius: 8px; padding: 11px 18px; font-size: 16px; margin: 6px 6px 0 0; }
+  .knapp.gron { background: linear-gradient(180deg, #3d6b3a, #27482a); border-color: #8fbf7c; }
+  .knapp.liten { padding: 6px 12px; font-size: 14px; }
+  #k-snabb .knapp { border-left-width: 1px; background: linear-gradient(180deg, #3d6b3a, #27482a); border-color: #8fbf7c; margin: 4px 6px 4px 0; }
+  .brief { display: flex; gap: 16px; align-items: flex-start; }
+  #br-bild { width: 120px; height: 150px; object-fit: cover; border: 2px solid #b8975a; border-radius: 6px; flex: none; background: #2a2012; }
+  .brief p { font-size: 15px; line-height: 1.5; margin: 4px 0 8px; }
+  .etikett { color: #f0d48a; font-variant: small-caps; letter-spacing: .8px; font-size: 14px; margin-top: 10px; }
+  #br-hyp { color: #b9a8ee; font-style: italic; }
+  #br-las { color: #e8c08a; font-size: 14px; font-style: italic; margin-top: 6px; }
+  .niva { background: #2e2414; color: #d9cba8; border: 1px solid #6b5330; border-radius: 6px; padding: 7px 14px; font-size: 14px; margin: 4px 6px 4px 0; }
+  .niva.vald { background: #6b5330; color: #fff2cf; border-color: #d9b45a; }
+  .lager { background: rgba(10,8,4,.84); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 10px; }
+  .ruta { background: #2a2012; border: 1px solid #b8975a; border-radius: 12px; padding: 16px 20px; max-width: 580px; width: 94vw; max-height: 92vh; overflow-y: auto; }
+  .ruta .knapp { display: block; width: 100%; margin: 8px 0 0; }
+  .ruta ul { padding-left: 20px; margin: 8px 0; }
+  .ruta li { margin: 6px 0; line-height: 1.4; font-size: 14.5px; }
+  #r-grad { font-size: 34px; margin: 4px 0 10px; border: 0; }
+  #r-text { font-size: 16px; line-height: 1.5; }
+  #r-stat, #r-kommer { color: #c9b98e; font-size: 14px; font-style: italic; line-height: 1.4; }
+  @media (max-height: 430px) { #p-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #knappar button { padding: 7px 9px; min-height: 36px; font-size: 13px; } #br-bild { width: 84px; height: 105px; } h1 { font-size: 21px; } }
+  @media (max-width: 560px) { #panel { flex-wrap: wrap; } #knappar { max-width: 100%; width: 100%; } #knappar button { flex: 1; } .brief { flex-direction: column; } #t-namn { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="s-kampanj" class="skarm"><div class="inne">
+  <a class="lank" href="storkarta.html">‹ Storkartan</a>
+  <h1>Fälttåget 1864–1870</h1>
+  <div class="under">Trippelallianskrigets slag i tur och ordning. Vinner du stort där historien förlorade öppnas slag som aldrig ägde rum.</div>
+  <div class="under" id="k-lage"></div>
+  <div id="k-snabb"></div>
+  <button id="k-hjalp" class="knapp liten">Regler i korthet</button>
+  <div id="k-lista"></div>
+</div></div>
+
+<div id="s-brief" class="skarm" style="display:none"><div class="inne">
+  <button class="lank" id="br-tillbaka">‹ Fälttåget</button>
+  <h1 id="br-namn"></h1>
+  <div class="under" id="br-datum"></div>
+  <div class="brief">
+    <img id="br-bild" alt="">
+    <div>
+      <div class="under" id="br-befal"></div>
+      <div id="br-hyp">Hypotetiskt slag: det här hände aldrig.</div>
+      <div class="etikett">Bakgrund</div><p id="br-hist"></p>
+      <div class="etikett">Ditt uppdrag</div><p id="br-uppdrag"></p>
+      <div class="etikett">Råd</div><p id="br-tips"></p>
+      <div class="etikett">Svårighet</div><div id="br-niva"></div>
+      <div id="br-las"></div>
+      <button id="br-start" class="knapp gron">Till slagfältet</button>
+    </div>
+  </div>
+</div></div>
+
+<div id="spel" style="display:none">
+  <canvas id="duk"></canvas>
+  <div id="topp"><button id="b-meny" aria-label="Meny">☰</button><b id="t-namn"></b><span id="t-tur"></span><span id="t-mal"></span><span id="t-pre"></span></div>
+  <div id="toast"></div>
+  <div id="baner" style="display:none"></div>
+  <div id="panel">
+    <canvas id="p-bild" width="112" height="96"></canvas>
+    <div id="p-text"><b id="p-namn"></b><div id="p-rad"></div><div id="p-status"></div></div>
+    <div id="knappar"><button id="b-anfall"></button><button id="b-fyll"></button><button id="b-forst"></button><button id="b-angra"></button><button id="b-nasta"></button><button id="b-slut"></button></div>
+  </div>
+</div>
+
+<div id="s-resultat" class="skarm" style="display:none"><div class="inne">
+  <div class="under" id="r-namn"></div>
+  <h1 id="r-grad"></h1>
+  <p id="r-text"></p>
+  <p id="r-stat"></p>
+  <p id="r-kommer"></p>
+  <button id="r-nasta" class="knapp gron"></button>
+  <button id="r-om" class="knapp">Spela om slaget</button>
+  <button id="r-kampanj" class="knapp">Till fälttåget</button>
+</div></div>
+
+<div id="s-meny" class="skarm lager" style="display:none"><div class="ruta">
+  <button id="m-fortsatt" class="knapp gron">Fortsätt</button>
+  <button id="m-hjalp" class="knapp">Regler i korthet</button>
+  <button id="m-ljud" class="knapp"></button>
+  <button id="m-snabb" class="knapp"></button>
+  <button id="m-om" class="knapp">Börja om slaget</button>
+  <button id="m-kampanj" class="knapp">Lämna slaget</button>
+</div></div>
+
+<div id="s-hjalp" class="skarm lager" style="display:none"><div class="ruta">
+  <h2 style="margin-top:0">Regler i korthet</h2>
+  <ul>
+    <li>Tryck på ett förband. Ljusa rutor visar vart det kan gå, röda ringar vilka fiender det kan anfalla. Varje förband får flytta en gång och anfalla en gång per tur, i valfri ordning.</li>
+    <li>Tryck på en fiende för att se väntat utfall. Tryck en gång till för att anfalla.</li>
+    <li>Siffran under förbandet är styrkan, 10 som mest. Guldprickar är erfarenhet.</li>
+    <li>Artilleri och raketer skjuter på avstånd utan att få svarseld. De dödar sällan nedgrävda förband men trycker ner dem (▼), och nedtryckta soldater skjuter inte tillbaka den turen. Skjut först, storma sedan.</li>
+    <li>Ett batteri som står intill en vän som anfalls skjuter understödseld mot anfallaren.</li>
+    <li>Den som går in bredvid en fiende måste stanna där. Fiender i tät skog syns först när du står intill dem, och kan ligga i bakhåll.</li>
+    <li>Ett förband som står still gräver ner sig lite mer för varje tur (skans). Varje anfall river ner skansen ett steg.</li>
+    <li>Flera egna förband runt samma fiende ger anfallaren bonus.</li>
+    <li>Kavalleri krossar oskyddat fotfolk på öppet fält men biter inte på skyttegravar, skog eller träsk.</li>
+    <li>Träsk tar hela draget att vada in i, och den som står där slåss sämre. Passen är enda snabba vägen igenom.</li>
+    <li>Fyll på ger ny ammunition. Förstärk köper tillbaka styrka för prestige (★), som du får för erövrade mål och utslagna fiender. Båda tar förbandets hela tur.</li>
+    <li>När turerna är slut bedöms slaget: lysande seger, seger, taktisk seger eller nederlag.</li>
+    <li>Dra för att flytta kartan, nyp eller rulla för att zooma. Håll fingret mot skärmen för att snabbspola motståndarens drag.</li>
+  </ul>
+  <button id="h-stang" class="knapp gron">Stäng</button>
+</div></div>
+
+<script src="js/falttag/ft_regler.js"></script>
+<script src="js/falttag/ft_ai.js"></script>
+<script src="js/falttag/ft_scen.js"></script>
+<script src="js/falttag/ft_karta.js"></script>
+<script src="js/falttag/ft_enheter.js"></script>
+<script src="js/falttag/ft_ljud.js"></script>
+<script src="js/falttag/ft_ui.js"></script>
+</body>
+</html>
