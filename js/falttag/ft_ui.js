@@ -44,7 +44,7 @@ function nivaKnappar() {
 }
 function brief(id) {
   var sc = FT.SCEN[id], nod = hittaNod(id), l = last(nod); aktuell = id;
-  $('br-bild').src = 'portraits/commanders/' + (sc.befal || 'lopez') + '.jpg';
+  var pb = sc.befal || 'lopez'; $('br-bild').src = (window.FT_PORTRATT && window.FT_PORTRATT[pb]) || ('portraits/commanders/' + pb + '.jpg');
   $('br-namn').textContent = sc.namn; $('br-datum').textContent = sc.datum + ' · ' + sc.plats; $('br-befal').textContent = sc.befalNamn || '';
   $('br-hist').textContent = sc.hist; $('br-uppdrag').textContent = sc.uppdrag; $('br-tips').textContent = sc.tips || '';
   $('br-hyp').style.display = sc.hyp ? '' : 'none';
