@@ -14,10 +14,12 @@ function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JS
 
 // ═════════ Skärmar ═════════
 function visa(id) {
-  ['s-kampanj', 's-brief', 's-resultat', 'spel'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
+  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
 }
+function mscen(id) { if (!FT.M) return null; for (var k in FT.M.SCEN) if (FT.M.SCEN[k].nod === id) return FT.M.SCEN[k]; return null; }
+function scenFor(id) { return FT.SCEN[id] || mscen(id); }
 function hittaNod(id) { var ut = null; FT.KAMPANJ.forEach(function (d) { d.noder.forEach(function (n) { if (n.id === id) ut = n; }); }); return ut; }
 function last(n) { if (!n || !n.efter || !n.kravGrad) return false; var r = spar.res[n.efter]; return !(r && RANG[r.grad] >= RANG[n.kravGrad]); }
 function byggKampanj() {
@@ -25,17 +27,18 @@ function byggKampanj() {
   FT.KAMPANJ.forEach(function (del) {
     h += '<h2><span>' + del.ar + '</span>' + del.rubrik + '</h2>';
     del.noder.forEach(function (n) {
-      var sc = FT.SCEN[n.id], hyp = !!(n.hyp || (sc && sc.hyp)), r = spar.res[n.id], l = sc && last(n);
+      var sc = scenFor(n.id), hyp = !!(n.hyp || (sc && sc.hyp)), r = spar.res[n.id], l = sc && last(n);
       if (sc) { spelbara++; if (r && r.grad !== 'nederlag') klara++; }
       h += '<div class="nod' + (hyp ? ' hyp' : '') + (sc ? ' spelbar' : '') + '"' + (sc ? ' data-id="' + n.id + '"' : '') + '>' +
         '<div class="n-huvud"><b>' + (sc ? sc.namn : n.namn) + '</b><span class="n-datum">' + (hyp ? 'hypotetiskt' : (sc ? sc.datum : n.datum)) + '</span>' +
         (r ? '<span class="medalj m-' + r.grad + '">' + FT.GRAD[r.grad] + '</span>' : '') +
-        (sc ? '<span class="spela">' + (l ? '🔒 Provspela' : 'Spela') + ' ›</span>' : '<span class="kommer">byggs senare</span>') + '</div>' +
+        (sc ? '<span class="spela">' + (l ? '🔒 Provspela' : mscen(n.id) ? 'Marschera' : 'Spela') + ' ›</span>' : '<span class="kommer">byggs senare</span>') + '</div>' +
         '<div class="n-text">' + (n.text || sc.kort || sc.hist) + '</div>' + (n.krav ? '<div class="n-krav">Öppnas av: ' + n.krav + '</div>' : '') + '</div>';
     });
   });
   $('k-lista').innerHTML = h;
-  $('k-snabb').innerHTML = Object.keys(FT.SCEN).map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + FT.SCEN[id].namn + ' ›</button>'; }).join('');
+  var snabb = Object.keys(FT.SCEN); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod);
+  $('k-snabb').innerHTML = snabb.map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + scenFor(id).namn + ' ›</button>'; }).join('');
   $('k-lage').textContent = spelbara + ' slag går att spela nu. Resten av trädet visar vad som kommer.';
 }
 function nivaKnappar() {
@@ -43,13 +46,16 @@ function nivaKnappar() {
   $('br-niva').innerHTML = h;
 }
 function brief(id) {
-  var sc = FT.SCEN[id], nod = hittaNod(id), l = last(nod); aktuell = id;
+  var sc = scenFor(id), nod = hittaNod(id), l = last(nod), ms = mscen(id); aktuell = id;
   var pb = sc.befal || 'lopez'; $('br-bild').src = (window.FT_PORTRATT && window.FT_PORTRATT[pb]) || ('portraits/commanders/' + pb + '.jpg');
   $('br-namn').textContent = sc.namn; $('br-datum').textContent = sc.datum + ' · ' + sc.plats; $('br-befal').textContent = sc.befalNamn || '';
   $('br-hist').textContent = sc.hist; $('br-uppdrag').textContent = sc.uppdrag; $('br-tips').textContent = sc.tips || '';
   $('br-hyp').style.display = sc.hyp ? '' : 'none';
   $('br-las').style.display = l ? '' : 'none'; if (l) $('br-las').textContent = 'Låst i fälttåget: ' + nod.krav + '. Du kan provspela det ändå.';
-  $('br-start').textContent = l ? 'Provspela ändå' : 'Till slagfältet';
+  var sdag = ms && FT.MUI ? FT.MUI.sparadDag(ms.id) : 0;
+  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : 'Till slagfältet';
+  $('br-om').style.display = sdag ? '' : 'none';
+  $('br-niva-rubrik').textContent = ms ? 'Svårighet (påverkar hur länge Paysandú håller)' : 'Svårighet';
   nivaKnappar(); visa('s-brief');
 }
 
@@ -419,7 +425,8 @@ UI.init = function () {
   $('k-snabb').addEventListener('click', function (e) { var n = e.target.closest('[data-id]'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('k-lista').addEventListener('click', function (e) { var n = e.target.closest('.nod.spelbar'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('br-niva').addEventListener('click', function (e) { var b = e.target.closest('.niva'); if (b) { spar.niva = +b.dataset.n; spara(); nivaKnappar(); } });
-  $('br-start').onclick = function () { L.vack(); $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
+  $('br-start').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) { FT.MUI.starta(ms.id, true); return; } $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
+  $('br-om').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) FT.MUI.starta(ms.id, false); };
   $('br-tillbaka').onclick = function () { byggKampanj(); visa('s-kampanj'); };
   $('b-slut').onclick = slutaTur; $('b-nasta').onclick = nastaEnhet; $('b-anfall').onclick = anfall;
   $('b-fyll').onclick = async function () { if (las || !sel) return; las = true; var u = sel; await spela([FT.fyllPa(G, u)]); las = false; efter(u); };
@@ -441,6 +448,10 @@ UI.init = function () {
   var m = /[?&]slag=([a-z_0-9]+)/.exec(location.search); if (m && FT.SCEN[m[1]]) UI.starta(m[1]);
   slinga();
 };
+UI.visa = visa;
+UI.niva = function () { return spar.niva; };
+UI.tillKampanj = function () { G = null; byggKampanj(); visa('s-kampanj'); };
+UI.sparaRes = function (id, g) { var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
 UI._test = { G: function () { return G; }, spela: spela, tryck: tryck, slutaTur: slutaTur, ledig: function () { return !las; }, cam: cam, centrera: function (q, r) { centrera(K.cx(q), K.cy(q, r)); }, valj: valj, resultat: function (g) { G.over = { grad: g, tur: G.tur }; resultat(); } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', UI.init); else UI.init();
 })();

@@ -10,6 +10,43 @@ Spelbart: **Estero Bellaco** (2 maj 1866), **Första Tuyutí** (24 maj 1866), **
 
 Fälttågsskärmen visar hela trädet: 27 historiska slag från Fort Coimbra 1864 till Cerro Corá 1870 och 16 hypotetiska grenar. De som inte är byggda är märkta "byggs senare".
 
+## Marschen (logistik)
+
+Första marschen är det hypotetiska **Ilmarschen mot Paysandú**: 10 000 man ska 620 km från Posadas till Colón, mittemot det belägrade Paysandú, innan staden faller den 2 januari 1865. Den öppnas från noden i fälttågsträdet.
+
+En dag går till så här:
+
+1. **Morgon:** väder (regn gör vägarna tunga och floderna höga) och ibland en händelse med val, till exempel mässlingsutbrott, Correntino-ryttare, en estanciero med boskap, värmebölja, kärror i leran, Urquizas sändebud och bud från Paysandú.
+2. **Order:** takt (vila, lugn, normal, forcerad), om de sjuka ska lämnas i ett lasarett, om rytteriet ska furagera.
+3. **Kväll:** läger, bivack vid vägen eller nattmarsch.
+4. **Lägret:** på en karta 12 × 8 rutor placerar spelaren förläggningar, lasarett, kök, latriner, vattenplats, boskapsfålla och vakter. Flodens riktning, vinden och varifrån ryttarna kommer syns på kartan. "Fältskärens magkänsla" visar ungefärliga risker medan man placerar, och förklaringen kommer i rapporten nästa morgon.
+5. **Natten:** nya sjuka (feber, mässling, dysenteri), tillfrisknande, döda, vila, räder, mat och desertering.
+
+Det som räknas vid målet är stridsvärdet: friska × (1 − trötthet/200) × (0,55 + moral/220).
+
+### Vad lägret avgör
+
+- **Feber:** tält vid träsk, vatten eller skog får mygg. På höjder blåser de bort.
+- **Mässling:** sprids där folk trängs, alltså tältblock tätt ihop, ett enda kök för alla och inget avskilt lasarett. De som har haft sjukdomen blir immuna.
+- **Dysenteri:** latriner eller boskap uppströms vattenplatsen, latrin nära köket, ingen latrin alls, ingen ved att koka vattnet med.
+- **Vila:** lång väg till vattnet, tält på strandängen när det regnar, stank från latrinen med vinden.
+- **Säkerhet:** vaktposter mot väster, där ryttarna kommer ifrån. En vakt på en höjd ser dubbelt så långt. Fållan nära tält eller vakter.
+- **Bete:** fållan på öppet fält med vatten nära.
+
+### Balans (datorn spelar, 12 marscher var)
+
+| Strategi | Resultat |
+|---|---|
+| Forcerat och nattmarsch varje dag | Kolonnen löses upp |
+| Normal takt och bivack varje natt | Mässling och dysenteri tar kolonnen |
+| Lugn takt och vilodag var fjärde dag | För sent |
+| Normal takt och bra läger | Oftast för sent, men stark: taktisk seger |
+| Avvägd takt, bra läger, lämnar sjuka vid behov | Lysande, seger eller taktisk |
+
+Pågående marsch sparas som frö plus lista av beslut och spelas upp igen när sidan öppnas.
+
+Filer: `ft_marsch.js` (regler), `ft_marsch_ui.js` (skärmarna).
+
 ## Filerna (`js/falttag/`)
 
 | Fil | Innehåll |
