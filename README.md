@@ -11,7 +11,8 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 |---|---|
 | `storkarta.html` | Storkartan – navet som länkar till allt annat |
 | `diplomati.html` | Diplomati |
-| `slag.html` | Slagscener |
+| `falttag.html` | **Fälttåget** – de nya slagen i Panzer General-stil: historiska slag i tur och ordning, hypotetiska följdslag. Se `docs/FALTTAGET.md` |
+| `slag.html` | Slagscener (den äldre versionen, finns kvar tills Fälttåget ersätter den) |
 | `teknologi_industri.html` | Teknik, industri och jordbruk |
 | `elitsoldater_trupper.html` | Armérulla och specialsoldater |
 | `elituppdrag.html` | Elituppdrag i 3D – bakhåll startar närstriden |
@@ -23,7 +24,8 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 |---|---|
 | `js/state.js` | Kampanjens gemensamma speltillstånd |
 | `js/data/` | Trupper, teknologi, industri/jordbruk |
-| `js/slag/` | Slagscenernas data, geografi och grafik |
+| `js/falttag/` | Fälttåget: regler, AI, slagen, kartmålare, förband, ljud och gränssnitt |
+| `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |
 | `js/texturer/` | Berg-, djungel- och stadstexturer |
 | `js/uppdrag/` | Elituppdragens världsmotor, fiender, artefakter, vapen och soldatgrupp |
 | `js/narstrid/` | Närstriden (17 filer + `arkad_lage.js` och `arkad_roster.js`, som bara arkadläget använder). **`ladda_narstrid.js` är enda stället med laddordningen** |
