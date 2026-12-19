@@ -14,7 +14,7 @@ function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JS
 
 // ═════════ Skärmar ═════════
 function visa(id) {
-  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
+  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
 }
@@ -439,6 +439,7 @@ UI.init = function () {
   $('m-snabb').onclick = function () { spar.snabb = !spar.snabb; spara(); $('m-snabb').textContent = 'Tempo: ' + (spar.snabb ? 'snabbt' : 'normalt'); };
   $('m-hjalp').onclick = function () { $('s-meny').style.display = 'none'; $('s-hjalp').style.display = ''; };
   $('k-hjalp').onclick = function () { $('s-hjalp').style.display = ''; };
+  $('k-verkstad').onclick = function () { L.vack(); FT.TorkUI.oppna(null); };
   $('h-stang').onclick = function () { $('s-hjalp').style.display = 'none'; };
   $('m-kampanj').onclick = function () { G = null; byggKampanj(); visa('s-kampanj'); };
   $('r-om').onclick = function () { UI.starta(aktuell); };

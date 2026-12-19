@@ -35,11 +35,25 @@ M.SAKER = {
   lat: { namn: 'Latrin', kort: 'Latrin', max: 3, text: 'Diken att gå på. Utan latriner går soldaterna där de står.' },
   vat: { namn: 'Vattenplats', kort: 'Vatten', max: 1, text: 'Där vattnet hämtas. Måste ligga vid floden eller bäcken.' },
   fal: { namn: 'Boskapsfålla', kort: 'Boskap', max: 1, text: 'Slaktboskapen. Behöver bete och vatten, och lockar till sig ryttare.' },
-  vakt: { namn: 'Vaktpost', kort: 'Vakt', max: 3, text: 'Ser 2 rutor åt alla håll, 4 från en höjd.' }
+  vakt: { namn: 'Vaktpost', kort: 'Vakt', max: 3, text: 'Ser 2 rutor åt alla håll, 4 från en höjd.' },
+  tork: { namn: 'Torkställning', kort: 'Tork', max: 2, text: 'Byggs efter din ritning. Bäst nära ett kök, där elden värmer och vinden för bort röken.' }
 };
 M.TERR = {
   '.': { namn: 'Öppet fält' }, 'l': { namn: 'Höjd' }, 'm': { namn: 'Skog' }, 'e': { namn: 'Träsk' },
   's': { namn: 'Strandäng, låg och blöt' }, '~': { namn: 'Vatten' }
+};
+
+// ── Teknologier från forskningsträdet (data_teknologi.js, effects.march) ──
+var MULT = { dysRisk: 1, bivackDys: 1, massRisk: 1, vardKap: 1, marschDodSjuka: 1, atFaktor: 1, dodsFaktor: 1, hungerFaktor: 1, feberRisk: 1, torkFaktor: 1 };
+M.tekEffekter = function (lista, katalog) {
+  var T = { uppstromsHalv: false, isoleringBonus: 0, startBoskap: 0, moralNatt: 0, feberTillfrisk: 0, dysTillfrisk: 0, namn: [] }, k;
+  for (k in MULT) T[k] = 1;
+  (lista || []).forEach(function (id) {
+    var t = katalog && katalog[id], e = t && t.effects && t.effects.march; if (!e) return;
+    T.namn.push(t.name);
+    for (k in e) { if (k in MULT) T[k] *= e[k]; else if (typeof e[k] === 'boolean') T[k] = T[k] || e[k]; else T[k] = (T[k] || 0) + e[k]; }
+  });
+  return T;
 };
 
 // ── Scenariot ──
@@ -96,11 +110,11 @@ function dodaSjuka(S, n) {
 }
 function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
-M.nytt = function (id, seed, niva) {
-  var sc = M.SCEN[id], m = sc.man; niva = niva == null ? 1 : niva;
+M.nytt = function (id, seed, niva, tek) {
+  var sc = M.SCEN[id], m = sc.man; niva = niva == null ? 1 : niva; tek = tek || M.tekEffekter([]);
   seed = seed == null ? (Date.now() & 0xffffff) : seed;
   return { sc: sc, id: id, seed: seed, niva: niva, frist: sc.frist + (niva === 0 ? 3 : niva === 2 ? -2 : 0), dag: 1, km: 0, fas: 'morgon', friska: m.friska, feber: m.feber, massling: m.massling, dys: m.dys,
-    immuna: Math.round(m.friska * sc.immun), vardare: sc.vardare, boskap: sc.boskap, yerba: sc.yerba, silver: sc.silver,
+    immuna: Math.round(m.friska * sc.immun), vardare: sc.vardare, boskap: sc.boskap + (tek.startBoskap || 0), yerba: sc.yerba, T: tek, torkQ: 0, torkTid: 0, blot: false, silver: sc.silver,
     moral: sc.moral, trott: sc.trott, hot: sc.hot, regn: false, flodNiva: 0, korsat: {}, vidFlod: null, framme: false, dagFramme: 0,
     lamnade: 0, doda: 0, desert: 0, hunger: false, flaggor: {}, idag: {}, handelse: null, dagFaktor: 1, vilade: false, over: null,
     start: m.friska + m.feber + m.massling + m.dys, rnd: rng(seed), sett: {}, layout: null, senaste: null, historik: [] };
@@ -113,7 +127,7 @@ M.morgon = function (S) {
   S.regn = r() < z.regn + (igar ? 0.15 : 0);
   if (S.regn) S.flodNiva = Math.min(3, S.flodNiva + (r() < 0.65 ? 1 : 0));
   else if (r() < 0.5) S.flodNiva = Math.max(0, S.flodNiva - 1);
-  S.dagFaktor = 1; S.idag = {}; S.handelse = null;
+  S.dagFaktor = 1; S.idag = {}; S.handelse = null; S.blot = false;
   if (S.vidFlod) S.handelse = flodHandelse(S);
   else {
     var mojliga = M.HAND.filter(function (h) { return !(S.sett[h.id] && (h.engang || S.dag - S.sett[h.id] < (h.paus || 4))) && h.villkor(S); });
@@ -143,9 +157,9 @@ function flodHandelse(S) {
     val: hogt ? [
       { text: 'Vänta en dag på att vattnet sjunker', info: 'Ingen marsch i dag, men folket vilar.', gor: function (S2) { S2.idag.ingenMarsch = true; S2.vilade = true; S2.flodNiva = Math.max(0, S2.flodNiva - 1); return [['', 'Kolonnen väntar vid ' + f.namn + '. Vattnet sjunker långsamt.']]; } },
       { text: 'Bygg pelotas av oxhudar', info: 'Båtar av färska hudar. Tar dagen, kostar boskap, men ingen drunknar.', gor: function (S2) { var b = 50 + Math.round(S2.rnd() * 30); S2.boskap = Math.max(0, S2.boskap - b); S2.trott = klamp(S2.trott + 8, 0, 100); kors(S2); S2.idag.ingenMarsch = true; return [['+', 'Pelotas byggs av ' + b + ' slaktade oxars hudar. Kolonnen kommer över ' + f.namn + ' utan förluster, men dagen är slut.']]; } },
-      { text: 'Simma över med hästar och boskap', info: 'Går fort. Folk och djur drunknar i strömmen.', gor: function (S2) { var d = Math.round((25 + S2.rnd() * 45) * S2.flodNiva), b = Math.round(S2.boskap * (0.06 + 0.03 * S2.flodNiva)); S2.friska -= d; S2.doda += d; S2.boskap -= b; S2.trott = klamp(S2.trott + 10, 0, 100); S2.moral = klamp(S2.moral - 4, 0, 100); kors(S2); S2.dagFaktor = 0.5; return [['-', 'Kolonnen kastar sig i ' + f.namn + '. ' + d + ' man och ' + b + ' djur drunknar. Resten är över före middag.']]; } }
+      { text: 'Simma över med hästar och boskap', info: 'Går fort. Folk och djur drunknar i strömmen.', gor: function (S2) { S2.idag.vadade = true; var d = Math.round((25 + S2.rnd() * 45) * S2.flodNiva), b = Math.round(S2.boskap * (0.06 + 0.03 * S2.flodNiva)); S2.friska -= d; S2.doda += d; S2.boskap -= b; S2.trott = klamp(S2.trott + 10, 0, 100); S2.moral = klamp(S2.moral - 4, 0, 100); kors(S2); S2.dagFaktor = 0.5; return [['-', 'Kolonnen kastar sig i ' + f.namn + '. ' + d + ' man och ' + b + ' djur drunknar. Resten är över före middag.']]; } }
     ] : [
-      { text: 'Vada över vid passet', info: 'Halva dagen går åt.', gor: function (S2) { S2.trott = klamp(S2.trott + 4, 0, 100); kors(S2); S2.dagFaktor = 0.5; return [['', 'Kolonnen vadar över ' + f.namn + '. Halva dagen går åt.']]; } },
+      { text: 'Vada över vid passet', info: 'Halva dagen går åt. Alla blir blöta.', gor: function (S2) { S2.idag.vadade = true; S2.trott = klamp(S2.trott + 4, 0, 100); kors(S2); S2.dagFaktor = 0.5; return [['', 'Kolonnen vadar över ' + f.namn + '. Halva dagen går åt.']]; } },
       { text: 'Bygg pelotas och sätt över i lugn och ro', info: 'Tar hela dagen, men kärrorna och de sjuka hålls torra.', gor: function (S2) { var b = 40 + Math.round(S2.rnd() * 20); S2.boskap = Math.max(0, S2.boskap - b); kors(S2); S2.idag.ingenMarsch = true; S2.vilade = true; return [['+', 'Kolonnen sätter över ' + f.namn + ' på hudbåtar. Allt kommer torrt över, och folket får en lugn dag.']]; } }
     ] };
 }
@@ -228,7 +242,7 @@ M.marschera = function (S, o) {
     if (o.takt === 'vila') { S.vilade = true; rad.push(['+', 'Kolonnen vilar. Kläder torkas, sår läggs om, hovar och fötter ses över.']); }
     else rad.push(['', 'Kolonnen marscherade ' + f.km + ' km' + (S.regn ? ' i regnet' : '') + '.']);
     if (o.takt !== 'vila' && !o.lamna) {
-      var d = dodaSjuka(S, Math.round((S.massling * 0.007 + S.dys * 0.007 + S.feber * 0.002) * (o.takt === 'forcerad' ? 1.7 : 1)));
+      var d = dodaSjuka(S, Math.round((S.massling * 0.007 + S.dys * 0.007 + S.feber * 0.002) * (o.takt === 'forcerad' ? 1.7 : 1) * S.T.marschDodSjuka));
       if (d) rad.push(['-', d + ' av de sjuka på kärrorna dog under marschen.']);
     }
     if (o.takt === 'forcerad' || S.trott > 65) {
@@ -249,6 +263,7 @@ M.marschera = function (S, o) {
     if (f.stopp.mal) { S.framme = true; S.dagFramme = S.dag; rad.push(['+', 'Kolonnen når ' + f.stopp.namn + '. På andra sidan floden syns röken från Paysandú.']); }
     else if (f.stopp.flod) { S.vidFlod = f.stopp; rad.push(['', 'Kolonnen står vid ' + f.stopp.namn + '. I morgon måste den över.']); }
   }
+  S.blot = S.regn || (M.zonKey(S) === 'malezal' && o.takt !== 'vila') || !!S.idag.vadade;
   S.hot = klamp(S.hot + 1.2 + z.hot, 0, 100);
   S.fas = 'kvall';
   return rad;
@@ -320,7 +335,7 @@ M.bedom = function (S, K, L) {
   // 2. Mässling: trängsel, gemensamma grytor och isolering av de sjuka.
   var gr = 0; forl.forEach(function (p) { forl.forEach(function (q) { if (p !== q && d(p, q) <= 1) gr++; }); });
   var trang = gr / nForl, matTrang = Math.max(0, forl.length / Math.max(1, kok.length) - 1) / 4, iso = 0;
-  if (laz) { var dl = min(forl, laz); iso = dl >= 4 ? 0.85 : dl === 3 ? 0.7 : dl === 2 ? 0.45 : 0.15; }
+  if (laz) { var dl = min(forl, laz); iso = dl >= 4 ? 0.85 : dl === 3 ? 0.7 : dl === 2 ? 0.45 : 0.15; iso = Math.min(0.95, iso + S.T.isoleringBonus); }
   var mass = (0.45 + trang * 0.28 + matTrang * 0.9 + (kok.length ? 0 : 0.4)) * (1 - iso * 0.6) * (S.idag.isolera ? 0.7 : 1);
   if (trang >= 2.5) dalig('Tälten stod tätt i ett enda block. Mässlingen gick från tält till tält.');
   else if (trang <= 1) bra('Bataljonerna låg utspridda. Smittan hade svårt att ta sig mellan dem.');
@@ -350,7 +365,7 @@ M.bedom = function (S, K, L) {
       return (proj > 0 && d(p, vat) <= 7) || d(p, vat) <= nara;
     };
     var latUpp = lat.filter(function (p) { return upp(p, 2); }).length, falUpp = fal && upp(fal, 1);
-    if (latUpp) { dys += 0.9; dalig('Latrinen låg uppströms vattenplatsen. Allt rann rakt ner till vattnet man drack.'); }
+    if (latUpp) { dys += S.T.uppstromsHalv ? 0.45 : 0.9; dalig('Latrinen låg uppströms vattenplatsen. Allt rann rakt ner till vattnet man drack.'); }
     if (falUpp) { dys += 0.35; dalig('Boskapen trampade i vattnet uppströms vattenplatsen.'); }
     if (vidFlod && !latUpp && !falUpp) { vatOk = true; bra('Vattnet hämtades uppströms allt annat.'); }
     if (narTerr(vat, 'e', 1)) { dys += 0.15; dalig('Vattenplatsen låg intill träsket.'); }
@@ -388,7 +403,25 @@ M.bedom = function (S, K, L) {
   if (falUtsatt) dalig('Boskapsfållan låg långt från tält och vakter.');
   sak = klamp(sak, 0.1, 1);
 
-  // 6. Bete
+  // 6. Torkställningar och blöta kläder
+  var tork = av('tork');
+  if (S.blot) {
+    if (!tork.length || !S.torkQ) { feber += 0.12; vila -= 0.08; dalig('Kläderna var blöta efter dagens marsch, och ingen hade någonstans att torka dem. Samma blöta kläder på i morgon.'); }
+    else {
+      var vidEld = kok.length && tork.some(function (p) { return min(kok, p) <= 1; }), q = S.torkQ * S.T.torkFaktor * (tork.length >= 2 ? 1 : 0.7) * (vidEld ? 1.25 : 1);
+      if (S.regn && !vidEld) q *= 0.4;
+      q = Math.min(1.3, q);
+      feber -= 0.12 * q; vila += 0.06 * q;
+      if (S.torkQ < 0.35) dalig('Torkställningarna rasade under natten, och tvätten hamnade i leran.');
+      else if (q >= 0.8) bra('Torkställningarna vid elden: soldaterna fick torra kläder till morgonen.');
+      else if (S.regn && !vidEld) dalig('Det regnade, och torkställningarna stod långt från elden. Kläderna torkade aldrig.');
+      else bra('Torkställningarna gjorde sitt, även om allt inte hann torka.');
+      if (S.torkTid > 30) { vila -= Math.min(0.15, (S.torkTid - 30) * 0.004); dalig('Torkställningarna tog lång tid att bygga. Soldaterna kom sent i säng.'); }
+    }
+  }
+  feber = Math.max(0.15, feber * S.T.feberRisk); mass *= S.T.massRisk; dys *= S.T.dysRisk; vila = klamp(vila, 0.2, 1.1);
+
+  // 7. Bete
   var bete = 0.45;
   if (fal) {
     var c = T(fal.x, fal.y);
@@ -402,7 +435,7 @@ M.bedom = function (S, K, L) {
 };
 M.BIVACK = function (S) {
   var z = M.zon(S);
-  return { feber: 0.8 * z.mygg * (S.regn ? 1.3 : 1), mass: 1.05 * (S.idag.isolera ? 0.7 : 1), dys: 1.3, vila: 0.62 - (S.regn ? 0.12 : 0), sak: 0.35 + (S.idag.dubbelvakt ? 0.2 : 0), bete: 0.5 * z.bete, laz: false, falUtsatt: true,
+  return { feber: (0.8 * z.mygg * (S.regn ? 1.3 : 1) + (S.blot ? 0.12 : 0)) * S.T.feberRisk, mass: 1.05 * (S.idag.isolera ? 0.7 : 1) * S.T.massRisk, dys: 1.3 * S.T.bivackDys * S.T.dysRisk, vila: 0.62 - (S.regn ? 0.12 : 0), sak: 0.35 + (S.idag.dubbelvakt ? 0.2 : 0), bete: 0.5 * z.bete, laz: false, falUtsatt: true,
     rader: [['-', 'Bivack längs vägen: ingen ordning på vatten, latriner eller de sjuka. Men ingen behövde gräva något heller.']] };
 };
 M.NATTMARSCH = function (S) {
@@ -417,7 +450,7 @@ M.nattKm = function (S) {
 
 // ═════════ Natten ═════════
 M.natt = function (S, val, L) {
-  var r = S.rnd, z = M.zon(S), B, rad = [], hung = S.hunger ? 1.5 : 1;
+  var r = S.rnd, z = M.zon(S), B, rad = [], T = S.T, hung = S.hunger ? 1 + 0.5 * T.hungerFaktor : 1;
   if (val === 'lager') B = M.bedom(S, M.karta(S), L || []);
   else if (val === 'bivack') B = M.BIVACK(S);
   else B = M.NATTMARSCH(S);
@@ -441,10 +474,10 @@ M.natt = function (S, val, L) {
   if (summa > S.friska) { var k = S.friska / summa; nyF = Math.floor(nyF * k); nyM = Math.floor(nyM * k); nyD = Math.floor(nyD * k); }
   S.friska -= nyF + nyM + nyD; S.feber += nyF; S.massling += nyM; S.dys += nyD;
   // vård, tillfrisknande, död
-  var sj = M.sjuka(S), kap = S.vardare * 30 * (val === 'lager' ? (B.laz ? 1 : 0.4) : val === 'bivack' ? 0.3 : 0), c = sj ? Math.min(1, kap / sj) : 1;
+  var sj = M.sjuka(S), kap = S.vardare * 30 * T.vardKap * (val === 'lager' ? (B.laz ? 1 : 0.4) : val === 'bivack' ? 0.3 : 0), c = sj ? Math.min(1, kap / sj) : 1;
   var rf = val === 'nattmarsch' ? 0.35 : 1;
-  var reF = Math.round(S.feber * (0.09 + 0.1 * c) * rf), reM = Math.round(S.massling * (0.08 + 0.06 * c) * rf), reD = Math.round(S.dys * (0.06 + 0.08 * c) * (B.dys < 0.6 ? 1.25 : 1) * rf);
-  var blot = S.regn && !(val === 'lager' && B.laz), df = val === 'nattmarsch' ? 1.4 : 1;
+  var reF = Math.round(S.feber * (0.09 + 0.1 * c + T.feberTillfrisk) * rf), reM = Math.round(S.massling * (0.08 + 0.06 * c) * rf), reD = Math.round(S.dys * (0.06 + 0.08 * c + T.dysTillfrisk) * (B.dys < 0.6 ? 1.25 : 1) * rf);
+  var blot = S.regn && !(val === 'lager' && B.laz), df = (val === 'nattmarsch' ? 1.4 : 1) * T.dodsFaktor;
   var dF = Math.round(S.feber * 0.004 * hung * df), dM = Math.round(S.massling * 0.016 * (1 - 0.55 * c) * (blot ? 1.4 : 1) * hung * df), dD = Math.round(S.dys * 0.013 * (1 - 0.5 * c) * hung * df);
   reF = Math.min(reF, S.feber - dF); reM = Math.min(reM, S.massling - dM); reD = Math.min(reD, S.dys - dD);
   S.feber -= reF + dF; S.massling -= reM + dM; S.dys -= reD + dD; S.friska += reF + reM + reD; S.immuna += reM;
@@ -457,7 +490,7 @@ M.natt = function (S, val, L) {
     rad.push(['-', 'Correntino-ryttare red in i lägret i mörkret. ' + dr + ' man dödades och ' + bf + ' djur drevs bort.']);
   } else if (S.hot > 35 && B.sak >= 0.7) rad.push(['+', 'Ryttare syntes på kullarna i månskenet, men vakterna höll dem borta.']);
   // mat
-  var at = Math.ceil(M.totalt(S) / 160), strov = Math.round(S.boskap * 0.016 * Math.max(0, 1 - B.bete));
+  var at = Math.ceil(M.totalt(S) / 160 * T.atFaktor), strov = Math.round(S.boskap * 0.016 * Math.max(0, 1 - B.bete));
   S.boskap = Math.max(0, S.boskap - at - strov);
   if (strov >= 15) rad.push(['-', strov + ' djur gick vilse under natten.']);
   var varHungrig = S.hunger; S.hunger = S.boskap <= 0;
@@ -467,6 +500,7 @@ M.natt = function (S, val, L) {
   // moral och desertering
   var dm = 0;
   if (val === 'lager' && B.vila > 0.8) dm += 1;
+  if (val !== 'nattmarsch') dm += T.moralNatt;
   if (S.trott > 50) dm -= 1;
   if (S.yerba === 0) { dm -= 3; if (r() < 0.4) rad.push(['-', 'Yerban är slut. Utan mate är det tyst vid eldarna.']); }
   if (S.hunger) dm -= 8;
@@ -484,6 +518,28 @@ M.natt = function (S, val, L) {
   else if (S.friska < 2500) M.avsluta(S, 'upplost');
   else if (S.dag > S.frist + 4) M.avsluta(S, 'sent');
   else S.fas = 'morgon';
+  return rad;
+};
+
+// Ritningen till torkställningen: kvalitet 0–1 och byggtid i minuter (från verkstaden).
+M.ritning = function (S, q, tid) { S.torkQ = klamp(q, 0, 1); S.torkTid = tid; };
+
+// Kajmanjakt: erbjuds vissa kvällar vid träsk och floder. Utfallet kommer från minispelet.
+function hash2(a, b) { var h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 13; h = Math.imul(h, 0x27d4eb2f); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+M.jaktMojlig = function (S) {
+  if (S.fas !== 'kvall' || S.idag.jagat || S.framme) return false;
+  if (S.senJakt && S.dag - S.senJakt < 3) return false;
+  var z = M.zonKey(S); if (!(z === 'malezal' || S.vidFlod || z === 'campo')) return false;
+  return hash2(S.seed, S.dag) < (z === 'malezal' ? 0.5 : 0.3);
+};
+M.jakt = function (S, res) {
+  var n = res.fangst || 0, sk = Math.min(res.skadade || 0, S.friska), rad = [];
+  S.idag.jagat = true; S.senJakt = S.dag;
+  S.boskap += n * 3; S.moral = klamp(S.moral + Math.min(8, n * 2) - (sk ? 2 : 0) - (n ? 0 : 1), 0, 100);
+  S.friska -= sk; S.feber += sk; S.trott = klamp(S.trott + 1, 0, 100);
+  if (n) rad.push(['+', n + (n === 1 ? ' kajman' : ' kajmaner') + ' drogs upp ur lagunen. Svansköttet räcker till en fest för ett kompani, och hela lägret pratar om jakten.']);
+  else rad.push(['', 'Jaktlaget kom tillbaka med tomma händer och leriga till midjan.']);
+  if (sk) rad.push(['-', sk + (sk === 1 ? ' man blev biten' : ' man blev bitna') + ' och ligger med sårfeber.']);
   return rad;
 };
 

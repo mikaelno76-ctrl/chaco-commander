@@ -43,6 +43,44 @@ Det som räknas vid målet är stridsvärdet: friska × (1 − trötthet/200) ×
 | Normal takt och bra läger | Oftast för sent, men stark: taktisk seger |
 | Avvägd takt, bra läger, lämnar sjuka vid behov | Lysande, seger eller taktisk |
 
+### Forskning: Fältmedicin och försörjning
+
+En ny gren i `js/data/data_teknologi.js` (kategori `field_medicine`). Varje teknologi har `effects.march`, som marschen läser ur spelets sparade `unlockedTechs` när en marsch startar:
+
+| Teknologi | Verkan i marschen |
+|---|---|
+| Lägerhygien & latrindisciplin (Nightingale, Krimkriget) | Mindre dysenteri, även vid bivack |
+| Kokat vatten & sandfilter (John Snow 1854) | Mindre dysenteri, en latrin uppströms skadar hälften så mycket |
+| Karantän & isolering | Mindre mässling, lasarettet isolerar bättre |
+| Fältlasarett & ambulanskärror (Larrey) | Vårdarna räcker till fler, färre sjuka dör på kärrorna |
+| Charqui: soltorkat saltkött | Mindre boskap går åt, mer mat från start |
+| Apelsiner, mandioka & chipa (James Lind 1753) | Färre dödsfall, mindre svält, bättre moral |
+| Guaraníernas läkeörter | Snabbare tillfrisknande från feber och dysenteri, bättre moral |
+| Torkeldar | Torkställningarna gör mer nytta |
+
+Kininets beskrivning är rättad: det hjälper mot malaria, inte mot dysenteri eller kolera.
+
+### Verkstaden: torkställningen
+
+`ft_tork.js` (fysik) och `ft_tork_ui.js` (skärmen). Spelaren drar ut klykor, grenar, långa grenar, tacuara och caraguatárep, surrar knutpunkter och slår ner fötter i marken. Sedan hängs blöt tvätt (2,6 kg per plagg) på alla nästan vågräta stänger minst 70 cm upp, och efter en stund kommer en vindby.
+
+- Stänger tar böjmoment och knäcks om spannet är för långt för lasten.
+- Osurrade knutpunkter glider isär. En slå som ligger i en klyka håller bättre.
+- Fötter som står löst på marken håller emot med friktion, så A-ramar står men ensamma stolpar välter. En nedslagen stolpe står upprätt tills den belastas för hårt i sidled.
+- Rep tar bara drag, och när tvätten hängs på drar det ihop stolparna.
+
+Betyget (0–100) bygger på om ställningen håller, hur många plagg den bär, hur högt de hänger och hur mycket den svajar. Byggtiden räknas också: över 30 minuter för ett kompani kostar sömn. Ritningen sparas och används i varje läger, där spelaren placerar upp till två torkställningar. Kläderna blir blöta efter regn, träsk och vadställen. Finns det då ingen torkställning ger det mer feber och sämre vila.
+
+### Kajmanjakt
+
+`ft_jakt.js`. Vissa kvällar vid träsk och floder erbjuds nattjakt på yacaré. Tre roller måste samarbeta:
+
+1. **Facklan:** spelaren drar för att hålla ljuset i kajmanens ögon tills den ligger stilla.
+2. **Lazon:** kastas när ringen är som minst, och bara om facklan fortfarande lyser på kajmanen.
+3. **Dragkampen och fisgan:** repet ska hållas spänt men inte för hårt. Fisgan träffar bara när kajmanen bryter ytan och repet är spänt. Två träffar ger fångst.
+
+Varje kajman ger lite kött och moral. Ett bett ger en man med sårfeber. Sammanfattningen efter jakten visar hur väl de tre rollerna samarbetade.
+
 Pågående marsch sparas som frö plus lista av beslut och spelas upp igen när sidan öppnas.
 
 Filer: `ft_marsch.js` (regler), `ft_marsch_ui.js` (skärmarna).

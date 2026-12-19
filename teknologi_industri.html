@@ -229,6 +229,7 @@ function renderAll() {
                 </h3>
                 <p style="font-size:0.86rem; color:#cbb999; margin:6px 0;">${tech.desc}</p>
                 ${tech.allyRequired ? `<div style="font-size:0.8rem; color:#90caf9; margin-bottom:4px;">🤝 Kräver allians/avtal med: <strong>${tech.allyRequired.toUpperCase()}</strong> (${allyOk ? 'Uppfyllt!' : 'Ej slutet i Diplomati'})</div>` : ''}
+                ${tech.effects && tech.effects.march ? `<div style="font-size:0.8rem; color:#a5d6a7; margin-bottom:4px;">⛺ Påverkar marscherna i Fälttåget (sjukdomar, mat, vila)</div>` : ''}
                 ${tech.canStealFrom ? `<div style="font-size:0.8rem; color:#ce93d8; margin-bottom:4px;">🕵️ Kan även stjälas vid räd mot <strong>${tech.canStealFrom}</strong> i Elituppdrag!</div>` : ''}
             </div>
             <div style="margin-top:10px;">

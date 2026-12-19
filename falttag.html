@@ -120,6 +120,24 @@
     #m-kropp, #l-kropp { flex-direction: column; } #m-kartbox { flex: 0 0 38%; } #l-kartbox { flex: 0 0 auto; height: 67vw; padding: 2px; }
     #m-topp b { display: none; } #l-sida { padding-top: 4px; }
   }
+  /* verkstaden och jakten */
+  #s-tork, #s-jakt { position: fixed; inset: 0; display: flex; flex-direction: column; background: #17130d; }
+  #t-topp { display: flex; gap: 12px; align-items: center; padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); background: rgba(28,20,10,.95); border-bottom: 1px solid #6b5330; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
+  #t-topp b { color: #f0d48a; font-size: 15px; } #t-topp span { color: #e3d6b4; margin-left: auto; }
+  #t-kropp { flex: 1; display: flex; min-height: 0; }
+  #t-kartbox { flex: 1 1 62%; min-width: 0; touch-action: none; } #t-duk { display: block; touch-action: none; }
+  #t-sida { flex: 0 0 38%; overflow-y: auto; padding: 8px 10px 20px; }
+  #t-palett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .t-verktyg { background: #2e2414; color: #d9cba8; border: 1px solid #6b5330; border-radius: 7px; padding: 7px 2px; font-size: 12.5px; }
+  .t-verktyg.vald { background: #6b5330; border-color: #f0d48a; color: #fff2cf; } .t-verktyg:disabled { opacity: .5; }
+  #t-info { font-size: 12.5px; color: #dccfae; font-style: italic; margin: 6px 0; line-height: 1.35; min-height: 2.6em; }
+  #t-knappar { display: flex; flex-wrap: wrap; gap: 4px; } #t-knappar .knapp { margin: 4px 0 0; } #t-knappar .gron, #t-bygg { width: 100%; } #t-knappar .liten { flex: 1; } #t-knappar button:disabled { opacity: .5; }
+  #j-box { flex: 1; min-height: 0; touch-action: none; } #j-duk { display: block; touch-action: none; }
+  #j-knappar { display: flex; gap: 8px; padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); background: rgba(14,10,4,.95); flex: none; }
+  #j-knappar .knapp { margin: 0; flex: 1; font-size: 18px; } #j-knappar .liten { flex: 0 0 auto; font-size: 13px; } #j-kasta:disabled { opacity: .45; }
+  #j-res { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -60%); }
+  #j-slutknapp { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(420px, 90vw); } #j-klar { width: 100%; }
+  @media (orientation: portrait) { #t-kropp { flex-direction: column; } #t-kartbox { flex: 0 0 auto; height: 58vw; } #t-sida { flex: 1; } }
   @media (max-height: 430px) { #p-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #knappar button { padding: 7px 9px; min-height: 36px; font-size: 13px; } #br-bild { width: 84px; height: 105px; } h1 { font-size: 21px; } }
   @media (max-width: 560px) { #panel { flex-wrap: wrap; } #knappar { max-width: 100%; width: 100%; } #knappar button { flex: 1; } .brief { flex-direction: column; } #t-namn { display: none; } }
 </style>
@@ -133,6 +151,7 @@
   <div class="under" id="k-lage"></div>
   <div id="k-snabb"></div>
   <button id="k-hjalp" class="knapp liten">Regler i korthet</button>
+  <button id="k-verkstad" class="knapp liten">Verkstaden: torkställning</button>
   <div id="k-lista"></div>
 </div></div>
 
@@ -181,9 +200,30 @@
       <div id="l-palett"></div>
       <div id="l-hjalp"></div>
       <div id="l-prognos"></div>
-      <div id="l-knappar"><button id="l-klar" class="knapp gron"></button><button id="l-igar" class="knapp liten">Gårdagens ordning</button><button id="l-rensa" class="knapp liten">Rensa</button><button id="l-tillbaka" class="knapp liten">Tillbaka</button></div>
+      <div id="l-knappar"><button id="l-klar" class="knapp gron"></button><button id="l-verkstad" class="knapp liten">Verkstaden</button><button id="l-igar" class="knapp liten">Gårdagens ordning</button><button id="l-rensa" class="knapp liten">Rensa</button><button id="l-tillbaka" class="knapp liten">Tillbaka</button></div>
     </div>
   </div>
+</div>
+
+<div id="s-tork" style="display:none">
+  <div id="t-topp"><b>Verkstaden: torkställning</b><span id="t-stat"></span></div>
+  <div id="t-kropp">
+    <div id="t-kartbox"><canvas id="t-duk"></canvas></div>
+    <div id="t-sida">
+      <div id="t-palett"></div>
+      <div id="t-info"></div>
+      <div id="t-res"></div>
+      <div id="t-knappar"><button id="t-prova" class="knapp gron">Prova med blöt tvätt</button><button id="t-bygg" class="knapp">Bygg om</button><button id="t-anv" class="knapp gron"></button>
+      <button id="t-angra" class="knapp liten">Ångra</button><button id="t-rensa" class="knapp liten">Rensa</button><button id="t-tillbaka" class="knapp liten">Tillbaka</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-jakt" style="display:none">
+  <div id="j-box"><canvas id="j-duk"></canvas></div>
+  <div id="j-knappar"><button id="j-kasta" class="knapp gron">Kasta lazon</button><button id="j-hall" class="knapp">Håll emot</button><button id="j-fisga" class="knapp gron">Fisga!</button><button id="j-avbryt" class="knapp liten">Avbryt jakten</button></div>
+  <div id="j-res" class="ruta" style="display:none"></div>
+  <div id="j-slutknapp"><button id="j-klar" class="knapp gron" style="display:none">Tillbaka till lägret</button></div>
 </div>
 
 <div id="s-mhand" class="skarm lager" style="display:none"><div class="ruta" id="mh-ruta"></div></div>
@@ -228,6 +268,7 @@
   <button id="h-stang" class="knapp gron">Stäng</button>
 </div></div>
 
+<script src="js/data/data_teknologi.js"></script>
 <script src="js/falttag/ft_regler.js"></script>
 <script src="js/falttag/ft_ai.js"></script>
 <script src="js/falttag/ft_scen.js"></script>
@@ -236,6 +277,9 @@
 <script src="js/falttag/ft_ljud.js"></script>
 <script src="js/falttag/ft_marsch.js"></script>
 <script src="js/falttag/ft_ui.js"></script>
+<script src="js/falttag/ft_tork.js"></script>
+<script src="js/falttag/ft_tork_ui.js"></script>
+<script src="js/falttag/ft_jakt.js"></script>
 <script src="js/falttag/ft_marsch_ui.js"></script>
 </body>
 </html>

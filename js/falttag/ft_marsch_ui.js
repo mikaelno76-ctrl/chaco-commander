@@ -12,13 +12,18 @@ var S = null, akt = [], order = { takt: 'normal', lamna: false, furage: false },
 var lagerL = [], valt = 'forl', bild = null, bildNyckel = '', cs = 40, ruttBild = null, ruttNyckel = '', hint = '';
 
 // ═════════ Spara och spela upp ═════════
-function spara() { if (TEST || !S) return; try { localStorage.setItem(NYCKEL, JSON.stringify({ id: S.id, seed: S.seed, niva: S.niva, akt: akt })); } catch (e) {} }
+var tekLista = [];
+function spara() { if (TEST || !S) return; try { localStorage.setItem(NYCKEL, JSON.stringify({ id: S.id, seed: S.seed, niva: S.niva, tek: tekLista, akt: akt })); } catch (e) {} }
+function forskat() { try { var g = JSON.parse(localStorage.getItem('PARAGUAY_CAMPAIGN_1864')); return (g && g.unlockedTechs) || []; } catch (e) { return []; } }
+function tekFor(lista) { return M.tekEffekter(lista, window.DataTeknologi && window.DataTeknologi.catalog); }
 function sparat() { try { return JSON.parse(localStorage.getItem(NYCKEL)); } catch (e) { return null; } }
 function radera() { try { localStorage.removeItem(NYCKEL); } catch (e) {} }
 function utfor(a) {
   var rad;
   if (a.t === 'v') rad = M.valj(S, a.i);
   else if (a.t === 'm') rad = M.marschera(S, a.o);
+  else if (a.t === 'r') { M.ritning(S, a.q, a.tid); rad = []; }
+  else if (a.t === 'j') rad = M.jakt(S, a.res);
   else { rad = M.natt(S, a.val, a.L); if (S.fas === 'morgon') M.morgon(S); }
   return rad || [];
 }
@@ -29,12 +34,15 @@ MU.starta = function (id, fortsatt) {
   var s = fortsatt ? sparat() : null;
   akt = [];
   if (s && s.id === id) {
-    S = M.nytt(id, s.seed, s.niva); M.morgon(S);
-    try { s.akt.forEach(function (a) { akt.push(a); utfor(a); }); } catch (e) { S = M.nytt(id, undefined, s.niva); M.morgon(S); akt = []; }
+    tekLista = s.tek || []; S = M.nytt(id, s.seed, s.niva, tekFor(tekLista)); M.morgon(S);
+    try { s.akt.forEach(function (a) { akt.push(a); utfor(a); }); } catch (e) { S = M.nytt(id, undefined, s.niva, tekFor(tekLista)); M.morgon(S); akt = []; }
   } else {
-    S = M.nytt(id, TEST ? 4242 : undefined, FT.UI.niva()); M.morgon(S); spara();
+    tekLista = TEST && window.__tek ? window.__tek : forskat(); S = M.nytt(id, TEST ? 4242 : undefined, FT.UI.niva(), tekFor(tekLista)); M.morgon(S);
+    var rit = FT.TorkUI && FT.TorkUI.sparad(); if (rit && rit.q) gor({ t: 'r', q: rit.q, tid: rit.tid });
+    spara();
   }
   kolKm = S.km; dagRad = []; order = { takt: 'normal', lamna: false, furage: false };
+  if (S.dag === 1 && S.fas !== 'kvall') dagRad = [S.T.namn.length ? ['+', 'Kunskap i kolonnen: ' + S.T.namn.join(', ') + '.'] : ['', 'Kolonnen har ingen ny kunskap med sig. Fältmedicin och försörjning forskas fram under Teknologi & Industri.'], S.torkQ ? ['+', 'Torkställningen från verkstaden följer med (betyg ' + Math.round(S.torkQ * 100) + ').'] : ['', 'Ingen ritning till torkställning ännu. Den görs i verkstaden, som nås från lägret.']];
   FT.UI.visa('s-marsch'); storlek(); rendera(); ljud('trumma');
   if (S.fas === 'handelse') visaHandelse();
   if (S.fas === 'slut') slut();
@@ -88,6 +96,7 @@ function panel() {
     h += rapportHtml(dagRad);
     h += '<div class="m-rubrik">Kvällen</div>';
     var nk = M.nattKm(S);
+    if (M.jaktMojlig(S)) h += kort('jakt', 'Jakt på yacaré i lagunen', 'Några frivilliga vill pröva nattjakt på kajman med fackla, lazo och fisga. Kött och gott humör om det lyckas, bett om det inte gör det.');
     h += kort('lager', 'Slå läger', 'Du bestämmer var tälten, köken, latrinerna, vattnet och lasarettet ska ligga. Ett väl lagt läger ger vila och håller sjukdomarna borta.');
     h += kort('bivack', 'Bivack vid vägen', 'Var och en lägger sig där han står. Går fort, men ingen ordning på vatten, latriner eller de sjuka.');
     h += kort('nattmarsch', 'Marschera vidare i natt', nk ? 'Ungefär ' + nk + ' km till. Ingen sömn, och de sjuka blir sämre.' : (S.vidFlod ? 'Floden går inte att korsa i mörkret.' : 'Går inte i natt.'), !nk);
@@ -113,6 +122,13 @@ function natten(val, Lr) {
   if (fran !== S.km) kolKm = S.km;
   if (S.fas === 'slut') { FT.UI.visa('s-marsch'); rendera(); slut(); return; }
   visaRapport(rubrik, val, r);
+}
+
+function jakta() {
+  FT.Jakt.starta(function (res) {
+    var r = gor({ t: 'j', res: res }); dagRad = dagRad.concat(r);
+    FT.UI.visa('s-marsch'); storlek(); rendera();
+  });
 }
 
 // ═════════ Rutor (händelser, rapporter, slut) ═════════
@@ -153,13 +169,13 @@ function slut() {
 }
 
 // ═════════ Lägret ═════════
-function oppnaLager() {
+function oppnaLager(behall) {
   var K = M.karta(S);
   FT.UI.visa('s-lager');
-  lagerL = S.layout && S.layout.key === K.key ? S.layout.L.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; }) : [];
-  valt = 'forl'; hint = '';
+  if (!behall) { lagerL = S.layout && S.layout.key === K.key ? S.layout.L.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; }) : []; valt = 'forl'; }
+  hint = '';
   $('l-plats').textContent = 'Lägret, dag ' + S.dag + ' · ' + Math.round(S.km) + ' km' + (S.vidFlod ? ' · vid ' + S.vidFlod.namn : '');
-  $('l-info').textContent = (S.regn ? 'Regn. ' : 'Klart. ') + 'Vinden kommer från ' + K.vindNamn + '.';
+  $('l-info').textContent = (S.regn ? 'Regn. ' : 'Klart. ') + 'Vinden kommer från ' + K.vindNamn + '.' + (S.blot ? ' Kläderna är blöta.' : '');
   $('l-igar').disabled = !(S.layout && S.layout.L.length);
   lagerStorlek(); lagerRendera();
 }
@@ -176,13 +192,13 @@ function maxAv(typ) { return typ === 'forl' ? M.blockKrav(S) : M.SAKER[typ].max;
 function lagerRendera() { palett(); prognos(); ritaLager(); }
 function palett() {
   var h = '';
-  ['forl', 'laz', 'kok', 'lat', 'vat', 'fal', 'vakt'].forEach(function (t) {
+  ['forl', 'laz', 'kok', 'lat', 'vat', 'fal', 'vakt', 'tork'].forEach(function (t) {
     var n = antal(t), m = maxAv(t), full = n >= m;
     h += '<button class="l-sak' + (valt === t ? ' vald' : '') + (t === 'forl' && !full ? ' krav' : '') + '" data-typ="' + t + '"><canvas width="56" height="56" data-ikon="' + t + '"></canvas><b>' + M.SAKER[t].kort + '</b><span>' + n + '/' + m + '</span></button>';
   });
   $('l-palett').innerHTML = h;
   Array.prototype.forEach.call($('l-palett').querySelectorAll('canvas'), function (cv) { var c = cv.getContext('2d'); c.clearRect(0, 0, 56, 56); ikon(c, cv.dataset.ikon, 28, 30, 44); });
-  $('l-hjalp').innerHTML = hint ? '<span class="brad">' + hint + '</span>' : M.SAKER[valt].text;
+  $('l-hjalp').innerHTML = hint ? '<span class="brad">' + hint + '</span>' : M.SAKER[valt].text + (valt === 'tork' ? (S.torkQ ? ' Din ritning har betyget ' + Math.round(S.torkQ * 100) + '.' : ' Du har ingen ritning ännu: tryck på Verkstaden.') : '');
 }
 function prognos() {
   var B = M.bedom(S, M.karta(S), lagerL), krav = M.blockKrav(S), n = antal('forl');
@@ -190,7 +206,7 @@ function prognos() {
   function kval(namn, v, lo, hi) { var k = Math.max(0, Math.min(1, (v - lo) / (hi - lo))), ord = k < 0.4 ? 'dålig' : k < 0.75 ? 'godtagbar' : 'god', f = k < 0.4 ? '#d0604a' : k < 0.75 ? '#d9b44a' : '#7fb069'; return '<div class="l-prog"><span>' + namn + '</span>' + bar(8 + k * 92, f) + '<em>' + ord + '</em></div>'; }
   $('l-prognos').innerHTML = '<div class="m-rubrik">Fältskärens magkänsla</div>' +
     risk('Feber', B.feber, 0.25, 1.3) + risk('Mässling', B.mass, 0.12, 1.1) + risk('Dysenteri', B.dys, 0.2, 2) +
-    kval('Vila', B.vila, 0.35, 1) + kval('Säkerhet', B.sak, 0.25, 0.95) + kval('Bete', B.bete, 0.25, 1);
+    kval('Vila', B.vila, 0.35, 1) + kval('Säkerhet', B.sak, 0.25, 0.95) + kval('Bete', B.bete, 0.25, 1) + (S.blot ? '<div class="m-liten">Kläderna är blöta i kväll. ' + (antal('tork') ? 'Torkställningar finns.' : 'Inga torkställningar utplacerade.') + '</div>' : '');
   var k = $('l-klar'); k.disabled = n < krav; k.textContent = n < krav ? 'Placera ' + (krav - n) + ' förläggning' + (krav - n > 1 ? 'ar' : '') + ' till' : 'Slå läger för natten';
 }
 function giltig(K, typ, x, y, L2) {
@@ -200,6 +216,9 @@ function giltig(K, typ, x, y, L2) {
   if (typ === 'vat') { var ok = false; for (var yy = y - 1; yy <= y + 1; yy++) for (var xx = x - 1; xx <= x + 1; xx++) if (xx >= 0 && yy >= 0 && xx < K.W && yy < K.H && K.t[yy * K.W + xx] === '~') ok = true; if (!ok) return 'Vattenplatsen måste ligga intill floden eller bäcken.'; }
   return '';
 }
+function verkstad() {
+  FT.TorkUI.oppna(function (r) { if (r && r.q) gor({ t: 'r', q: r.q, tid: r.tid }); oppnaLager(true); });
+}
 function lagerTryck(ev) {
   var b = $('l-duk').getBoundingClientRect(), K = M.karta(S), x = Math.floor((ev.clientX - b.left) / cs), y = Math.floor((ev.clientY - b.top) / cs);
   if (x < 0 || y < 0 || x >= K.W || y >= K.H) return;
@@ -208,11 +227,12 @@ function lagerTryck(ev) {
   for (i = 0; i < lagerL.length; i++) if (lagerL[i].x === x && lagerL[i].y === y) fanns = i;
   if (fanns >= 0) { valt = lagerL[fanns].typ; lagerL.splice(fanns, 1); ljud('klick'); lagerRendera(); return; }
   if (antal(valt) >= maxAv(valt)) {
-    var nasta = ['forl', 'vat', 'lat', 'kok', 'laz', 'fal', 'vakt'].filter(function (t) { return antal(t) < maxAv(t); })[0];
+    var nasta = ['forl', 'vat', 'lat', 'kok', 'laz', 'fal', 'vakt', 'tork'].filter(function (t) { return antal(t) < maxAv(t); })[0];
     if (valt === 'forl' || !nasta) { hint = 'Alla ' + M.SAKER[valt].namn.toLowerCase() + 'ar är utplacerade. Tryck på en för att flytta den.'; lagerRendera(); ljud('fel'); return; }
   }
   var fel = giltig(K, valt, x, y);
   if (fel) { hint = fel; ljud('fel'); lagerRendera(); return; }
+  if (valt === 'tork' && !S.torkQ) { verkstad(); return; }
   lagerL.push({ typ: valt, x: x, y: y }); ljud('klick');
   if (antal(valt) >= maxAv(valt) && valt === 'forl') valt = 'vat';
   lagerRendera();
@@ -321,6 +341,10 @@ function ikon(c, typ, x, y, s) {
   } else if (typ === 'fal') {
     c.strokeStyle = '#6b4c2a'; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, 3, 17, 11, 0, 0, 7); c.stroke(); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 1, 17, 11, 0, 0, 7); c.stroke();
     [[-7, 1, '#6b4423'], [5, -2, '#2e2218'], [3, 7, '#a8693a'], [-4, 7, '#e8e0cc']].forEach(function (p) { c.fillStyle = p[2]; c.beginPath(); c.ellipse(p[0], p[1], 4.2, 2.4, 0, 0, 7); c.fill(); c.beginPath(); c.arc(p[0] + 4, p[1] - 1.2, 1.6, 0, 7); c.fill(); });
+  } else if (typ === 'tork') {
+    c.strokeStyle = '#7a5634'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-14, 12); c.lineTo(-10, -12); c.moveTo(14, 12); c.lineTo(10, -12); c.stroke();
+    c.strokeStyle = '#a7a24e'; c.lineWidth = 2; c.beginPath(); c.moveTo(-14, -11); c.lineTo(14, -11); c.stroke();
+    [[-8, '#b8322c'], [0, '#e9e2cf'], [8, '#b8322c']].forEach(function (p) { c.fillStyle = p[1]; c.fillRect(p[0] - 3.5, -10, 7, 12); });
   } else if (typ === 'vakt') {
     c.fillStyle = '#efe8d6'; c.fillRect(-3, 0, 2.6, 11); c.fillRect(0.6, 0, 2.6, 11);
     c.fillStyle = '#c2302c'; c.fillRect(-4, -11, 8, 12); c.fillStyle = '#b98b62'; c.beginPath(); c.arc(0, -14, 3.2, 0, 7); c.fill();
@@ -434,7 +458,7 @@ MU.init = function () {
     if (b.dataset.takt) { order.takt = b.dataset.takt; ljud('klick'); panel(); }
     else if (b.dataset.val) { order[b.dataset.val] = !order[b.dataset.val]; ljud('klick'); panel(); }
     else if (b.id === 'm-ga') marschera();
-    else if (b.dataset.kvall) { ljud('klick'); if (b.dataset.kvall === 'lager') oppnaLager(); else natten(b.dataset.kvall); }
+    else if (b.dataset.kvall) { ljud('klick'); if (b.dataset.kvall === 'lager') oppnaLager(); else if (b.dataset.kvall === 'jakt') jakta(); else natten(b.dataset.kvall); }
   });
   $('mh-ruta').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -443,7 +467,8 @@ MU.init = function () {
     else if (b.id === 'mh-igen') { stang(); MU.starta(S.id); }
     else if (b.id === 'mh-kampanj') { stang(); S = null; FT.UI.tillKampanj(); }
   });
-  $('l-palett').addEventListener('click', function (e) { var b = e.target.closest('[data-typ]'); if (b) { valt = b.dataset.typ; hint = ''; ljud('klick'); palett(); } });
+  $('l-palett').addEventListener('click', function (e) { var b = e.target.closest('[data-typ]'); if (b) { valt = b.dataset.typ; hint = ''; ljud('klick'); if (valt === 'tork' && !S.torkQ) { verkstad(); return; } palett(); } });
+  $('l-verkstad').onclick = verkstad;
   $('l-duk').addEventListener('pointerup', lagerTryck);
   $('l-klar').onclick = function () { if (antal('forl') < M.blockKrav(S)) return; ljud('klick'); natten('lager', lagerL.map(function (s) { return { typ: s.typ, x: s.x, y: s.y }; })); };
   $('l-tillbaka').onclick = function () { FT.UI.visa('s-marsch'); storlek(); rendera(); };
@@ -465,6 +490,8 @@ var HJALP = '<h2>Så fungerar marschen</h2><ul>' +
   '<li>Varje kväll: läger, bivack eller nattmarsch. Ett läger ger bäst vila om det är väl lagt. Bivack går fort men sprider sjukdom. Nattmarsch ger kilometer men ingen vila.</li>' +
   '<li>I lägret placerar du förläggningar, lasarett, kök, latriner, vattenplats, boskapsfålla och vakter. Pilarna i vattnet visar åt vilket håll det rinner, och vindrosen varifrån det blåser.</li>' +
   '<li>Tänk på feber från mygg, mässling som smittar där folk trängs, och dysenteri från smutsigt vatten. Fältskärens magkänsla visar ungefär hur det ser ut. Varför får du veta nästa morgon.</li>' +
+  '<li>Blöta kläder efter träsk, regn och vadställen ger feber. Rita en torkställning i Verkstaden och placera den i lägret, helst nära ett kök.</li>' +
+  '<li>Forskning under Teknologi & Industri (grenen Fältmedicin och försörjning) följer med kolonnen: kokat vatten, karantän, charqui, apelsiner och mer.</li>' +
   '<li>Boskapen är maten: ungefär ett djur per 160 man och dag. Furagering ger mer, men gör trakten fientlig.</li>' +
   '<li>Det som räknas vid målet är stridsvärdet: friska man, hur utvilade de är och hur gott mod de har.</li></ul>';
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', MU.init); else MU.init();

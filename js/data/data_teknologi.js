@@ -166,14 +166,101 @@ window.DataTeknologi = {
         },
         cinchona_quinine: {
             id: 'cinchona_quinine',
-            name: 'Bolivianskt Kinin (Cinchona-bark mot Malaria & Kolera)',
+            name: 'Bolivianskt Kinin (Cinchona-bark mot malaria)',
             era: 1865,
             category: 'agriculture',
             origin: 'BOL',
             allyRequired: 'bolivia',
             researchCost: 150,
-            desc: 'Räddar tusentals soldater från träskfeber, dysenteri och kolera i lägren vid Humaitá och Corrientes!',
-            effects: { monthlyDiseaseAttritionReduction: 0.75, manpowerRetention: 1.25 }
+            desc: 'Kininet ur cinchonabarken botar och förebygger malaria, träskfebern i lägren vid Humaitá och Corrientes. Mot dysenteri och kolera hjälper det inte.',
+            effects: { monthlyDiseaseAttritionReduction: 0.85, manpowerRetention: 1.15, march: { feberRisk: 0.75, feberTillfrisk: 0.05 } }
+        },
+
+
+        // === FÄLTMEDICIN & FÖRSÖRJNING (påverkar marscherna i Fälttåget) ===
+        camp_sanitation: {
+            id: 'camp_sanitation',
+            name: 'Lägerhygien & latrindisciplin',
+            era: 1864,
+            category: 'field_medicine',
+            origin: 'EUR (Krimkriget)',
+            researchCost: 70,
+            desc: 'Under Krimkriget 1854–56 visade Florence Nightingale och den brittiska sanitetskommissionen att ordning på latriner, avlopp och sängplatser räddade fler soldater än läkarna gjorde. Korpraler ansvarar för latrinerna och straffar den som går där han står.',
+            effects: { march: { dysRisk: 0.8, bivackDys: 0.85 } }
+        },
+        boiled_water: {
+            id: 'boiled_water',
+            name: 'Kokat vatten & sandfilter',
+            era: 1865,
+            category: 'field_medicine',
+            origin: 'EUR (John Snow, London 1854)',
+            prereq: ['camp_sanitation'],
+            researchCost: 110,
+            desc: 'John Snow visade 1854 att koleran i London spreds via en förorenad vattenpump. Ingen vet ännu varför, men regeln är enkel: allt dricksvatten kokas eller silas genom sand och kol. Kostar ved, sparar liv.',
+            effects: { march: { dysRisk: 0.8, uppstromsHalv: true } }
+        },
+        quarantine_camps: {
+            id: 'quarantine_camps',
+            name: 'Karantän & isolering av de smittade',
+            era: 1864,
+            category: 'field_medicine',
+            origin: 'PAR/EUR',
+            researchCost: 90,
+            desc: 'Mässlingen och smittkopporna härjar bland rekryterna från landsbygden, som aldrig mött dem. Separata tält, egna kärror och egna eldar för de sjuka, och vakter som håller de friska borta.',
+            effects: { march: { massRisk: 0.8, isoleringBonus: 0.15 } }
+        },
+        field_ambulances: {
+            id: 'field_ambulances',
+            name: 'Fältlasarett & ambulanskärror (Larreys system)',
+            era: 1865,
+            category: 'field_medicine',
+            origin: 'FRA (Dominique-Jean Larrey)',
+            prereq: ['quarantine_camps'],
+            researchCost: 140,
+            desc: 'Napoleons fältkirurg Larrey införde lätta, fjädrande kärror som hämtar de sårade och sjuka och ett lasarett som följer armén. Vårdarna räcker till fler, och färre dör skakandes på oxkärrorna.',
+            effects: { march: { vardKap: 1.5, marschDodSjuka: 0.6 } }
+        },
+        charqui_rations: {
+            id: 'charqui_rations',
+            name: 'Charqui: soltorkat saltkött',
+            era: 1864,
+            category: 'field_medicine',
+            origin: 'PAR/ARG',
+            researchCost: 80,
+            desc: 'Gauchonas gamla metod: köttet skärs i tunna skivor, saltas och torkas i solen. Det väger en bråkdel av en levande oxe, ruttnar inte och behöver varken bete eller vatten. Kräver salt, som blockaden gör dyrt.',
+            effects: { march: { atFaktor: 0.82, startBoskap: 300 } }
+        },
+        citrus_mandioca: {
+            id: 'citrus_mandioca',
+            name: 'Apelsiner, mandioka & chipa i ransonen',
+            era: 1864,
+            category: 'field_medicine',
+            origin: 'PAR',
+            researchCost: 60,
+            desc: 'Den brittiske flottläkaren James Lind visade redan 1753 att citrusfrukt förebygger skörbjugg. Ingen vet ännu vad ett vitamin är, men Paraguay är fullt av apelsinträd, och mandioka och chipa håller magen i ordning. Soldaterna fiser vitaminer i ren empirisk okunnighet.',
+            effects: { march: { dodsFaktor: 0.85, moralNatt: 1, hungerFaktor: 0.8 } }
+        },
+        guarani_herbs: {
+            id: 'guarani_herbs',
+            name: 'Guaraníernas läkeörter (pohã ñana)',
+            era: 1865,
+            category: 'field_medicine',
+            origin: 'PAR (guaraní)',
+            prereq: ['citrus_mandioca'],
+            researchCost: 100,
+            desc: 'Örtkunniga kvinnor och curanderos följer trossen med burrito, cedrón och andra växter i tereréns kalla mate. Mot feber och magont gör de mer nytta än mycket av det som stod i fältskärens kista, och moralen stiger när det smakar hemma.',
+            effects: { march: { feberTillfrisk: 0.04, dysTillfrisk: 0.03, moralNatt: 1 } }
+        },
+        drying_fires: {
+            id: 'drying_fires',
+            name: 'Torkeldar & lägerordning för blöta kläder',
+            era: 1865,
+            category: 'field_medicine',
+            origin: 'PAR',
+            prereq: ['camp_sanitation'],
+            researchCost: 70,
+            desc: 'Varje kompani får ett eget torkbål med ställningar på vindsidan. Den som går i blöta kläder genom Corrientes träsk dag efter dag blir sjuk. Den som får sova torrt blir det sällan. Förbättrar effekten av lägrets torkställningar.',
+            effects: { march: { torkFaktor: 1.4 } }
         },
 
         // === JORDBRUK, LIVSMEDEL & INDUSTRI (HEMMAFRONTEN) ===
