@@ -115,19 +115,35 @@ Datorspelare som reagerar efter 3 minuter får lysande. Efter 12 minuter blir de
 
 `ft_resa.js` (regler) och `ft_resa_ui.js` (skärmen). Startas från Riachuelo-noden (knappen Del 2) eller från resultatet i maskinrummet.
 
-Flottan går genom fyra krökar, sedda ovanifrån i natten: **Kröken vid Humaitá** (snäv hästskokrök med batterierna på ytterstranden), **Tres Bocas** (Paranás rödbruna vatten kommer in från sidan och trycker fartygen mot andra stranden), **Sandbankarna vid Cerrito** (rännor mellan två bankar) och **Dimman vid Corrientes** (gryning och dimma, staden på vänstra stranden).
+Före första kröken utspelas ett samtal på Tacuarís brygga. Kommendör Meza vill stoppa och ta ett fartyg i taget. En överste från López stab (påhittad för spelet) förbjuder det, eftersom fiendens fältkanoner i buskarna skjuter på fartyg som står still eller går sakta.
+
+Krökarna, från flack till slingrig. Lätt har 3 krökar, Normal 5 och Svår 6:
+
+| Krök | Nivåer | Det svåra |
+|---|---|---|
+| Nedanför Humaitá | alla | Flack krök. Stränderna är säkra (inga kanoner). |
+| Den snäva kröken | Normal, Svår | Hästskokrök, för snäv för innerkurvan |
+| Slingorna vid Curuzú | alla | Meander med vändpunkt och sandrev på insidan |
+| Tres Bocas | Normal, Svår | Paranás sidoström trycker fartygen mot andra stranden |
+| Sandbankarna vid Cerrito | Svår | Rännor mellan två bankar |
+| Dimman vid Corrientes | alla | Gryning och dimma, vändpunkt, sandrev |
 
 - **Linjerna:** varje fartyg har två ringar att dra i sidled. Linjen begränsas av fartygets minsta svängradie (1,9 skrovlängder, 15 procent mer med pråm på släp), av stränderna och av sandbankarna. Start och utgång är bestämda, så linjerna korsar alltid varandra.
-- **Telegrafen:** Back, Stopp, Sakta, Halv eller Full. Farten följer ordern trögt (tidskonstant 30 s plus tonnaget/20, 40 procent trögare med pråm). Nålen under knapparna visar den verkliga farten.
-- **Strömmen och styrfarten:** fart över grund = fart genom vattnet + strömmen. Under ungefär 1 m/s genom vattnet kan fartyget inte styra, och då glider det med vattnet mot ytterstranden i krökarna.
+- **Vändpunkter:** i slingorna lägger man bara första halvan av linjen före start. När ett fartyg närmar sig vändpunkten stannar spelet, och man lägger andra halvan med två nya ringar. De andra fartygens fortsättning är fortfarande obestämd och visas grå. Linjerna går parallellt med floden genom vändpunkten, så andra halvan ändrar aldrig den första.
+- **Telegrafen:** Sakta, Halv eller Full. Stopp och Back syns men är spärrade. Farten följer ordern trögt (tidskonstant 30 s plus tonnaget/20, 40 procent trögare med pråm). Nålen under knapparna visar den verkliga farten.
+- **Kanonerna i buskarna:** 1–3 dolda batterier per krök (inga i första kröken). Ett fartyg som har gått på Sakta under 56 procent av full fart i 8 sekunder blir måltavla inom 430 m. Var åttonde sekund kommer ett skott. Batteriet siktar dit fartyget är på väg, och missen krymper till 60 procent för varje skott (ungefär 70, 42, 25, 15 m …) tills kulan träffar. En träff ger 0,10–0,18 i skada på skovelhjul, kanoner eller roder. Beordras fartyget upp till Halv eller Full växer missen i stället, och efter 9 sekunder ger batteriet upp.
+- **Strömmen och styrfarten:** fart över grund = fart genom vattnet + strömmen. Under ungefär 1 m/s genom vattnet kan fartyget inte styra och glider med vattnet mot ytterstranden i krökarna.
 - **Pråmarna (chatas)** dras i en lina. När ångaren saktar in fortsätter pråmen med strömmen och kan törna mot sitt eget fartyg.
 - **Krockar:** en klockren krock (stängningsfart minst 1,6 m/s, eller bogen rakt in i sidan på ett annat fartyg med minst 0,9 m/s) stoppar anfallet, och kröken körs om. Lättare krockar skadar skovelhjulet (fart), rodret (manöver) eller kanonerna (eldkraft), beroende på var på skrovet smällen tar. Pråmar kan sjunka. Grundstötningar ger skador och några sekunders stillastående.
-- **Svårighet:** Lätt 2–4 fartyg per krök och skuggor för alla, Normal 3–5 och skuggor för det valda fartyget, Svår 4–6, fler pråmar och nästan ingen förvarning.
-- **Tiden:** varje krök har en lotstid. Varje spelsekund efter den kostar 4 sekunder i ankomsttid, och den som är snabbare vinner upp till 2 minuter per krök. Ankomsten från maskinrummet plus förseningen ger överraskningen till del 3. Om Yberá klarade maskinrummet är hon med, annars går åtta ångare.
+- **Svårighet:** fler krökar och fler fartyg samtidigt (2–3 på Lätt, upp till 5 på Svår), fler pråmar och kanoner, och mindre förvarning. Lätt visar skuggor för alla fartyg, Normal för det valda fartyget och Svår nästan inga.
+- **Tiden:** varje krök har en lotstid. Hela sträckan väger lika mycket oavsett antal krökar: varje spelsekund efter lotstiden kostar 4 × 4/antal krökar sekunder i ankomsttid, och en snabb krök vinner upp till 2 minuter. Ankomsten från maskinrummet plus förseningen ger överraskningen till del 3. Om Yberá klarade maskinrummet är hon med, annars går åtta ångare.
 
 Resultatet sparas i `localStorage` som `falttag_riachuelo_resa` (skador per fartyg, pråmarnas skick, ankomst och överraskning) och ska användas av del 3, själva slaget.
 
-Datorspelare (`test/resa/sim.js` i arbetsmappen): passiva fartyg med Halv fart krockar klockrent i ungefär hälften av krökarna, och en kompetent spelare klarar alla krökar på alla nivåer utan skador.
+Datorspelare (`test/resa/sim2.js` i arbetsmappen):
+- Alla på Halv: klockren krock i ungefär 1–6 av 10 krökar, beroende på krök.
+- Alla på Sakta: hundratals kanonträffar.
+- En kompetent spelare, som saktar in den som ligger efter till Sakta en kort stund och annars kör Full: klarar alla krökar på alla nivåer utan klockren krock och oftast utan skador.
 
 ## Filerna (`js/falttag/`)
 

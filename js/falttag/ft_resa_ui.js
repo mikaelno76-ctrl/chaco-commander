@@ -50,6 +50,11 @@ function small(kraft, pan) {
   ton(t + 0.05, 150, 0.7, 0.06, 'sawtooth', pan, 90);
   for (var i = 0; i < 4 + kraft * 6; i++) brus(t + 0.05 + Math.random() * 0.4, 0.06, 'highpass', 2500, 0.7, 0.08, pan);
 }
+function kanonljud(pan, flygReal) {
+  if (!A) return; var t = A.ac.currentTime; pan = klamp(pan, -1, 1);
+  brus(t, 0.9, 'lowpass', 180, 0.7, 0.45, pan, 60); ton(t, 55, 0.6, 0.35, 'sine', pan, 30); brus(t + 0.02, 0.3, 'bandpass', 900, 0.6, 0.1, pan, 300);
+  var fl = Math.max(0.3, flygReal || 0.6); ton(t + 0.15, 1500, fl, 0.025, 'sine', 0, 520);
+}
 function skrapljud(pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 0.8, 'bandpass', 1400, 3, 0.12, pan, 500); ton(t, 210, 0.7, 0.03, 'sawtooth', pan, 160); }
 function grundljud(kraft, pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 1.4, 'lowpass', 260, 1, 0.3 + kraft * 0.3, pan, 90); ton(t + 0.2, 120, 1.0, 0.04, 'sawtooth', pan, 70); }
 function plask(pan) { if (!A) return; var t = A.ac.currentTime; brus(t, 1.6, 'lowpass', 1800, 0.8, 0.3, pan, 200); brus(t + 0.3, 2.5, 'bandpass', 500, 0.6, 0.12, pan, 150); }
@@ -91,11 +96,23 @@ function visaForord(del1) {
   ruta('<div class="mh-dag">' + M.namn + ' · ' + M.datum + '</div><h2 style="border:0;margin:6px 0">Resan nerför floden</h2>' +
     '<p class="mh-text">' + M.hist + '</p>' +
     '<ul><li><b>Lägg linjerna.</b> Dra i ringarna på varje fartygs linje. Hjulångarna svänger trögt, så linjerna kan inte läggas hur som helst, och de korsar varandra.</li>' +
-    '<li><b>Styr farten med telegrafen.</b> Back, Stopp, Sakta, Halv eller Full. Klockan ringer i maskinrummet, men skovelhjulen tar tid på sig. Nålen visar farten fartyget faktiskt har.</li>' +
-    '<li><b>Strömmen bär er.</b> Även med stoppad maskin driver fartyget med strömmen, men då kan det inte styra. I krökarna glider det mot ytterstranden.</li>' +
+    '<li><b>Styr farten med telegrafen.</b> Sakta, Halv eller Full. Klockan ringer i maskinrummet, men skovelhjulen tar tid på sig. Nålen visar farten fartyget faktiskt har. Stopp och Back är spärrade, och varför får du höra ombord på Tacuarí.</li>' +
+    '<li><b>Strömmen bär er.</b> Nedströms måste ett fartyg gå fortare än strömmen för att kunna styra. Om farten sjunker för lågt glider det mot ytterstranden i krökarna.</li>' +
+    '<li><b>Vändpunkter.</b> I slingorna lägger du bara första halvan av linjen. Resten lägger du när fartyget kommer fram till vändpunkten.</li>' +
     '<li><b>Undvik krockar.</b> En klockren krock stoppar anfallet. Lättare smällar skadar skovelhjul, roder eller kanoner, och de skadorna följer med in i slaget.</li></ul>' +
-    '<p class="m-liten">' + a1 + ' Svårighet: ' + ['Lätt', 'Normal', 'Svår'][resa.niva] + '. Svårare nivåer släpper ut fler fartyg i krökarna samtidigt och visar mindre av framtiden.</p>' +
-    '<button class="knapp gron" data-rs="krok">Till första kröken</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+    '<p class="m-liten">' + a1 + ' Svårighet: ' + ['Lätt', 'Normal', 'Svår'][resa.niva] + ', ' + resa.krokar.length + ' krökar. Lätt har 3 krökar, Normal 5 och Svår 6. Svårare nivåer släpper också ut fler fartyg samtidigt och visar mindre av framtiden.</p>' +
+    '<button class="knapp gron" data-rs="samtal">Ombord på Tacuarí ›</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+}
+function visaSamtal() {
+  function rad(vem, txt, cls) { return '<div class="rs-rep ' + cls + '"><b>' + vem + '</b>' + txt + '</div>'; }
+  ruta('<div class="mh-dag">Ombord på Tacuarí, strax efter midnatt</div><h2 style="border:0;margin:6px 0">Ett ord på bryggan</h2>' +
+    rad('Kommendör Meza', 'Floden är full av krökar och vi har pråmar på släp. Vi stoppar alla fartyg vid varje krök och tar dem ett i taget. Det är det enda säkra. En krock i mörkret kan sänka ett fartyg.', 'v') +
+    rad('Översten från López stab', 'Det kan vi glömma, kommendören. Correntinska milisförband och brasilianska spanare ligger i buskarna längs stränderna med fältkanoner. Ett fartyg som står still är en gratis måltavla.', 'h') +
+    rad('Kommendör Meza', 'Då går vi sakta. Sakta och försiktigt.', 'v') +
+    rad('Översten från López stab', 'Låg fart är nästan lika illa. De hinner rikta in sig. Telegrafen står på Halv eller Full så länge det går. Stopp och Back är förbjudna i natt. Presidentens order.', 'h') +
+    rad('Kommendör Meza', '… Som ni vill. Maskinisterna får veta det.', 'v') +
+    '<p class="m-liten">Stopp och Back går inte att välja. Ett fartyg som går på Sakta en längre stund blir beskjutet från stranden. Först ser du plask en bit bort, sedan allt närmare. När fartyget får upp farten igen tappar kanonerna det. Översten och hans order är påhittade för spelet. Allierade förband rörde sig verkligen i Corrientes den här tiden.</p>' +
+    '<button class="knapp gron" data-rs="krok">Till första kröken</button>');
 }
 function nyKrok(forsokSamma) {
   if (!forsokSamma) ogonblick = JSON.stringify({ skador: resa.skador, chator: resa.chator, krockar: resa.krockar });
@@ -105,13 +122,14 @@ function nyKrok(forsokSamma) {
   terr = byggTerrang(K); helCam(); byggStrommar(); kors = R.korsningar(K);
   byggRader(); storlek(); helCam(); prognos(true);
   var d = K.def, h = Math.floor(d.tid / 60), m = Math.round(d.tid % 60);
-  ruta('<div class="mh-dag">Krök ' + (resa.krok + 1) + ' av ' + R.KROKAR.length + ' · omkring ' + (h < 10 ? '0' : '') + h + '.' + (m < 10 ? '0' : '') + m + '</div><h2 style="border:0;margin:6px 0">' + d.namn + '</h2><p class="mh-text">' + d.text + '</p>' +
-    '<p class="m-liten">' + K.skepp.length + ' fartyg' + (K.skepp.some(function (s) { return s.chataMed; }) ? ', varav ' + K.skepp.filter(function (s) { return s.chataMed; }).length + ' med kanonpråm på släp. En pråm på släp gör fartyget ännu trögare, och när ångaren saktar in fortsätter pråmen med strömmen.' : '.') + ' Lotsen räknar med ' + mmss(K.lotsTid) + ' genom kröken.</p>' +
+  ruta('<div class="mh-dag">Krök ' + (resa.krok + 1) + ' av ' + resa.krokar.length + ' · omkring ' + (h < 10 ? '0' : '') + h + '.' + (m < 10 ? '0' : '') + m + '</div><h2 style="border:0;margin:6px 0">' + d.namn + '</h2><p class="mh-text">' + d.text + '</p>' +
+    '<p class="m-liten">' + K.skepp.length + ' fartyg' + (K.skepp.some(function (s) { return s.chataMed; }) ? ', varav ' + K.skepp.filter(function (s) { return s.chataMed; }).length + ' med kanonpråm på släp. En pråm på släp gör fartyget ännu trögare, och när ångaren saktar in fortsätter pråmen med strömmen.' : '.') + ' Lotsen räknar med ' + mmss(K.lotsTid) + ' genom kröken.' + (K.kanoner.length ? ' Det finns kanoner i buskarna längs stränderna här.' : '') + '</p>' +
     '<button class="knapp gron" data-rs="plan">Lägg linjerna</button>');
 }
 function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + '.' + (s % 60 < 10 ? '0' : '') + (s % 60); }
 function ruta(html) { $('rs-ruta').innerHTML = html; $('rs-ruta').style.display = ''; }
 function stangRuta() { $('rs-ruta').style.display = 'none'; }
+function korVidare() { if (!K || K.fas !== 'val') return; R.valKlar(K); klockljud(1, 0); panelTopp(); prognos(true); }
 function kastaLoss() { if (!K || K.fas !== 'plan') return; R.kasta(K); ljudStart(); klockljud(2, 0); toast('Kasta loss! Telegrafen ringer på alla fartyg.'); panelTopp(); }
 
 // ═════════ Panelen: en maskintelegraf per fartyg ═════════
@@ -119,16 +137,18 @@ function byggRader() {
   var h = '';
   K.skepp.forEach(function (sk, i) {
     h += '<div class="rs-rad" data-i="' + i + '"><div class="rs-namn"><i style="background:' + sk.f.farg + '"></i><b>' + (sk.f.kort || sk.f.namn) + '</b>' + (sk.chataMed ? '<span class="rs-pram">+ pråm</span>' : '') + '<span class="rs-st" id="rs-st' + i + '"></span></div>' +
-      '<div class="rs-tel">' + R.ORD.map(function (o, k) { return '<button data-i="' + i + '" data-o="' + k + '">' + o + '</button>'; }).join('') + '<span class="rs-nal" id="rs-nal' + i + '"></span></div></div>';
+      '<div class="rs-tel">' + R.ORD.map(function (o, k) { return '<button data-i="' + i + '" data-o="' + k + '"' + (k < R.MINORD ? ' class="las"' : '') + '>' + o + '</button>'; }).join('') + '<span class="rs-nal" id="rs-nal' + i + '"></span></div></div>';
   });
   $('rs-rader').innerHTML = h; panelTopp(); panelRam(true);
 }
 function panelTopp() {
   var h = '';
-  if (K.fas === 'plan') h = '<div class="rs-hjalp">Dra i ringarna för att flytta linjerna. Välj fart för varje fartyg. ' + (resa.niva < 2 ? 'Skuggorna visar var fartygen är om 30, 60 och 90 sekunder.' : 'Tryck på ett fartyg för att se var det är om 30, 60 och 90 sekunder.') + '</div><button class="knapp gron" id="rs-kasta">Kasta loss ▶</button>';
+  if (K.fas === 'val') { var vs2 = K.skepp[K.valSk]; h = '<div class="rs-hjalp rs-valtext"><b>' + vs2.f.namn + '</b> närmar sig vändpunkten. Dra i de två ringarna för att lägga nästa linje. De andra fartygens fortsättning är inte bestämd än.</div><button class="knapp gron" id="rs-vidare">Kör vidare ▶</button>'; }
+  else if (K.fas === 'plan') h = '<div class="rs-hjalp">Dra i ringarna för att flytta linjerna. Välj fart för varje fartyg. ' + (resa.niva < 2 ? 'Skuggorna visar var fartygen är om 30, 60 och 90 sekunder.' : 'Tryck på ett fartyg för att se var det är om 30, 60 och 90 sekunder.') + '</div><button class="knapp gron" id="rs-kasta">Kasta loss ▶</button>';
   else h = '<div class="rs-hjalp" id="rs-lots"></div>';
   $('rs-pan-topp').innerHTML = h;
   var b = $('rs-kasta'); if (b) b.onclick = function () { kastaLoss(); };
+  var v = $('rs-vidare'); if (v) v.onclick = function () { korVidare(); };
 }
 var ORDPOS = [10, 30, 50, 70, 90];
 function nalPos(sk) { var v = sk.vw / (sk.f.vmax * (1 - 0.45 * sk.dmg.fart)), O = R.ORD_V; if (v <= O[0]) return ORDPOS[0]; for (var k = 0; k < 4; k++) if (v <= O[k + 1]) return ORDPOS[k] + (ORDPOS[k + 1] - ORDPOS[k]) * (v - O[k]) / (O[k + 1] - O[k]); return ORDPOS[4]; }
@@ -139,19 +159,21 @@ function panelRam(alla) {
     rad.classList.toggle('vald', i === vald); rad.classList.toggle('ute', sk.ute);
     var bs = rad.querySelectorAll('button'); for (var k = 0; k < bs.length; k++) { bs[k].classList.toggle('pa', k === sk.ord); bs[k].disabled = sk.ute; }
     $('rs-nal' + i).style.left = nalPos(sk) + '%';
-    var st = sk.ute ? 'igenom' : sk.fast > 0 ? 'på grund!' : (K.fas === 'kor' && sk.st < 0.4 && Math.abs(sk.bana.kap[R.bIdx(sk.bana, sk.lam)]) > 1 / 900) ? 'styr inte!' : sk.st < 0.4 && K.fas === 'kor' ? 'ingen styrfart' : '';
+    var skjuts = K.kanoner && K.kanoner.some(function (kn) { return kn.mal === i; });
+    var st = sk.ute ? 'igenom' : sk.fast > 0 ? 'på grund!' : skjuts ? 'beskjuts!' : (K.fas === 'kor' && sk.st < 0.4 && Math.abs(sk.bana.kap[R.bIdx(sk.bana, sk.lam)]) > 1 / 900) ? 'styr inte!' : sk.st < 0.4 && K.fas === 'kor' ? 'ingen styrfart' : '';
     var d = sk.dmg, skd = []; if (d.fart > 0.04) skd.push('hjul −' + Math.round(d.fart * 45) + '%'); if (d.man > 0.04) skd.push('roder'); if (d.eld > 0.04) skd.push('kanoner'); if (sk.chata && sk.chata.sjunken) skd.push('pråmen sjönk');
     var txt = st + (skd.length ? (st ? ' · ' : '') + skd.join(', ') : ''), el = $('rs-st' + i);
-    if (el.textContent !== txt) { el.textContent = txt; el.className = 'rs-st' + (st === 'på grund!' || st === 'styr inte!' ? ' fara' : ''); }
+    if (el.textContent !== txt) { el.textContent = txt; el.className = 'rs-st' + (st === 'på grund!' || st === 'styr inte!' || st === 'beskjuts!' ? ' fara' : ''); }
   });
   var l = $('rs-lots'); if (l) l.textContent = 'Lotsen: ' + mmss(K.lotsTid) + ' · ni: ' + mmss(K.t) + (K.skepp.some(function (s) { return s.ute; }) ? ' · igenom: ' + K.skepp.filter(function (s) { return s.ute; }).length + ' av ' + K.skepp.length : '');
   var fors = resa.forsening, el2 = $('rs-fors'); el2.textContent = (fors >= 0 ? 'Försening +' : 'Vunnen tid ') + Math.abs(Math.round(fors)) + ' min'; el2.className = fors > 8 ? 'rod' : fors > 2 ? 'gul' : 'gron';
-  $('rs-titel').textContent = 'Krök ' + Math.min(R.KROKAR.length, resa.krok + 1) + '/' + R.KROKAR.length + ': ' + K.def.namn;
+  $('rs-titel').textContent = 'Krök ' + Math.min(resa.krokar.length, resa.krok + 1) + '/' + resa.krokar.length + ': ' + K.def.namn;
   $('rs-paus').textContent = paus ? '▶' : '❚❚'; $('rs-snabb').textContent = snabb ? '×2 på' : '×2'; $('rs-snabb').classList.toggle('pa', snabb);
   $('rs-ljud').textContent = ljudPa ? 'Ljud på' : 'Ljud av';
 }
 function order(i, o) {
   if (!K || !K.skepp[i] || K.skepp[i].ute) return;
+  if (o < R.MINORD) { toast(o === 1 ? 'Stopp är förbjudet i natt. Ett fartyg som står still är en gratis måltavla för kanonerna på stranden.' : 'Back är förbjudet i natt. Telegrafen står på Sakta, Halv eller Full.', 'onodig'); vald = i; panelRam(true); return; }
   var gammal = K.skepp[i].ord; R.order(K, i, o); vald = i; ljudStart();
   if (A && gammal !== o) { var kb = R.kropp(K.skepp[i]), sp = W(kb.x, kb.y); klockljud(o === 0 ? 2 : o === 1 ? 1 : o - 1, (sp[0] / cw) * 2 - 1); }
   prognos(true); panelRam(true);
@@ -162,9 +184,9 @@ function prognos(nu) {
   if (!K) return; if (!nu && tid - progT < 0.25) return; progT = tid;
   prog = R.prognos(K, 90, 1);
 }
-function synligaSkuggor() { if (!prog) return []; if (resa.niva === 0) return K.skepp.map(function (s, i) { return i; }); if (resa.niva === 1 || K.fas === 'plan') return [vald]; return []; }
+function synligaSkuggor() { if (!prog) return []; if (resa.niva === 0) return K.skepp.map(function (s, i) { return i; }); if (resa.niva === 1 || K.fas === 'plan' || K.fas === 'val') return [vald]; return []; }
 function synligaVarningar() {
-  if (!prog) return []; var gr = resa.niva === 0 ? 90 : resa.niva === 1 ? 40 : K.fas === 'plan' ? 0 : 15;
+  if (!prog) return []; var gr = resa.niva === 0 ? 90 : resa.niva === 1 ? 40 : K.fas === 'plan' || K.fas === 'val' ? 0 : 15;
   return prog.konflikt.filter(function (k) { return k.t <= gr; });
 }
 
@@ -178,6 +200,13 @@ function helCam(behall) {
   var b = K.G.box, bw = b.x1 - b.x0, bh = b.y1 - b.y0; fit = Math.min(cw / bw, ch / bh);
   if (!behall || cam.z < fit) { cam.z = fit; cam.x = (b.x0 + b.x1) / 2; cam.y = (b.y0 + b.y1) / 2; }
   klampCam();
+}
+function valCam(dtv) {
+  var sk = K.skepp[K.valSk], B = sk.bana, G = K.G, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, kb = R.kropp(sk);
+  for (var k = R.bIdx(B, sk.lam); k <= G.i1; k += 6) { x0 = Math.min(x0, B.x[k]); y0 = Math.min(y0, B.y[k]); x1 = Math.max(x1, B.x[k]); y1 = Math.max(y1, B.y[k]); }
+  x0 = Math.min(x0, kb.x); x1 = Math.max(x1, kb.x); y0 = Math.min(y0, kb.y); y1 = Math.max(y1, kb.y);
+  var z = klamp(Math.min(cw / (x1 - x0 + 260), ch / (y1 - y0 + 240)), fit, fit * 1.7), f = Math.min(1, dtv * 2);
+  cam.z += (z - cam.z) * f; cam.x += ((x0 + x1) / 2 - cam.x) * f; cam.y += ((y0 + y1) / 2 - cam.y) * f; klampCam();
 }
 function foljCam(dtv) {
   var b = K.G.box, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
@@ -197,9 +226,9 @@ function pekNer(e) {
   var ids = Object.keys(pek);
   if (ids.length === 2) { drag = null; tryck = null; var p1 = pek[ids[0]], p2 = pek[ids[1]]; nyp = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), z: cam.z, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, cx: cam.x, cy: cam.y }; return; }
   tryck = { x: sx, y: sy, t: performance.now(), cx: cam.x, cy: cam.y, rorde: false };
-  if (K.fas === 'plan') {
+  if (K.fas === 'plan' || K.fas === 'val') {
     var bast = null, bd = 30;
-    K.skepp.forEach(function (sk, i) { R.handtag(K, i).forEach(function (hd, j) { var p = W(hd.x, hd.y), d = Math.hypot(p[0] - sx, p[1] - sy) - (i === vald ? 6 : 0); if (d < bd) { bd = d; bast = { i: i, j: j + 1 }; } }); });
+    K.skepp.forEach(function (sk, i) { if (K.fas === 'val' && i !== K.valSk) return; R.handtag(K, i, K.fas === 'val' ? 2 : 1).forEach(function (hd) { var p = W(hd.x, hd.y), d = Math.hypot(p[0] - sx, p[1] - sy) - (i === vald ? 6 : 0); if (d < bd) { bd = d; bast = { i: i, j: hd.j, ben: K.fas === 'val' ? 2 : 1 }; } }); });
     if (bast) { drag = bast; vald = bast.i; panelRam(true); }
   }
 }
@@ -208,7 +237,7 @@ function pekFlytt(e) {
   var ids = Object.keys(pek);
   if (nyp && ids.length === 2) { var p1 = pek[ids[0]], p2 = pek[ids[1]], d = Math.hypot(p1.x - p2.x, p1.y - p2.y), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2; var w0 = [(nyp.mx - cw / 2) / nyp.z + nyp.cx, (nyp.my - ch / 2) / nyp.z + nyp.cy]; manuell = tid; cam.z = klamp(nyp.z * d / nyp.d, fit, fit * 3.2); cam.x = w0[0] - (mx - cw / 2) / cam.z; cam.y = w0[1] - (my - ch / 2) / cam.z; klampCam(); return; }
   if (drag) {
-    var w = V(sx, sy), hd = R.handtag(K, drag.i)[drag.j - 1], G = K.G, k = hd.k, val = (w[0] - G.x[k]) * G.nx[k] + (w[1] - G.y[k]) * G.ny[k];
+    var w = V(sx, sy), hd = R.handtag(K, drag.i, drag.ben).filter(function (h2) { return h2.j === drag.j; })[0], G = K.G, k = hd.k, val = (w[0] - G.x[k]) * G.nx[k] + (w[1] - G.y[k]) * G.ny[k];
     var res = R.satt(K, drag.i, drag.j, val);
     if (res.begr && performance.now() - toastT > 1400) { var nm = K.skepp[drag.i].f.namn; toast(res.varfor === 'sving' ? 'Snävare än så kan ' + nm + ' inte svänga' + (K.skepp[drag.i].chataMed ? ' med pråmen på släp.' : '.') : res.varfor === 'sand' ? 'Där ligger sandbanken.' : 'För nära stranden.', 'ont'); }
     drag.begr = res.begr ? tid : drag.begr; kors = R.korsningar(K); prognos(true); return;
@@ -417,20 +446,27 @@ function rita() {
   K.skepp.forEach(function (sk) { if (sk.borta) return; var kb = R.kropp(sk); glod(kb.x - kb.dx * sk.f.L * 0.25, kb.y - kb.dy * sk.f.L * 0.25, 16, '255,190,110', 0.22 * natt); glod(kb.x + kb.dx * sk.f.L * 0.05, kb.y + kb.dy * sk.f.L * 0.05, 9, '255,120,40', 0.16 * natt * (0.6 + 0.4 * Math.sin(tid * 7 + sk.i))); });
   terr.ljus.forEach(function (l) { glod(l[0], l[1], 14 + l[2] * 10, '255,180,100', 0.2 * l[2] * natt + 0.05); });
   rok.forEach(function (p) { if (p.gnista) glod(p.x, p.y, 3, '255,150,60', 0.25 * (1 - p.age / p.liv)); });
-  fx.forEach(function (f) { if (f.typ === 'blixt') glod(f.x, f.y, 30, '255,220,180', 0.6 * (1 - f.age / f.liv)); });
+  fx.forEach(function (f) { if (f.typ === 'blixt') glod(f.x, f.y, f.mynning ? 45 : 30, f.mynning ? '255,200,120' : '255,220,180', (f.mynning ? 0.9 : 0.6) * (1 - f.age / f.liv)); });
   g.globalCompositeOperation = 'source-over';
   // linjerna
+  if (G.iW) {   // vändpunkten: en streckad linje tvärs över floden med två bojar
+    var kw = G.iW, a1 = W(G.x[kw] - G.nx[kw] * G.wp[kw], G.y[kw] - G.ny[kw] * G.wp[kw]), a2 = W(G.x[kw] + G.nx[kw] * G.ws[kw], G.y[kw] + G.ny[kw] * G.ws[kw]);
+    g.strokeStyle = 'rgba(255,236,190,0.55)'; g.lineWidth = 1.5; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(a1[0], a1[1]); g.lineTo(a2[0], a2[1]); g.stroke(); g.setLineDash([]);
+    [a1, a2].forEach(function (p) { g.fillStyle = '#d84a30'; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], 1.6, 0, 7); g.fill(); });
+    var am = W(G.x[kw] - G.nx[kw] * (G.wp[kw] + 14), G.y[kw] - G.ny[kw] * (G.wp[kw] + 14)); g.font = 'bold 10px Arial'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,236,190,0.85)'; g.fillText('vändpunkt', am[0], am[1]);
+  }
   K.skepp.forEach(function (sk, i) {
-    if (sk.ute) return; var B = sk.bana, k0 = K.fas === 'plan' ? G.i0 - 30 : R.bIdx(B, sk.lam), sel = i === vald;
+    if (sk.ute) return; var B = sk.bana, k0 = K.fas === 'plan' ? G.i0 - 30 : R.bIdx(B, sk.lam), sel = i === vald, kslut = sk.ben2 ? G.i1 : G.iW;
     g.strokeStyle = sk.f.farg; g.globalAlpha = sel ? 0.95 : K.fas === 'plan' ? 0.6 : 0.32; g.lineWidth = sel ? 2.4 : 1.5; g.setLineDash(sel ? [8, 5] : [5, 6]);
-    g.beginPath(); for (var k = Math.max(0, k0); k <= G.i1; k += 2) { var s = W(B.x[k], B.y[k]); k === Math.max(0, k0) ? g.moveTo(s[0], s[1]) : g.lineTo(s[0], s[1]); } g.stroke(); g.setLineDash([]);
+    g.beginPath(); for (var k = Math.max(0, k0); k <= kslut; k += 2) { var s = W(B.x[k], B.y[k]); k === Math.max(0, k0) ? g.moveTo(s[0], s[1]) : g.lineTo(s[0], s[1]); } g.stroke(); g.setLineDash([]);
+    if (!sk.ben2) { g.strokeStyle = 'rgba(220,220,210,0.35)'; g.lineWidth = 1.2; g.setLineDash([2, 6]); g.beginPath(); for (k = Math.max(kslut, k0); k <= G.i1; k += 2) { s = W(B.x[k], B.y[k]); k === Math.max(kslut, k0) ? g.moveTo(s[0], s[1]) : g.lineTo(s[0], s[1]); } g.stroke(); g.setLineDash([]); }
     var e = W(B.x[G.i1], B.y[G.i1]); g.fillStyle = sk.f.farg; g.beginPath(); g.arc(e[0], e[1], 4, 0, 7); g.fill();
     g.globalAlpha = 1;
   });
-  if (K.fas === 'plan') {
-    kors.forEach(function (k) { var s = W(k.x, k.y); g.strokeStyle = 'rgba(255,240,200,0.8)'; g.lineWidth = 1.3; g.beginPath(); g.arc(s[0], s[1], 6, 0, 7); g.stroke(); g.beginPath(); g.moveTo(s[0] - 3, s[1] - 3); g.lineTo(s[0] + 3, s[1] + 3); g.moveTo(s[0] + 3, s[1] - 3); g.lineTo(s[0] - 3, s[1] + 3); g.stroke(); });
-    K.skepp.forEach(function (sk, i) { R.handtag(K, i).forEach(function (hd) {
-      var s = W(hd.x, hd.y), rot = (drag && drag.i === i && drag.begr && tid - drag.begr < 0.4), rr = i === vald ? 11 : 8;
+  if (K.fas === 'plan' || K.fas === 'val') {
+    if (K.fas === 'plan') kors.forEach(function (k) { var s = W(k.x, k.y); g.strokeStyle = 'rgba(255,240,200,0.8)'; g.lineWidth = 1.3; g.beginPath(); g.arc(s[0], s[1], 6, 0, 7); g.stroke(); g.beginPath(); g.moveTo(s[0] - 3, s[1] - 3); g.lineTo(s[0] + 3, s[1] + 3); g.moveTo(s[0] + 3, s[1] - 3); g.lineTo(s[0] - 3, s[1] + 3); g.stroke(); });
+    K.skepp.forEach(function (sk, i) { if (K.fas === 'val' && i !== K.valSk) return; R.handtag(K, i, K.fas === 'val' ? 2 : 1).forEach(function (hd) {
+      var s = W(hd.x, hd.y), rot = (drag && drag.i === i && drag.j === hd.j && drag.begr && tid - drag.begr < 0.4), rr = i === vald ? 11 : 8;
       g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(s[0], s[1], rr + 3, 0, 7); g.fill();
       g.strokeStyle = rot ? '#ff6a50' : sk.f.farg; g.lineWidth = 3; g.beginPath(); g.arc(s[0], s[1], rr, 0, 7); g.stroke();
       g.fillStyle = '#fff6e0'; g.beginPath(); g.arc(s[0], s[1], 3, 0, 7); g.fill();
@@ -447,13 +483,14 @@ function rita() {
   K.skepp.forEach(function (sk) { if (sk.chata && !sk.borta) { ritaLina(sk); ritaPram(sk, z, 1); } });
   K.skepp.forEach(function (sk) { if (sk.borta) return; var kb = R.kropp(sk), s = W(kb.x, kb.y); ritaSkepp(sk.f, s[0], s[1], kb.h, z, 1, sk); });
   // rök och gnistor
-  rok.forEach(function (p) { var s = W(p.x, p.y); if (p.gnista) { g.fillStyle = 'rgba(255,170,70,' + (1 - p.age / p.liv) + ')'; g.fillRect(s[0], s[1], 1.6, 1.6); return; } var a = 0.32 * (1 - p.age / p.liv); g.fillStyle = 'rgba(48,46,44,' + a + ')'; g.beginPath(); g.arc(s[0], s[1], p.r * z, 0, 7); g.fill(); });
+  rok.forEach(function (p) { var s = W(p.x, p.y); if (p.gnista) { g.fillStyle = 'rgba(255,170,70,' + (1 - p.age / p.liv) + ')'; g.fillRect(s[0], s[1], 1.6, 1.6); return; } var a = (p.krut ? 0.4 : 0.32) * (1 - p.age / p.liv); g.fillStyle = p.krut ? 'rgba(190,185,175,' + a + ')' : 'rgba(48,46,44,' + a + ')'; g.beginPath(); g.arc(s[0], s[1], p.r * z, 0, 7); g.fill(); });
   // effekter
   fx.forEach(function (f) {
     var s = W(f.x, f.y), a = 1 - f.age / f.liv;
     if (f.typ === 'ring') { g.strokeStyle = 'rgba(230,240,245,' + a * 0.7 + ')'; g.lineWidth = 2; g.beginPath(); g.arc(s[0], s[1], (4 + f.age * 14) * z, 0, 7); g.stroke(); }
     else if (f.typ === 'flisa') { g.fillStyle = 'rgba(150,110,60,' + a + ')'; g.save(); g.translate(s[0], s[1]); g.rotate(f.age * f.rv); g.fillRect(-1.5 * z, -0.4 * z, 3 * z, 0.8 * z); g.restore(); }
     else if (f.typ === 'lera') { g.fillStyle = 'rgba(120,95,60,' + a * 0.4 + ')'; g.beginPath(); g.arc(s[0], s[1], (3 + f.age * 6) * z, 0, 7); g.fill(); }
+    else if (f.typ === 'kolumn') { var hh = Math.sin(Math.PI * Math.min(1, f.age / f.liv)); g.fillStyle = 'rgba(235,245,250,' + (0.85 * (1 - f.age / f.liv)) + ')'; g.beginPath(); g.ellipse(s[0], s[1] - hh * 6 * z, (2.5 + f.age * 3) * z, (3 + hh * 9) * z, 0, 0, 7); g.fill(); }
     else if (f.typ === 'stank') { g.fillStyle = 'rgba(225,238,245,' + a * 0.8 + ')'; g.beginPath(); g.arc(s[0], s[1], 1.2 * z, 0, 7); g.fill(); }
   });
   // dimma
@@ -515,6 +552,7 @@ function ramSteg(dtv) {
   if (K.fas === 'over' && overTimer > 0) { overTimer -= dtv; if (overTimer <= 0) visaOver(); }
   var rorlig = K.fas === 'kor' && !paus;
   if (K.fas === 'kor' && tid - manuell > 6) foljCam(dtv);
+  if (K.fas === 'val' && tid - manuell > 6) valCam(dtv);
   // spår, rök, ström, effekter
   K.skepp.forEach(function (sk) {
     if (sk.borta) return; var kb = R.kropp(sk), sp = spar[sk.id];
@@ -560,6 +598,25 @@ function hantera() {
       fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.6 }); fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.5 });
       small(1, panOf(e.x, e.y)); setTimeout(function () { klockljud(6, panOf(e.x, e.y)); }, 500); skak = 1.2; overTimer = 1.6;
     } else if (e.typ === 'ute') { if (A) klockljud(1, 0.6); }
+    else if (e.typ === 'val') { vald = K.skepp.findIndex(function (s) { return s.id === e.a; }); panelTopp(); panelRam(true); klockljud(2, 0); toast(namn(e.a) + ' närmar sig vändpunkten. Lägg nästa linje.'); }
+    else if (e.typ === 'kanon') { toast('Kanoneld från stranden mot ' + namn(e.a) + '! Ett fartyg som går sakta är ett lätt mål.', 'ont'); }
+    else if (e.typ === 'tyst') { toast('Kanonen på stranden tystnar. ' + namn(e.a) + ' går för fort för att träffas.'); }
+    else if (e.typ === 'skott') {
+      fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.35, mynning: true });
+      for (var r1 = 0; r1 < 6; r1++) rok.push({ x: e.x + (Math.random() - 0.5) * 6, y: e.y + (Math.random() - 0.5) * 6, vx: VIND.x * 0.6 + (Math.random() - 0.5), vy: VIND.y * 0.6 + (Math.random() - 0.5), r: 3, age: 0, liv: 6 + Math.random() * 3, krut: true });
+      kanonljud(panOf(e.x, e.y), e.flyg / R.TIDSSKALA);
+    }
+    else if (e.typ === 'plask') {
+      var nara = e.nara < 25;
+      fx.push({ typ: 'kolumn', x: e.x, y: e.y, age: 0, liv: 1.4 }); fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.6 });
+      for (var r2 = 0; r2 < 10; r2++) fx.push({ typ: 'stank', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16, age: 0, liv: 1 + Math.random() * 0.5 });
+      if (A) { var tt = A.ac.currentTime; brus(tt, 0.9, 'lowpass', 1400, 0.8, nara ? 0.22 : 0.12, panOf(e.x, e.y), 250); }
+    }
+    else if (e.typ === 'traff') {
+      for (var r3 = 0; r3 < 16; r3++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 24, vy: (Math.random() - 0.5) * 24, age: 0, liv: 1.2 + Math.random(), rv: (Math.random() - 0.5) * 12 });
+      fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.4 }); small(0.7, panOf(e.x, e.y)); skak = Math.max(skak, 0.6);
+      toast('Kanonkulan träffar ' + namn(e.a) + ' i ' + ZON[e.zon] + '!', 'ont');
+    }
   });
 }
 function toast(t, typ) { var el = $('rs-toast'); el.textContent = t; el.className = 'pa' + (typ ? ' ' + typ : ''); toastT = performance.now(); }
@@ -568,8 +625,8 @@ function toast(t, typ) { var el = $('rs-toast'); el.textContent = t; el.classNam
 function krokKlar() {
   var r = R.krokKlar(resa, K), skd = [];
   K.skepp.forEach(function (sk) { var d = sk.dmg, t = []; if (d.fart > 0.02) t.push('skovelhjul'); if (d.man > 0.02) t.push('roder'); if (d.eld > 0.02) t.push('kanoner'); if (sk.chata && sk.chata.sjunken) t.push('pråmen sjönk'); else if (sk.chata && sk.chata.hp < 0.98) t.push('pråmen skadad'); if (t.length) skd.push('<b>' + sk.f.namn + '</b>: ' + t.join(', ')); });
-  var sista = resa.krok >= R.KROKAR.length, ftxt = r.forseningMin > 0.05 ? 'Ni tappade ' + fmtMin(r.forseningMin) + ' mot lotsens plan.' : r.forseningMin < -0.05 ? 'Ni vann ' + fmtMin(-r.forseningMin) + ' mot lotsens plan.' : 'Precis enligt lotsens plan.';
-  ruta('<div class="mh-dag">Krök ' + resa.krok + ' av ' + R.KROKAR.length + ' klar</div><h2 style="border:0;margin:6px 0">' + K.def.namn + '</h2>' +
+  var sista = resa.krok >= resa.krokar.length, ftxt = r.forseningMin > 0.05 ? 'Ni tappade ' + fmtMin(r.forseningMin) + ' mot lotsens plan.' : r.forseningMin < -0.05 ? 'Ni vann ' + fmtMin(-r.forseningMin) + ' mot lotsens plan.' : 'Precis enligt lotsens plan.';
+  ruta('<div class="mh-dag">Krök ' + resa.krok + ' av ' + resa.krokar.length + ' klar</div><h2 style="border:0;margin:6px 0">' + K.def.namn + '</h2>' +
     '<p class="mh-text">Alla ' + K.skepp.length + ' fartyg är igenom på ' + mmss(r.tid) + ' (lotsen räknade med ' + mmss(r.lotsTid) + '). ' + ftxt + '</p>' +
     (skd.length ? '<p class="m-liten">Skador hittills: ' + skd.join(' · ') + '</p>' : '<p class="m-liten">Inga skador i den här kröken.</p>') +
     '<button class="knapp gron" data-rs="' + (sista ? 'slut' : 'nasta') + '">' + (sista ? 'Se hur resan gick' : 'Nästa krök ›') + '</button>');
@@ -604,7 +661,8 @@ function slut() {
 }
 function klick(akt) {
   ljudStart();
-  if (akt === 'krok') { stangRuta(); nyKrok(); }
+  if (akt === 'samtal') { visaSamtal(); }
+  else if (akt === 'krok') { stangRuta(); nyKrok(); }
   else if (akt === 'plan') { stangRuta(); toast('Dra i ringarna och välj fart. Tryck sedan Kasta loss.'); }
   else if (akt === 'nasta') { stangRuta(); nyKrok(); }
   else if (akt === 'slut') { slut(); }
@@ -634,7 +692,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 RU._test = {
   K: function () { return K; }, resa: function () { return resa; }, rita: rita,
   steg: function (n, dt) { for (var i = 0; i < n; i++) ramSteg(dt || 0.05); rita(); },
-  klick: klick, order: order, kasta: kastaLoss, satt: function (i, j, v) { var r = R.satt(K, i, j, v); kors = R.korsningar(K); prognos(true); return r; },
+  klick: klick, order: order, kasta: kastaLoss, vidare: korVidare, satt: function (i, j, v) { var r = R.satt(K, i, j + 1, v); kors = R.korsningar(K); prognos(true); return r; },
   vald: function (i) { vald = i; prognos(true); panelRam(true); }, cam: cam, storlek: storlek, prognos: function () { return prog; }
 };
 })();

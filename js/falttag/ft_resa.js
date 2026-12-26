@@ -27,7 +27,8 @@ R.ORD_V = [-0.38, 0, 0.38, 0.68, 1.0];
 R.KLOCK = 1.6;           // m/s i stängningsfart: klockren krock var den än tar
 R.KLOCK_SIDA = 0.9;      // bogen rakt in i sidan på ett annat fartyg räcker med mindre
 R.TIDSSKALA = 3.5;         // speltidssekunder per verklig sekund
-R.MIN_PER_SEK = 4 / 60;  // försening i minuter per spelsekund efter lotsens tid (krökarna står för hela sträckan)
+R.MIN_PER_SEK = 4 / 60;
+R.MINORD = 2;            // Stopp och Back är spärrade: stillastående fartyg blir måltavlor  // försening i minuter per spelsekund efter lotsens tid (krökarna står för hela sträckan)
 R.EXT = 640;             // osynlig rak sträcka uppströms där fartyg väntar
 R.UT = 160;              // rak sträcka nedströms efter porten
 
@@ -48,30 +49,42 @@ R.CHATA = { L: 20, B: 8, rep: 16 };
 /* Krökarna. pts är mittlinjens stödpunkter (meter, y nedåt), w halva bredden vid varje stödpunkt.
    n och chator är antal fartyg och pråmar på släp för Lätt, Normal och Svår. */
 R.KROKAR = [
-  { id: 'humaita', namn: 'Kröken vid Humaitá', tid: 2.4 * 60, ljus: 0, strom: 1.0,
-    text: 'Paraguayfloden gör en skarp hästskokrök nedanför fästningen. Det var därför López byggde batterierna just här. Kröken är för snäv för att de stora fartygen ska kunna ta innerkurvan, så linjerna måste korsa varandra.',
+  { id: 'nedanfor', namn: 'Nedanför Humaitá', tid: 2.25 * 60, ljus: 0, strom: 1.0, fastning: true, kanoner: [0, 0, 0],
+    text: 'Fästningens lyktor försvinner bakom er. Kröken är flack och floden bred, och här nära Humaitá är stränderna säkra. Lär känna hur trögt fartygen svarar innan det blir svårare.',
+    pts: [[0, 190], [200, 182], [400, 196], [580, 236], [760, 300]],
+    w: [92, 92, 94, 96, 98],
+    niva: [1, 1, 1], n: [2, 3, 3], chator: [0, 0, 1] },
+  { id: 'snava', namn: 'Den snäva kröken', tid: 2.6 * 60, ljus: 0.03, strom: 1.0, kanoner: [1, 2, 2],
+    text: 'Paraguayfloden slingrar sig söderut, och här vänder den nästan helt om. Kröken är för snäv för att de stora fartygen ska kunna ta innerkurvan, så linjerna måste korsa varandra.',
     pts: [[0, 70], [170, 70], [320, 78], [440, 115], [522, 190], [552, 285], [520, 375], [432, 432], [295, 452], [145, 455], [0, 455]],
     w: [84, 84, 84, 86, 90, 92, 90, 86, 84, 84, 84],
-    n: [2, 3, 4], chator: [0, 0, 1] },
-  { id: 'tresbocas', namn: 'Tres Bocas', tid: 2.9 * 60, ljus: 0.08, strom: 1.0,
+    niva: [0, 1, 1], n: [3, 3, 4], chator: [0, 0, 1] },
+  { id: 'curuzu', namn: 'Slingorna vid Curuzú', tid: 2.95 * 60, ljus: 0.06, strom: 1.0, kanoner: [1, 2, 2], vand: 0.5,
+    text: 'Floden slingrar sig fram och tillbaka. Här lägger du bara första halvan av linjen. När ett fartyg närmar sig vändpunkten får du lägga resten, men då vet du inte än vad de andra fartygen kommer att välja.',
+    pts: [[0, 324], [75, 266], [150, 209], [225, 170], [300, 161], [375, 183], [450, 231], [525, 290], [600, 343], [675, 375], [750, 376], [825, 346], [900, 294]],
+    w: [86, 86, 86, 86, 88, 88, 86, 86, 86, 88, 88, 86, 86],
+    sandAuto: [{ u: 0.8, frac: 0.58, rx: 42, ry: 12 }],
+    niva: [1, 1, 1], n: [3, 3, 4], chator: [0, 1, 1] },
+  { id: 'tresbocas', namn: 'Tres Bocas', tid: 3.3 * 60, ljus: 0.1, strom: 1.0, kanoner: [1, 2, 2],
     text: 'Här möter Paraguayfloden Paraná. Paranás rödbruna vatten kommer in från sidan och trycker fartygen mot den bortre stranden. Långsamma fartyg ligger längre i sidoströmmen och driver mer.',
     pts: [[0, 110], [150, 115], [290, 150], [410, 220], [510, 305], [615, 375], [760, 405]],
     w: [80, 80, 82, 94, 112, 122, 126],
     bi: { pts: [[770, -40], [690, 55], [610, 150], [540, 235]], w: [108, 108, 100, 88] },
     tvar: { x: 535, y: 245, r: 180, ux: -0.62, uy: 0.78, fart: 1.35 },
-    n: [3, 4, 5], chator: [1, 1, 2] },
-  { id: 'sandbankar', namn: 'Sandbankarna vid Cerrito', tid: 3.5 * 60, ljus: 0.16, strom: 1.1,
+    niva: [0, 1, 1], n: [3, 4, 5], chator: [1, 1, 2] },
+  { id: 'sandbankar', namn: 'Sandbankarna vid Cerrito', tid: 3.9 * 60, ljus: 0.16, strom: 1.1, kanoner: [2, 2, 3],
     text: 'Nedanför ön Cerrito delar två sandbankar floden i rännor. Varje fartyg måste välja ränna förbi bankarna, och de stora fartygen klarar inte tvära kast mellan dem.',
     pts: [[0, 200], [160, 186], [320, 190], [470, 228], [600, 288], [760, 318]],
     w: [118, 121, 124, 124, 121, 116],
     sand: [{ x: 292, y: 191, rx: 74, ry: 19, rot: 0.03 }, { x: 505, y: 254, rx: 78, ry: 20, rot: 0.4 }],
-    n: [3, 4, 5], chator: [1, 2, 3] },
-  { id: 'dimman', namn: 'Dimman vid Corrientes', tid: 4.25 * 60, ljus: 0.42, strom: 1.0, dimma: [0.35, 0.55, 0.75],
-    text: 'Gryningen kommer, och med den en tät dimma från floden. Corrientes ligger på vänstra stranden. Fartygen syns bara som skuggor tills de är nära varandra.',
+    niva: [0, 0, 1], n: [3, 4, 5], chator: [1, 2, 3] },
+  { id: 'dimman', namn: 'Dimman vid Corrientes', tid: 4.4 * 60, ljus: 0.42, strom: 1.0, dimma: [0.35, 0.55, 0.75], kanoner: [1, 2, 3], vand: 0.47,
+    text: 'Gryningen kommer, och med den en tät dimma från floden. Corrientes ligger på vänstra stranden. Fartygen syns bara som skuggor tills de är nära varandra, och vid vändpunkten lägger du andra halvan av varje linje.',
     pts: [[0, 92], [150, 90], [282, 130], [362, 222], [422, 322], [522, 392], [652, 412], [760, 408]],
     w: [86, 86, 84, 82, 84, 86, 88, 88],
+    sandAuto: [{ u: 0.28, frac: 0.58, rx: 38, ry: 11 }],
     stad: true,
-    n: [4, 5, 6], chator: [2, 3, 4] }
+    niva: [1, 1, 1], n: [3, 4, 5], chator: [1, 2, 3] }
 ];
 
 // ═════════ Geometri ═════════
@@ -121,6 +134,15 @@ function geo(def) {
   G.i0 = Math.round(R.EXT / DS);                       // första synliga punkten
   G.i1 = n - 1 - Math.round((R.UT + 20) / DS);         // porten
   G.S0 = G.s[G.i0]; G.S = G.s[G.i1];
+  if (def.sandAuto && !def._sandKlar) {
+    def.sand = def.sand || []; def._sandKlar = true;
+    def.sandAuto.forEach(function (sa) {
+      var k = Math.round(G.i0 + (G.i1 - G.i0) * sa.u), km = 0; for (var q = -15; q <= 15; q++) km += G.kap[k + q];
+      var sida = km > 0 ? 1 : -1, w = sida > 0 ? G.ws[k] : G.wp[k], o = sida * w * sa.frac;
+      def.sand.push({ x: G.x[k] + G.nx[k] * o, y: G.y[k] + G.ny[k] * o, rx: sa.rx, ry: sa.ry, rot: Math.atan2(G.ty[k], G.tx[k]) });
+    });
+  }
+  if (def.vand) G.iW = Math.round(G.i0 + (G.i1 - G.i0) * def.vand);
   // synlig ruta
   var mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
   for (i = G.i0; i <= G.i1; i++) for (var sd = -1; sd <= 1; sd += 2) { var w2 = sd < 0 ? G.wp[i] : G.ws[i], px = G.x[i] + G.nx[i] * w2 * sd, py = G.y[i] + G.ny[i] * w2 * sd; mnx = Math.min(mnx, px); mny = Math.min(mny, py); mxx = Math.max(mxx, px); mxy = Math.max(mxy, py); }
@@ -137,17 +159,17 @@ function narmast(G, x, y, hint) {
 R.narmast = narmast;
 
 // ═════════ Fartygens linjer ═════════
-function herm(ks, vs, s) {
+function herm(ks, vs, s, platt) {
   var n = ks.length; if (s <= ks[0]) return vs[0]; if (s >= ks[n - 1]) return vs[n - 1];
   var i = 0; while (s > ks[i + 1]) i++;
   var h = ks[i + 1] - ks[i], t = (s - ks[i]) / h;
-  function m(j) { if (j === 0 || j === n - 1) return 0; return (vs[j + 1] - vs[j - 1]) / (ks[j + 1] - ks[j - 1]); }
+  function m(j) { if (j === 0 || j === n - 1 || j === platt) return 0; return (vs[j + 1] - vs[j - 1]) / (ks[j + 1] - ks[j - 1]); }
   var t2 = t * t, t3 = t2 * t;
   return (2 * t3 - 3 * t2 + 1) * vs[i] + (t3 - 2 * t2 + t) * h * m(i) + (-2 * t3 + 3 * t2) * vs[i + 1] + (t3 - t2) * h * m(i + 1);
 }
 function byggBana(G, ks, vs) {
-  var n = G.n, B = { n: n, o: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), lam: new Float32Array(n), tx: new Float32Array(n), ty: new Float32Array(n), kap: new Float32Array(n) };
-  for (var i = 0; i < n; i++) { var o = herm(ks, vs, G.s[i]); B.o[i] = o; B.x[i] = G.x[i] + G.nx[i] * o; B.y[i] = G.y[i] + G.ny[i] * o; }
+  var n = G.n, platt = G.iW ? 3 : -1, B = { n: n, o: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), lam: new Float32Array(n), tx: new Float32Array(n), ty: new Float32Array(n), kap: new Float32Array(n) };
+  for (var i = 0; i < n; i++) { var o = herm(ks, vs, G.s[i], platt); B.o[i] = o; B.x[i] = G.x[i] + G.nx[i] * o; B.y[i] = G.y[i] + G.ny[i] * o; }
   for (i = 1; i < n; i++) B.lam[i] = B.lam[i - 1] + Math.hypot(B.x[i] - B.x[i - 1], B.y[i] - B.y[i - 1]);
   for (i = 0; i < n; i++) { var i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1), dx = B.x[i1] - B.x[i0], dy = B.y[i1] - B.y[i0], l = Math.hypot(dx, dy) || 1; B.tx[i] = dx / l; B.ty[i] = dy / l; }
   for (i = 2; i < n - 2; i++) { var h0 = Math.atan2(B.ty[i - 2], B.tx[i - 2]), h1 = Math.atan2(B.ty[i + 2], B.tx[i + 2]), dh = h1 - h0; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI; var dl = B.lam[i + 2] - B.lam[i - 2]; B.kap[i] = dl > 0.5 ? dh / dl : 0; }
@@ -174,7 +196,12 @@ function provBana(K, f, chata, B) {
   return { ok: true };
 }
 R.provBana = provBana;
-function knutar(G) { var span = G.S - G.S0; return [0, G.S0 + 30, G.S0 + span * 0.36, G.S0 + span * 0.68, G.S - 30, G.S + R.UT]; }
+function knutar(G) {
+  var span = G.S - G.S0;
+  if (G.iW) { var W = G.s[G.iW], b2 = G.S - 30 - W; return [0, G.S0 + 30, G.S0 + (W - G.S0) * 0.5, W, W + b2 * 0.33, W + b2 * 0.7, G.S - 30, G.S + R.UT]; }
+  return [0, G.S0 + 30, G.S0 + span * 0.36, G.S0 + span * 0.68, G.S - 30, G.S + R.UT];
+}
+R.TVA = function (K) { return !!K.G.iW; };
 
 // ═════════ Resan ═════════
 R.nyResa = function (niva, opt) {
@@ -185,11 +212,12 @@ R.nyResa = function (niva, opt) {
   var ordning = [med[0]].concat(resten), skador = {}, chator = {};
   ordning.forEach(function (id, k) { skador[id] = { fart: 0, eld: 0, man: 0 }; if (k > 0 && k <= 7) chator[id] = { hp: 1, sjunken: false }; });
   var ank1 = 157; if (del1 && del1.ankomst) { var p = String(del1.ankomst).split('.'); ank1 = (+p[0]) * 60 + (+p[1]) - 120; }
-  return { niva: niva, seed: seed, krok: 0, ordning: ordning, pek: 0, skador: skador, chator: chator, forsening: 0, krokRes: [], ank1: ank1, del1: !!del1, yberaMed: med.indexOf('ybera') >= 0, forsok: 0, krockar: 0 };
+  var krokar = []; R.KROKAR.forEach(function (d, i) { if (d.niva[niva]) krokar.push(i); });
+  return { niva: niva, seed: seed, krok: 0, krokar: krokar, ordning: ordning, pek: 0, skador: skador, chator: chator, forsening: 0, krokRes: [], ank1: ank1, del1: !!del1, yberaMed: med.indexOf('ybera') >= 0, forsok: 0, krockar: 0 };
 };
 
 R.nyKrok = function (resa, idx, forsok) {
-  var def = R.KROKAR[idx], G = geo(def), niva = resa.niva, N = def.n[niva], NC = def.chator[niva];
+  var def = R.KROKAR[resa.krokar[idx]], G = geo(def), niva = resa.niva, N = def.n[niva], NC = def.chator[niva];
   var ids = []; for (var i = 0; i < N; i++) ids.push(resa.ordning[(resa.pek + i) % resa.ordning.length]);
   var bas = (resa.seed * 31 + idx * 7919 + (forsok || 0) * 104729) >>> 0;
   for (var forsokG = 0; forsokG < 80; forsokG++) {
@@ -232,30 +260,49 @@ function bygg(resa, def, G, ids, NC, r) {
   }
   var utFor = {}; sortIn.forEach(function (k, p) { utFor[k] = ut[perm[p]]; });
   for (i = 0; i < N; i++) {
-    var sd = sid[i], vs = [sd.o, sd.o, 0, 0, utFor[i], utFor[i]];
-    var oA = sd.o + (utFor[i] - sd.o) * 0.2, oB = sd.o + (utFor[i] - sd.o) * 0.82;
-    var sk = { i: i, f: sd.f, id: sd.f.id, ord: 3, vw: R.ORD_V[3] * sd.f.vmax, lam: sd.lam, off: 0, voff: 0, st: 1, fast: 0, ute: false, borta: false, tUt: 0, chataMed: sd.ch, tau: 30 + sd.f.ton / 20, dmg: resa.skador[sd.f.id] };
-    var hitta = basta(K, sk, ks, vs, oA, oB);
+    var sd = sid[i], vs = standard(G, sd.o, utFor[i]);
+    var sk = { i: i, f: sd.f, id: sd.f.id, ord: 3, vw: R.ORD_V[3] * sd.f.vmax, lam: sd.lam, off: 0, voff: 0, st: 1, fast: 0, ute: false, borta: false, tUt: 0, chataMed: sd.ch, tau: 30 + sd.f.ton / 20, dmg: resa.skador[sd.f.id], ben2: !G.iW, sakta: 0 };
+    var hitta = basta(K, sk, ks, vs);
     if (!hitta) return null;
     sk.bana = hitta; sk.lam = Math.max(sd.lam, 0);
     if (sd.ch) { sk.chata = { hp: resa.chator[sd.f.id].hp, sjunken: false, x: 0, y: 0, h: 0, vx: 0, vy: 0, k: 0 }; placeraChata(K, sk); }
     K.skepp.push(sk);
   }
+  K.kanoner = [];
+  var nk = def.kanoner ? def.kanoner[resa.niva] : 0;
+  for (i = 0; i < nk; i++) {
+    var kk = Math.round(G.i0 + (G.i1 - G.i0) * (0.25 + 0.6 * (i + r()) / Math.max(1, nk))), sida = r() < 0.5 ? -1 : 1, wk = sida < 0 ? G.wp[kk] : G.ws[kk], ok2 = sida * (wk + 22 + r() * 20);
+    K.kanoner.push({ x: G.x[kk] + G.nx[kk] * ok2, y: G.y[kk] + G.ny[kk] * ok2, mal: -1, nasta: 0, miss: 0, snabbT: 0, skott: 0 });
+  }
+  K.kulor = []; K.rng = r;
   K.lotsTid = 0;
   K.skepp.forEach(function (sk) { var v = 0.78 * sk.f.vmax * (1 - 0.3 * sk.dmg.fart) + K.def.strom; K.lotsTid = Math.max(K.lotsTid, (G.S - sk.lam) / v + (sk.chataMed ? 8 : 0)); });
   K.lotsTid += 15;
   return K;
 }
-function basta(K, sk, ks, vs, oA, oB) {
+function standard(G, o0, oe) {
+  if (G.iW) { var oW = o0 + (oe - o0) * 0.5; return [o0, o0, o0 + (oW - o0) * 0.5, oW, oW + (oe - oW) * 0.25, oW + (oe - oW) * 0.8, oe, oe]; }
+  return [o0, o0, o0 + (oe - o0) * 0.2, o0 + (oe - o0) * 0.82, oe, oe];
+}
+function ben2Linjart(G, vs) { if (G.iW) { var oW = vs[3], oe = vs[6]; vs[4] = oW + (oe - oW) * 0.25; vs[5] = oW + (oe - oW) * 0.8; } return vs; }
+R.ben2Linjart = ben2Linjart;
+function basta(K, sk, ks, vs) {
   var G = K.G;
-  function prov(a, b) { var v = vs.slice(); v[2] = a; v[3] = b; var B = byggBana(G, ks, v); return provBana(K, sk.f, sk.chataMed, B).ok ? B : null; }
-  var B = prov(oA, oB); if (B) return B;
-  var best = null, bd = 1e9, iA = Math.round(ks[2] / DS), iB = Math.round(ks[3] / DS);
-  for (var a = -G.wp[iA] + 14; a <= G.ws[iA] - 14; a += 10) for (var b = -G.wp[iB] + 14; b <= G.ws[iB] - 14; b += 10) {
-    var d = Math.abs(a - oA) + Math.abs(b - oB); if (d >= bd) continue;
-    var BB = prov(a, b); if (BB) { best = BB; bd = d; }
+  function prov(v) { var B = byggBana(G, ks, v); return provBana(K, sk.f, sk.chataMed, B).ok ? B : null; }
+  var B = prov(vs); if (B) return B;
+  function rutnat(j1, j2, bas, efter) {
+    var best = null, bd = 1e9, i1 = Math.round(ks[j1] / DS), i2 = Math.round(ks[j2] / DS);
+    for (var a = -G.wp[i1] + 14; a <= G.ws[i1] - 14; a += 10) for (var b = -G.wp[i2] + 14; b <= G.ws[i2] - 14; b += 10) {
+      var d = Math.abs(a - bas[j1]) + Math.abs(b - bas[j2]); if (d >= bd) continue;
+      var v = bas.slice(); v[j1] = a; v[j2] = b; if (efter) efter(v); var BB = prov(v); if (BB) { best = BB; bd = d; }
+    }
+    return best;
   }
-  return best;
+  if (!G.iW) return rutnat(2, 3, vs);
+  B = rutnat(2, 3, vs, function (v) { ben2Linjart(G, v); }); if (B) return B;
+  B = rutnat(4, 5, vs); if (B) return B;
+  for (var w = -G.wp[G.iW] + 20; w <= G.ws[G.iW] - 20; w += 15) { var v2 = vs.slice(); v2[3] = w; v2[2] = (vs[0] + w) / 2; ben2Linjart(G, v2); B = rutnat(4, 5, v2); if (B) return B; }
+  return null;
 }
 function intressant(K) {
   // standardlinjerna med Halv fart ska leda till krock, men inte inom de första 50 sekunderna
@@ -267,26 +314,27 @@ function intressant(K) {
 R.knutar = knutar;
 
 // Skjutreglage: flytta stödpunkt 1 eller 2 för fartyg i. Begränsas av svängradie, stränder och bankar.
-R.satt = function (K, i, vilken, varde) {
-  var sk = K.skepp[i], ks = sk.bana.ks, vs = sk.bana.vs.slice(), j = vilken === 1 ? 2 : 3, G = K.G, idx = Math.round(ks[j] / DS);
+R.satt = function (K, i, j, varde) {
+  var sk = K.skepp[i], ks = sk.bana.ks, vs = sk.bana.vs.slice(), G = K.G, idx = Math.round(ks[j] / DS);
   varde = klamp(varde, -G.wp[idx] + sk.f.B / 2 + 8, G.ws[idx] - sk.f.B / 2 - 8);
-  var gammal = vs[j];
-  function prov(v) { var w = vs.slice(); w[j] = v; var B = byggBana(G, ks, w); return provBana(K, sk.f, sk.chataMed, B).ok ? B : null; }
+  var gammal = vs[j], drar = G.iW && j === 3;
+  function prov(v) { var w = vs.slice(); w[j] = v; if (drar) ben2Linjart(G, w); var B = byggBana(G, ks, w); return provBana(K, sk.f, sk.chataMed, B).ok ? B : null; }
   var B = prov(varde);
   if (!B) {
     var lo = gammal, hi = varde, bra = null;
     for (var it = 0; it < 12; it++) { var mid = (lo + hi) / 2, BB = prov(mid); if (BB) { lo = mid; bra = BB; } else hi = mid; }
     B = bra; if (!B) return { varde: gammal, begr: true };
-    sk.bana = B; var w2 = vs.slice(); w2[j] = varde; return { varde: lo, begr: true, varfor: provBana(K, sk.f, sk.chataMed, byggBana(G, ks, w2)).varfor };
+    sk.bana = B; var w2 = vs.slice(); w2[j] = varde; if (drar) ben2Linjart(G, w2); return { varde: lo, begr: true, varfor: provBana(K, sk.f, sk.chataMed, byggBana(G, ks, w2)).varfor };
   }
   sk.bana = B; return { varde: varde, begr: false };
 };
-R.handtag = function (K, i) {
+R.handtag = function (K, i, ben) {
   var sk = K.skepp[i], G = K.G, ut = [];
-  [2, 3].forEach(function (j) { var k = Math.round(sk.bana.ks[j] / DS), o = sk.bana.vs[j]; ut.push({ x: G.x[k] + G.nx[k] * o, y: G.y[k] + G.ny[k] * o, nx: G.nx[k], ny: G.ny[k], k: k, o: o }); });
+  (ben === 2 ? [4, 5] : [2, 3]).forEach(function (j) { var k = Math.round(sk.bana.ks[j] / DS), o = sk.bana.vs[j]; ut.push({ j: j, x: G.x[k] + G.nx[k] * o, y: G.y[k] + G.ny[k] * o, nx: G.nx[k], ny: G.ny[k], k: k, o: o }); });
   return ut;
 };
-R.order = function (K, i, o) { var sk = K.skepp[i]; if (!sk || sk.ute) return; sk.ord = klamp(o, 0, 4); };
+R.order = function (K, i, o) { var sk = K.skepp[i]; if (!sk || sk.ute) return; sk.ord = klamp(o, R.MINORD, 4); };
+R.valKlar = function (K) { if (K.fas !== 'val') return; K.skepp[K.valSk].ben2 = true; K.valSk = -1; K.fas = 'kor'; };
 
 // ═════════ Rörelse ═════════
 function bIdx(B, lam) { var a = 0, b = B.n - 1; if (lam <= 0) return 0; if (lam >= B.lam[b]) return b - 1; while (b - a > 1) { var m = (a + b) >> 1; if (B.lam[m] <= lam) a = m; else b = m; } return a; }
@@ -459,8 +507,49 @@ R.steg = function (K, dt) {
     if (sk.chata) stegChata(K, sk, dt);
   });
   kollisioner(K);
+  if (K.fas === 'kor') kanoner(K, dt);
+  if (K.fas === 'kor' && K.G.iW) for (var i = 0; i < K.skepp.length; i++) {
+    var sk = K.skepp[i]; if (sk.ben2 || sk.ute) continue;
+    var lW = sk.bana.lam[K.G.iW]; if (sk.lam >= lW - Math.max(60, (sk.vg || 3) * 22)) { K.fas = 'val'; K.valSk = i; K.hand.push({ typ: 'val', t: K.t, a: sk.id }); break; }
+  }
   if (K.fas === 'kor' && K.skepp.every(function (s) { return s.ute; })) { K.fas = 'klar'; K.tKlar = K.t; }
 };
+// Dolda kanoner på stränderna skjuter mot fartyg som går sakta. Plasken kommer närmare för varje skott,
+// tills fartyget ökar farten. Då hamnar kulorna fel och kanonen ger upp.
+R.SAKTA = 0.56;
+function kanoner(K, dt) {
+  var r = K.rng;
+  K.skepp.forEach(function (sk) { if (sk.ute) return; var lang = sk.ord <= 2 && sk.vw < R.SAKTA * vmaxE(sk); sk.sakta = lang ? sk.sakta + dt : Math.max(0, sk.sakta - 2 * dt); });
+  K.kanoner.forEach(function (kn, ki) {
+    if (kn.mal < 0) {
+      var bast = -1, bd = 430;
+      K.skepp.forEach(function (sk, i) { if (sk.ute || sk.sakta < 8) return; var kb = kropp(sk), d = Math.hypot(kb.x - kn.x, kb.y - kn.y); if (d < bd) { bd = d; bast = i; } });
+      if (bast >= 0) { kn.mal = bast; kn.miss = 70 + r() * 15; kn.nasta = K.t + 2 + r() * 2; kn.snabbT = 0; kn.skott = 0; K.hand.push({ typ: 'kanon', t: K.t, a: K.skepp[bast].id, x: kn.x, y: kn.y }); }
+      return;
+    }
+    var tk = K.skepp[kn.mal], kb = kropp(tk), d = Math.hypot(kb.x - kn.x, kb.y - kn.y), lang = tk.ord <= 2 && tk.vw < (R.SAKTA + 0.04) * vmaxE(tk);   // ett fartyg som beordrats upp i fart och tar fart är svårt att träffa
+    if (tk.ute || d > 480) { kn.mal = -1; return; }
+    if (lang) kn.snabbT = 0; else { kn.snabbT += dt; if (kn.snabbT > 9) { kn.mal = -1; K.hand.push({ typ: 'tyst', t: K.t, a: tk.id, x: kn.x, y: kn.y }); return; } }
+    if (K.t >= kn.nasta) {
+      var flyg = 1 + d / 260, vinkel = r() * Math.PI * 2, mx = kb.x + kb.vx * flyg + Math.cos(vinkel) * kn.miss, my = kb.y + kb.vy * flyg + Math.sin(vinkel) * kn.miss;
+      K.kulor.push({ t: K.t + flyg, x: mx, y: my, fran: ki, mal: kn.mal });
+      K.hand.push({ typ: 'skott', t: K.t, x: kn.x, y: kn.y, a: tk.id, flyg: flyg });
+      kn.skott++; kn.miss = lang ? Math.max(4, kn.miss * 0.6) : Math.min(140, kn.miss * 1.9); kn.nasta = K.t + 7 + r() * 2.5;
+    }
+  });
+  for (var q = K.kulor.length - 1; q >= 0; q--) {
+    var k = K.kulor[q]; if (K.t < k.t) continue; K.kulor.splice(q, 1);
+    var traff = null;
+    K.skepp.forEach(function (sk) { if (traff || sk.ute) return; var kb2 = kropp(sk), qd = segDist(kb2.ax, kb2.ay, kb2.bx, kb2.by, k.x, k.y, k.x, k.y); if (qd.d < kb2.r + 1.5) traff = { sk: sk, s: qd.s }; });
+    if (traff) {
+      var rr = r(), cat = rr < 0.4 ? 'fart' : rr < 0.7 ? 'eld' : 'man', dd = 0.1 + r() * 0.08;
+      skada(K, traff.sk, cat, dd);
+      K.hand.push({ typ: 'traff', t: K.t, x: k.x, y: k.y, a: traff.sk.id, zon: cat });
+      var kn2 = K.kanoner[k.fran]; if (kn2) kn2.miss = 42;
+    } else K.hand.push({ typ: 'plask', t: K.t, x: k.x, y: k.y, nara: K.skepp[k.mal] ? Math.hypot(kropp(K.skepp[k.mal]).x - k.x, kropp(K.skepp[k.mal]).y - k.y) : 99 });
+  }
+}
+R.kanonerSteg = kanoner;
 
 // Förutsägelse: var fartygen är om de behåller sina order (inga kollisioner räknas med).
 R.prognos = function (K, H, dt, utanTvarsida) {
@@ -504,7 +593,7 @@ R.kasta = function (K) { if (K.fas === 'plan') K.fas = 'kor'; };
 
 // Resultat för en krök
 R.krokResultat = function (K) {
-  var t = K.tKlar || K.t, sek = t - K.lotsTid, min = klamp(sek * R.MIN_PER_SEK, -2, 60);
+  var nk = K.resa.krokar ? K.resa.krokar.length : 4, t = K.tKlar || K.t, sek = t - K.lotsTid, min = klamp(sek * R.MIN_PER_SEK * 4 / nk, -2, 60);
   return { id: K.def.id, namn: K.def.namn, tid: t, lotsTid: K.lotsTid, forseningMin: min, skepp: K.skepp.map(function (s) { return s.id; }) };
 };
 R.krokKlar = function (resa, K) {
