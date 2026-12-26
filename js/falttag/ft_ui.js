@@ -10,11 +10,13 @@ var cam = { x: 0, y: 0, z: 1 }, sel = null, rv = null, mal = [], sikte = null, i
 var pekare = {}, nyp = null, toastT = 0;
 var RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 }, NIVA = ['Lätt', 'Normal', 'Svår'];
 var spar = (function () { var d = { res: {}, karna: {}, niva: 1, ljud: true, snabb: false }; try { var s = JSON.parse(localStorage.getItem('falttag_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) {} return d; })();
+// Riachuelos medalj ska bara komma från sjöslaget (del 3). Äldre sparningar från maskinrummet tas bort.
+if (spar.res.riachuelo && !spar.res.riachuelo.del3) delete spar.res.riachuelo;
 function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JSON.stringify(spar)); } catch (e) {} }
 
 // ═════════ Skärmar ═════════
 function visa(id) {
-  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin', 's-resa'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
+  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin', 's-resa', 's-sjo'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
 }
@@ -57,6 +59,7 @@ function brief(id) {
   $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : moment(id) ? 'Del 1: Ner i maskinrummet' : 'Till slagfältet';
   $('br-om').style.display = sdag ? '' : 'none';
   if ($('br-del2')) $('br-del2').style.display = moment(id) && FT.ResaUI ? '' : 'none';
+  if ($('br-del3')) $('br-del3').style.display = moment(id) && FT.SjoUI ? '' : 'none';
   $('br-niva-rubrik').textContent = ms ? 'Svårighet (påverkar hur länge Paysandú håller)' : 'Svårighet';
   nivaKnappar(); visa('s-brief');
 }
@@ -428,6 +431,7 @@ UI.init = function () {
   $('k-lista').addEventListener('click', function (e) { var n = e.target.closest('.nod.spelbar'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('br-niva').addEventListener('click', function (e) { var b = e.target.closest('.niva'); if (b) { spar.niva = +b.dataset.n; spara(); nivaKnappar(); } });
   if ($('br-del2')) $('br-del2').onclick = function () { L.vack(); FT.ResaUI.starta(); };
+  if ($('br-del3')) $('br-del3').onclick = function () { L.vack(); FT.SjoUI.starta(); };
   $('br-start').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) { FT.MUI.starta(ms.id, true); return; } if (moment(aktuell)) { FT.MaskinUI.starta(); return; } $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
   $('br-om').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) FT.MUI.starta(ms.id, false); };
   $('br-tillbaka').onclick = function () { byggKampanj(); visa('s-kampanj'); };
@@ -455,6 +459,7 @@ UI.init = function () {
 UI.visa = visa;
 UI.niva = function () { return spar.niva; };
 UI.tillKampanj = function () { G = null; byggKampanj(); visa('s-kampanj'); };
+UI.sattRes = function (id, g) { var gammal = spar.res[id]; if (!gammal || !gammal.del3 || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva, del3: true }; spara(); };
 UI.sparaRes = function (id, g) { var gammal = spar.res[id]; if (!gammal || RANG[g] > RANG[gammal.grad]) spar.res[id] = { grad: g, niva: spar.niva }; spara(); };
 UI._test = { G: function () { return G; }, spela: spela, tryck: tryck, slutaTur: slutaTur, ledig: function () { return !las; }, cam: cam, centrera: function (q, r) { centrera(K.cx(q), K.cy(q, r)); }, valj: valj, resultat: function (g) { G.over = { grad: g, tur: G.tur }; resultat(); } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', UI.init); else UI.init();

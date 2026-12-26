@@ -655,8 +655,8 @@ function slut() {
   ruta('<div class="mh-dag">' + R.MOMENT.namn + '</div><h2 class="m-' + g + '" style="border:0;font-size:28px;margin:6px 0">' + FT.GRAD[g] + '</h2>' +
     '<p class="mh-text">' + text + ' Ankomst till Riachuelo ' + bt.ankomst + '. ' + ov + '</p>' +
     '<table class="rs-tab"><tr><th></th><th>Fart</th><th>Manöver</th><th>Eldkraft</th><th>Pråm</th></tr>' + rader + '</table>' +
-    '<p class="m-liten">Försening i krökarna: ' + (bt.forsening >= 0 ? '+' : '−') + fmtMin(bt.forsening) + '. Krockar: ' + bt.krockar + '. Klockrena krockar som fick köras om: ' + resa.forsok + '. Skadorna och överraskningen följer med till del 3, själva slaget, som byggs härnäst. I verkligheten kom flottan fram efter soluppgången, i tät dimma, och elden öppnades 9.25.</p>' +
-    '<button class="knapp gron" data-rs="omresa">Spela om resan</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
+    '<p class="m-liten">Försening i krökarna: ' + (bt.forsening >= 0 ? '+' : '−') + fmtMin(bt.forsening) + '. Krockar: ' + bt.krockar + '. Klockrena krockar som fick köras om: ' + resa.forsok + '. Skadorna och överraskningen följer med till del 3, själva slaget. I verkligheten kom flottan fram efter soluppgången, i tät dimma, och elden öppnades 9.25.</p>' +
+    (FT.SjoUI ? '<button class="knapp gron" data-rs="del3">Vidare till del 3: Sjöslaget ›</button>' : '') + '<button class="knapp" data-rs="omresa">Spela om resan</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
   if (FT.Ljud && !TEST) try { FT.Ljud[g === 'taktisk' ? 'sorg' : 'fanfar'](); } catch (e) {}
 }
 function klick(akt) {
@@ -667,6 +667,7 @@ function klick(akt) {
   else if (akt === 'nasta') { stangRuta(); nyKrok(); }
   else if (akt === 'slut') { slut(); }
   else if (akt === 'igen') { var o = JSON.parse(ogonblick); resa.skador = o.skador; resa.chator = o.chator; resa.krockar = o.krockar; resa.forsok++; stangRuta(); nyKrok(true); }
+  else if (akt === 'del3') { stangRuta(); K = null; FT.SjoUI.starta(TEST ? { resa: R.betyg(resa) } : {}); resa = null; }
   else if (akt === 'omresa') { stangRuta(); RU.starta({ niva: resa.niva }); }
   else if (akt === 'ut') { stangRuta(); K = null; resa = null; if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }
 }

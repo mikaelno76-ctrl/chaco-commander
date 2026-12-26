@@ -191,6 +191,34 @@
   .rs-bar { display: inline-block; width: 54px; height: 7px; background: #6a2a20; border-radius: 3px; overflow: hidden; vertical-align: middle; } .rs-bar i { display: block; height: 100%; background: #8fd06a; }
   .rs-prick { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
   @media (orientation: portrait) { #rs-kropp { flex-direction: column; } #rs-box { flex: 1 1 auto; } #rs-panel { flex: 0 0 auto; max-width: none; max-height: 44vh; border-left: 0; border-top: 1px solid #2e3620; } #rs-titel { font-size: 13px; } .rs-rad { display: flex; align-items: center; gap: 6px; padding: 4px 6px; margin-bottom: 4px; } .rs-namn { width: 27%; flex: none; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; font-size: 12.5px; } .rs-namn i { position: absolute; margin: 4px 0 0 -2px; width: 7px; height: 7px; } .rs-namn b { padding-left: 8px; } .rs-pram, .rs-st { margin: 0; padding-left: 8px; font-size: 10.5px; max-width: 100%; } .rs-tel { flex: 1; } .rs-tel button { padding: 8px 0; font-size: 11px; } #rs-pan-topp .rs-hjalp { font-size: 12px; } #rs-kasta { padding: 8px; font-size: 15px; } }
+  /* sjöslaget */
+  #s-sjo { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0d1208; }
+  #sj-topp { display: flex; align-items: center; gap: 8px; padding: 5px 10px; padding-top: max(5px, env(safe-area-inset-top)); background: rgba(16,20,12,.97); border-bottom: 1px solid #4d5a36; font-size: 14px; white-space: nowrap; overflow: hidden; flex: none; }
+  #sj-topp b { color: #f0d48a; flex: none; } #sj-klocka { color: #fff2cf; font-weight: bold; font-family: Arial, sans-serif; flex: none; } #sj-lage { font-size: 12.5px; color: #d8cba8; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #sj-ut { background: none; border: 1px solid #6b5330; color: #f0d48a; border-radius: 6px; font-size: 18px; padding: 1px 10px; flex: none; }
+  #sj-kropp { flex: 1; display: flex; min-height: 0; }
+  #sj-box { flex: 1 1 68%; position: relative; min-width: 0; touch-action: none; overflow: hidden; } #sj-duk { display: block; touch-action: none; }
+  #sj-panel { flex: 0 0 32%; max-width: 360px; overflow-y: auto; padding: 6px 8px 14px; border-left: 1px solid #2e3620; background: #13160d; }
+  .sj-rad1 { display: flex; align-items: center; gap: 8px; color: #f0d48a; } .sj-hpbar { flex: 1; height: 7px; background: #5a2a20; border-radius: 4px; overflow: hidden; } .sj-hpbar i { display: block; height: 100%; width: 100%; background: #8fd06a; }
+  #sj-tac { margin: 3px 0 6px; min-height: 16px; }
+  #sj-roderrad { display: flex; align-items: center; gap: 6px; margin-top: 6px; } .sj-rodbox { flex: 1; position: relative; } #sj-roder { width: 100%; accent-color: #d8b060; height: 30px; margin: 0; }
+  #sj-rodvis { position: absolute; top: -3px; width: 2px; height: 8px; background: #8fe0ff; transform: translateX(-1px); pointer-events: none; }
+  .sj-rodtext { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #b8a880; margin: 0 2px 8px; } .sj-rodtext .rs-k { font-size: 11px; padding: 3px 10px; }
+  #sj-eldrad { display: flex; gap: 6px; }
+  .sj-eld { --p: 100%; flex: 1; position: relative; overflow: hidden; border-radius: 8px; border: 1px solid #6a5634; color: #f3e6c4; padding: 9px 4px 7px; font-size: 13px; background: linear-gradient(90deg, rgba(150,110,50,.55) var(--p), #2a2216 var(--p)); }
+  .sj-eld span { display: block; font-weight: bold; } .sj-eld em { display: block; font-size: 11px; color: #d8c79a; font-style: normal; margin-top: 2px; }
+  .sj-eld.redo { background: linear-gradient(180deg, #6a5230, #4a3820); border-color: #b8975a; } .sj-eld.mal { background: linear-gradient(180deg, #3d7a3a, #26502a); border-color: #9fe08a; box-shadow: 0 0 8px rgba(140,240,140,.4); }
+  #sj-flottan { display: block; width: 100%; margin: 8px 0 4px; } #sj-aentra { display: block; width: 100%; margin: 8px 0 0; } #sj-loss { display: block; width: 100%; margin-top: 6px; }
+  #sj-ailogg { margin-top: 4px; color: #e8d8a8; }
+  #sj-toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(16,18,10,.94); border: 1px solid #b8975a; color: #ffe9b0; padding: 6px 12px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
+  #sj-toast.pa { opacity: 1; } #sj-toast.ont { border-color: #e07a62; color: #ffd0c0; }
+  #sj-ruta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
+  .sj-val { width: 100%; background: #1e1810; color: #f3e6c4; border: 1px solid #8a7444; border-radius: 6px; padding: 7px; font-size: 14px; margin: 3px 0; } .sj-val.liten { padding: 4px; font-size: 13px; }
+  .sj-ai textarea, .sj-byok input { width: 100%; box-sizing: border-box; background: #1e1810; color: #f3e6c4; border: 1px solid #8a7444; border-radius: 6px; padding: 7px; font-size: 14px; margin: 3px 0; font-family: inherit; }
+  .sj-airad { display: flex; gap: 6px; } .sj-airad .knapp { flex: 1; margin: 4px 0 0; }
+  .sj-byok { margin: 6px 0; } .sj-byok summary { color: #d8c79a; cursor: pointer; } .sj-logg { margin-top: 6px; font-size: 13px; line-height: 1.4; } .sj-logg div { margin: 3px 0; } .sj-logg .fel { color: #ffb8a0; }
+  .sj-kap { width: 100%; border-collapse: collapse; font-size: 13.5px; } .sj-kap td { padding: 2px 4px; } .sj-kap td:last-child { width: 46%; }
+  @media (orientation: portrait) { #sj-kropp { flex-direction: column; } #sj-box { flex: 1 1 auto; } #sj-panel { flex: 0 0 auto; max-width: none; max-height: 46vh; border-left: 0; border-top: 1px solid #2e3620; } #sj-lage { display: none; } }
   @media (max-height: 430px) { #p-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #knappar button { padding: 7px 9px; min-height: 36px; font-size: 13px; } #br-bild { width: 84px; height: 105px; } h1 { font-size: 21px; } }
   @media (max-width: 560px) { #panel { flex-wrap: wrap; } #knappar { max-width: 100%; width: 100%; } #knappar button { flex: 1; } .brief { flex-direction: column; } #t-namn { display: none; } }
 </style>
@@ -224,6 +252,7 @@
       <div id="br-las"></div>
       <button id="br-start" class="knapp gron">Till slagfältet</button>
       <button id="br-del2" class="knapp" style="display:none">Del 2: Resan nerför floden ›</button>
+      <button id="br-del3" class="knapp" style="display:none">Del 3: Sjöslaget ›</button>
       <button id="br-om" class="knapp" style="display:none">Börja om från början</button>
     </div>
   </div>
@@ -298,6 +327,26 @@
   <div id="rs-ruta" class="ruta" style="display:none"></div>
 </div>
 
+<div id="s-sjo" style="display:none">
+  <div id="sj-topp"><button id="sj-ut" aria-label="Lämna">‹</button><b id="sj-titel">Sjöslaget vid Riachuelo</b><span id="sj-klocka"></span><span id="sj-lage"></span><span class="rs-fyll"></span><button id="sj-paus" class="rs-k">❚❚</button><button id="sj-snabb" class="rs-k">×2</button><button id="sj-ljud" class="rs-k">Ljud på</button></div>
+  <div id="sj-kropp">
+    <div id="sj-box"><canvas id="sj-duk"></canvas><div id="sj-toast"></div></div>
+    <div id="sj-panel">
+      <div class="sj-rad1"><b>Tacuarí</b><span class="sj-hpbar"><i id="sj-hp"></i></span></div>
+      <div id="sj-tac" class="m-liten"></div>
+      <div class="rs-tel" id="sj-tel"></div>
+      <div id="sj-roderrad"><button id="sj-bb" class="rs-k">◄</button><div class="sj-rodbox"><input type="range" id="sj-roder" min="-100" max="100" step="5" value="0" aria-label="Roder"><span id="sj-rodvis"></span></div><button id="sj-sb" class="rs-k">►</button></div>
+      <div class="sj-rodtext"><span>babord</span><button id="sj-mid" class="rs-k">midskepps</button><span>styrbord</span></div>
+      <div id="sj-eldrad"><button id="sj-eldB" class="sj-eld"><span>◄ Babords bredsida</span><em>laddad</em></button><button id="sj-eldS" class="sj-eld"><span>Styrbords bredsida ►</span><em>laddad</em></button></div>
+      <button id="sj-aentra" class="knapp gron" style="display:none">Äntra!</button>
+      <button id="sj-loss" class="knapp liten" style="display:none">Backa loss från grundet</button>
+      <button id="sj-flottan" class="knapp">Flottan ▾</button>
+      <div id="sj-ailogg" class="m-liten"></div>
+    </div>
+  </div>
+  <div id="sj-ruta" class="ruta" style="display:none"></div>
+</div>
+
 <div id="s-mhand" class="skarm lager" style="display:none"><div class="ruta" id="mh-ruta"></div></div>
 
 <div id="s-resultat" class="skarm" style="display:none"><div class="inne">
@@ -357,5 +406,8 @@
 <script src="js/falttag/ft_maskin_ui.js"></script>
 <script src="js/falttag/ft_resa.js"></script>
 <script src="js/falttag/ft_resa_ui.js"></script>
+<script src="js/falttag/ft_sjoslag.js"></script>
+<script src="js/falttag/ft_sjoslag_ai.js"></script>
+<script src="js/falttag/ft_sjoslag_ui.js"></script>
 </body>
 </html>

@@ -170,7 +170,7 @@ function panel() {
 }
 function slut() {
   var b = MK.betyg(S), g = b.grad; zon = null; camMal = helCam();
-  if (FT.UI.sparaRes) FT.UI.sparaRes('riachuelo', g);
+  if (FT.UI.sparaRes) FT.UI.sparaRes('riachuelo_maskin', g);
   try { localStorage.setItem('falttag_riachuelo_maskin', JSON.stringify(b)); } catch (e) {}
   var text = b.typ === 'explosion' ? (b.orsak === 'tryck' ? 'Pannan på Yberá sprängdes. Någon hade hängt extra vikt på säkerhetsventilen, och ingen märkte att trycket steg förbi det röda strecket.' : 'Pannan på Yberá kokade torr och sprängdes. Matarpumpen hade stannat utan att någon hörde att den tystnat.') :
     b.typ === 'lamnad' ? 'Yberá låg still för länge. Kommendör Meza fortsatte med de andra åtta ångarna, precis som i verkligheten. Flottan kom fram i fullt dagsljus, och elden öppnades 9.25.' :
