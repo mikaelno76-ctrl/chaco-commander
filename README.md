@@ -11,6 +11,7 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 |---|---|
 | `storkarta.html` | Storkartan – navet som länkar till allt annat |
 | `diplomati.html` | Diplomati |
+| `diplomati_peru.html` | **Lima 1866** – provbit av den nya diplomatin: res själv till utrikesminister Pacheco eller skicka ett sändebud med instruktionsbrev. Se `docs/DIPLOMATI.md` |
 | `falttag.html` | **Fälttåget** – de nya slagen i Panzer General-stil: historiska slag i tur och ordning, hypotetiska följdslag. Se `docs/FALTTAGET.md` |
 | `slag.html` | Slagscener (den äldre versionen, finns kvar tills Fälttåget ersätter den) |
 | `teknologi_industri.html` | Teknik, industri och jordbruk |
@@ -24,6 +25,10 @@ elitsoldater och elituppdrag med närstrid (Sangre, Barro y Caña).
 |---|---|
 | `js/state.js` | Kampanjens gemensamma speltillstånd |
 | `js/data/` | Trupper, teknologi, industri/jordbruk |
+| `js/diplomati/` | Diplomatin: personer och repliker, regler, ordtolkning, AI, audiensrummet i 3D och skärmarna |
+| `js/ai_kalla.js` | Gemensam väg till Claude i claude.ai, eller till en egen nyckel |
+| `verktyg/diplomati/` | Skulpterar figurerna och målar porträtten (körs på dator, behövs inte för att spela) |
+| `test/diplomati/` | Provkörningar av diplomatin |
 | `js/falttag/` | Fälttåget: regler, AI, slagen, kartmålare, förband, ljud och gränssnitt |
 | `js/slag/` | Slagscenernas data, geografi och grafik (äldre versionen) |
 | `js/texturer/` | Berg-, djungel- och stadstexturer |

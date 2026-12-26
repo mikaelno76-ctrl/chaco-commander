@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Lima 1866 – Paraguay 1864</title>
+<link rel="stylesheet" href="assets/fonter/imfell.css">
+<style>
+  :root { color-scheme: dark; --natt: #120d08; --ek: #1f170e; --ek2: #2b2013; --list: #4f3d23; --guld: #d2a64a; --ljus: #eee3c8; --dov: #bda983; --lader: #7a231d; --lader2: #5a1613; --papper: #e4d6b2; --black: #2a1c10; --gron: #1f3328; --fell: "IM Fell DW Pica", "Hoefler Text", Georgia, serif; --brod: Georgia, "Noto Serif", "Times New Roman", serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--natt); color: var(--ljus); font: 16.5px/1.5 var(--brod); }
+  button, textarea, input, select { font: inherit; color: inherit; } button { cursor: pointer; } a { color: var(--guld); }
+  :focus-visible { outline: 2px solid var(--guld); outline-offset: 2px; }
+  .dold { display: none !important; }
+  h1, h2, h3 { font-family: var(--fell); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; } h1 { font-size: clamp(34px, 9.5vw, 54px); color: #f5e9cc; } h2 { font-size: 26px; color: #f0dfb4; } h3 { font-size: 20px; }
+  .knapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: 5px; border: 1px solid #a5463b; background: linear-gradient(#8a2a22, var(--lader2)); color: #fbeeda; font-size: 17px; text-align: center; text-decoration: none; }
+  .knapp:active { transform: translateY(1px); } .knapp[disabled] { opacity: .45; cursor: default; } .knapp.lugn { background: var(--ek2); border-color: var(--list); color: var(--ljus); }
+  .lank { background: none; border: 0; padding: 10px 0; color: var(--guld); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; text-align: left; }
+  .sida { min-height: 100%; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); } .inne { max-width: 640px; margin: 0 auto; }
+  .not { color: var(--dov); font-size: 14.5px; line-height: 1.45; }
+
+  /* start */
+  #s-start { background: radial-gradient(120% 60% at 70% 0, #2c3d2f 0, transparent 70%), var(--natt); } #s-start h1 { margin: 26px 0 12px; } .ingress { margin: 0 0 22px; }
+  .val { display: grid; grid-template-columns: 118px 1fr; width: 100%; padding: 0; margin: 0 0 14px; text-align: left; border: 1px solid var(--list); border-radius: 8px; overflow: hidden; background: var(--ek); min-height: 158px; } .val:hover { border-color: var(--guld); }
+  .val .bild { background: #0c0805 center 12% / cover no-repeat; } .val .bild.tre { display: grid; grid-template-rows: 1fr 1fr 1fr; } .val .bild.tre i { background: center 17% / cover no-repeat; }
+  .val .t { padding: 15px 16px 14px; } .val h2 { margin-bottom: 6px; } .val p { margin: 0; font-size: 15.5px; line-height: 1.42; color: #dccfae; } .val p + p { color: var(--dov); font-size: 14px; margin-top: 7px; }
+  details.ai { margin-top: 18px; border-top: 1px solid var(--list); padding-top: 4px; } details.ai summary { min-height: 44px; padding: 11px 0; color: var(--dov); font-size: 14.5px; cursor: pointer; } details.ai label { display: block; margin: 8px 0; font-size: 14.5px; color: var(--dov); } details.ai input, details.ai select { display: block; width: 100%; margin-top: 4px; padding: 11px; font-size: 16px; background: #0d0905; color: var(--ljus); border: 1px solid var(--list); border-radius: 5px; }
+
+  /* audiensen */
+  #s-audiens { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0b0805; } #duk { flex: 1 1 auto; min-height: 190px; width: 100%; height: 0; display: block; background: #0b0805 url(portraits/diplomati/pacheco.jpg) center 20% / cover; }
+  #topp { position: absolute; z-index: 3; top: max(8px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; } #topp > * { pointer-events: auto; }
+  #a-rub { font-family: var(--fell); font-size: 17px; line-height: 1.2; color: #f6ead0; text-shadow: 0 1px 6px #000, 0 0 2px #000; padding-top: 9px; } #a-rub small { display: block; font-family: var(--brod); font-size: 13px; color: #ddd0b0; }
+  .rund { min-width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(230,205,150,.4); background: rgba(16,11,7,.66); color: var(--ljus); font-size: 15px; padding: 0 14px; }
+  #tal { flex: 0 0 auto; max-height: 70vh; display: flex; flex-direction: column; background: linear-gradient(#1c140c, #130d08); border-top: 1px solid #6a5029; padding: 12px max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  #prat { overflow-y: auto; flex: 0 1 auto; min-height: 104px; max-height: 30vh; overscroll-behavior: contain; } .du { color: var(--dov); font-size: 15px; line-height: 1.4; margin: 0 0 8px; padding-left: 11px; border-left: 2px solid #5c4826; } .han { font-family: var(--fell); font-size: 20.5px; line-height: 1.34; margin: 0; color: #f8eed6; } .scen { font-style: italic; color: var(--dov); font-size: 15px; margin: 0 0 4px; }
+  .vantar { color: var(--dov); font-style: italic; } .vantar::after { content: "…"; animation: p 1.2s steps(4) infinite; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; } @keyframes p { from { width: 0; } }
+  #verktyg { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; } #verktyg button { min-height: 44px; padding: 6px 14px; border-radius: 5px; border: 1px solid var(--list); background: var(--ek2); font-size: 15px; } #verktyg button[aria-expanded=true] { border-color: var(--guld); color: #f6dfa4; } #kvar { margin-left: auto; font-size: 13.5px; color: var(--dov); text-align: right; line-height: 1.25; }
+  #lista { display: grid; grid-auto-rows: max-content; flex: 0 1 auto; min-height: 96px; gap: 6px; margin-bottom: 8px; overflow-y: auto; max-height: 34vh; } #lista button { text-align: left; min-height: 46px; padding: 9px 13px; border-radius: 5px; border: 1px solid var(--list); background: #241a0f; font-size: 15.5px; line-height: 1.36; } #lista button:hover { border-color: var(--guld); }
+  #rad { display: flex; gap: 8px; align-items: flex-end; } #skriv { flex: 1; min-width: 0; min-height: 48px; max-height: 118px; resize: none; padding: 11px 13px; border-radius: 6px; border: 1px solid #7b6033; background: #0d0905; color: #f8eed6; font-size: 16.5px; line-height: 1.38; } #skriv::placeholder, #brev::placeholder { color: #937f5b; opacity: 1; }
+  .ikon { flex: 0 0 48px; width: 48px; height: 48px; padding: 0; border-radius: 6px; border: 1px solid var(--list); background: var(--ek2); display: grid; place-items: center; } .ikon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ikon.skicka { background: linear-gradient(#8a2a22, var(--lader2)); border-color: #a5463b; } .ikon.pa { background: var(--lader); animation: puls 1.1s ease-in-out infinite alternate; } @keyframes puls { to { background: #b23a30; } } .ikon[disabled] { opacity: .4; }
+  .lager { position: fixed; inset: 0; z-index: 10; background: rgba(8,5,3,.80); display: grid; place-items: center; padding: 18px; overflow-y: auto; } .kort { width: 100%; max-width: 460px; background: var(--ek); border: 1px solid #6a5029; border-radius: 9px; padding: 22px 20px 18px; } .kort h2 { margin-bottom: 10px; } .kort p { margin: 0 0 12px; } .kort .knapp { width: 100%; margin-top: 8px; }
+  #hela p { margin: 0 0 10px; } #hela .kort { max-height: 84vh; overflow-y: auto; }
+  @media (orientation: landscape) and (max-height: 620px), (min-width: 900px) { #s-audiens { flex-direction: row; } #duk { height: 100%; width: 0; } #tal { flex: 0 0 min(46%, 520px); max-height: none; height: 100%; border-top: 0; border-left: 1px solid #6a5029; padding-top: 14px; } #prat { flex: 1; max-height: none; min-height: 60px; } #topp { right: calc(min(46%, 520px) + 12px); } #lista { max-height: 44vh; } }
+
+  /* sändebudet */
+  .sand { display: grid; grid-template-columns: 104px 1fr; gap: 0; width: 100%; padding: 0; margin: 0 0 12px; text-align: left; background: var(--ek); border: 1px solid var(--list); border-radius: 8px; overflow: hidden; } .sand img { width: 104px; height: 100%; min-height: 146px; object-fit: cover; object-position: 50% 10%; display: block; } .sand .t { padding: 12px 14px; } .sand h3 { color: #f0dfb4; } .sand small { display: block; color: var(--dov); font-size: 14px; margin: 2px 0 6px; } .sand p { margin: 0; font-size: 15px; line-height: 1.42; } .sand[aria-pressed=true] { border-color: var(--guld); box-shadow: 0 0 0 1px var(--guld); background: #2a1f12; }
+  .papper { position: relative; background: linear-gradient(170deg, #ecdfbd, #dccba0); color: var(--black); border-radius: 2px; padding: 24px 20px 26px; box-shadow: 0 12px 28px rgba(0,0,0,.5), inset 0 0 44px rgba(128,88,34,.24); font-family: var(--fell); font-size: 19px; line-height: 1.42; margin: 16px 0; } .papper p { margin: 0 0 13px; white-space: pre-line; } .papper p:last-child { margin: 0; } .papper .fran { font-size: 15.5px; color: #6c4d28; margin-bottom: 12px; font-style: italic; }
+  #brev { display: block; width: 100%; min-height: 250px; border: 0; background: transparent; color: var(--black); font-family: var(--fell); font-size: 19px; line-height: 1.45; resize: none; overflow: hidden; padding: 0; outline-offset: 8px; } #brev::placeholder { color: #8d6f42; }
+  .brevrad { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; } .bredd { width: 100%; margin-top: 10px; }
+  #karta { position: relative; width: 100%; aspect-ratio: 1 / .92; border: 1px solid #6a5029; border-radius: 6px; overflow: hidden; margin: 14px 0; background: #35546a; } #karta canvas { width: 100%; height: 100%; display: block; } #dagbok { min-height: 96px; font-size: 16px; } #dagbok b { font-family: var(--fell); font-weight: 400; font-size: 20px; color: #f0dfb4; display: block; }
+
+  /* efteråt */
+  .utfall { margin: 6px 0 4px; } .grepp { list-style: none; margin: 12px 0 0; padding: 0; } .grepp li { padding: 13px 0 13px 15px; border-left: 3px solid var(--m, #777); margin: 0 0 10px; } .grepp q { font-family: var(--fell); font-size: 18.5px; line-height: 1.34; display: block; quotes: "”" "”"; color: #f5ead0; } .grepp b { font-weight: 400; font-family: var(--fell); font-size: 18.5px; color: #f5ead0; } .grepp span { display: block; font-size: 15px; color: #d0c09a; margin-top: 4px; line-height: 1.42; } .bra { --m: #7fa870; } .daligt { --m: #c4544a; }
+  mark { background: none; color: inherit; border-radius: 2px; padding: 1px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; } mark.hjalpte { background: rgba(74,124,62,.32); } mark.skadade { background: rgba(170,40,30,.34); } mark.struken { text-decoration: line-through; text-decoration-color: #8c2a20; text-decoration-thickness: 2px; color: #7c6340; }
+  .forkl { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--dov); margin: 0 0 6px; } .forkl i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; } .luckor { margin: 8px 0 18px; padding: 0; list-style: none; } .luckor li { padding: 10px 0; border-bottom: 1px solid #3a2c18; font-size: 16px; line-height: 1.42; } .luckor b { font-weight: 400; color: #f0dfb4; font-family: var(--fell); font-size: 18px; } .rubrik { margin: 28px 0 6px; } .slutknappar { display: grid; gap: 10px; margin-top: 22px; }
+  #bubbla { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2f2313; border: 1px solid var(--guld); padding: 10px 16px; border-radius: 6px; font-size: 15px; max-width: 88vw; opacity: 0; transition: opacity .25s; pointer-events: none; } #bubbla.pa { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="s-start" class="sida"><div class="inne">
+  <a class="lank" id="l-tillbaka" href="diplomati.html">Till diplomatin</a>
+  <h1>Lima, juni 1866</h1>
+  <p class="ingress">Tre grannar har delat upp Paraguay i ett hemligt fördrag, och nu är det känt. I Callao har Peru just stått emot den spanska flottan. Utrikesminister Pacheco kan ge er en vän vid Stilla havet, eller stänga dörren för gott.</p>
+  <button class="val" id="b-sjalv"><span class="bild" style="background-image:url(portraits/diplomati/pacheco.jpg)"></span><span class="t"><h2>Res dit själv</h2><p>Tre audienser, dina egna ord. Du ser hur han tar dem.</p><p>Du är borta i tre månader. Asunción klarar sig utan dig så länge.</p></span></button>
+  <button class="val" id="b-sand"><span class="bild tre"><i style="background-image:url(portraits/diplomati/evaristo.jpg)"></i><i style="background-image:url(portraits/diplomati/benigno.jpg)"></i><i style="background-image:url(portraits/diplomati/mercedes.jpg)"></i></span><span class="t"><h2>Skicka ett sändebud</h2><p>Skriv ett instruktionsbrev och vänta på rapporten.</p><p>Det du inte skriver hittar sändebudet på själv.</p></span></button>
+  <p class="not" id="kampanjnot"></p>
+  <details class="ai"><summary id="ai-lage">Letar efter en AI…</summary>
+    <p class="not">I claude.ai svarar Claude direkt. Utan AI går allt att spela med färdiga repliker, och det du skriver själv tolkas med nyckelord. Du kan också använda en egen nyckel. Den sparas bara i den här webbläsaren.</p>
+    <label>Tjänst<select id="n-lev"></select></label><label>Nyckel<input id="n-nyckel" type="password" autocomplete="off" spellcheck="false"></label><label>Modell<input id="n-modell" autocomplete="off" spellcheck="false"></label><label id="n-adr">Adress (bara Azure och egna adresser)<input id="n-adress" autocomplete="off" spellcheck="false"></label><button class="knapp lugn" id="n-spara">Spara nyckeln</button>
+  </details>
+  <p class="not">Toribio Pacheco fanns på riktigt och skrev under Perus protest i juli 1866. Utseendet och replikerna här är påhittade, liksom de tre sändebuden.</p>
+</div></main>
+
+<section id="s-audiens" class="dold" aria-label="Audiensen">
+  <canvas id="duk" role="img" aria-label="Toribio Pacheco vid sitt skrivbord i Lima"></canvas>
+  <div id="topp"><div id="a-rub"></div><button class="rund" id="b-hela">Samtalet</button></div>
+  <div id="tal">
+    <div id="prat" aria-live="polite"></div>
+    <div id="verktyg"><button id="b-tips" aria-expanded="false" aria-controls="lista">Förslag</button><button id="b-be" aria-expanded="false" aria-controls="lista">Be om något</button><span id="kvar"></span></div>
+    <div id="lista" class="dold"></div>
+    <div id="rad"><textarea id="skriv" rows="1" maxlength="700" placeholder="Säg något till ministern" aria-label="Din replik"></textarea><button class="ikon" id="b-mik" aria-label="Tala in"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ikon skicka" id="b-skicka" aria-label="Säg det"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+
+<section id="s-brev" class="sida dold"><div class="inne">
+  <button class="lank" data-till="start">Tillbaka</button><h2>Vem ska resa?</h2><div id="sandlista" style="margin-top:14px"></div>
+  <h2 class="rubrik">Instruktionsbrevet</h2><p class="not" style="margin:0">Skriv som du skulle säga det. Bra att ta ställning till: vad du vill få ut, vilken ton, hur mycket guld som får gå åt, vad som ska erkännas om Corrientes och vad som aldrig får nämnas.</p>
+  <div class="papper"><textarea id="brev" maxlength="2600" placeholder="Till vårt sändebud i Lima …" aria-label="Instruktionsbrev"></textarea></div>
+  <div class="brevrad"><button class="lank" id="b-brevmik">Tala in brevet</button><button class="lank" id="b-exempel">Visa ett exempel</button></div><button class="knapp bredd" id="b-sand2">Försegla och skicka</button>
+</div></section>
+
+<section id="s-vantan" class="sida dold"><div class="inne"><h2 id="v-rub"></h2><div id="karta"><canvas></canvas></div><div id="dagbok" aria-live="polite"></div><div id="v-knappar"></div></div></section>
+<section id="s-efter" class="sida dold"><div class="inne" id="efter"></div></section>
+<div id="lager"></div><div id="bubbla" role="status"></div>
+<script src="js/lib/three.min.js"></script><script src="js/state.js"></script><script src="js/ai_kalla.js"></script>
+<script src="js/diplomati/dp_data.js"></script><script src="js/diplomati/dp_regler.js"></script><script src="js/diplomati/dp_ord.js"></script><script src="js/diplomati/figur_pacheco.js"></script><script src="js/diplomati/dp_figur.js"></script><script src="js/diplomati/dp_rum.js"></script><script src="js/diplomati/dp_ai.js"></script><script src="js/diplomati/dp_ui.js"></script>
+</body>
+</html>

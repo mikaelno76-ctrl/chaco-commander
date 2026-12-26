@@ -311,6 +311,7 @@ function renderAllTabs() {
                 <div class="rel-bar-bg"><div class="rel-bar-fill" style="width:${d.relation}%;"></div></div>
             </div>
             <div class="actions">
+                ${k === 'peru' ? `<button onclick="window.location.href='diplomati_peru.html'">${(s.beskickningar || []).some(b => b.land === 'peru' && b.hemma && !b.last) ? 'Rapport från Lima har kommit' : 'Lima, juni 1866: res själv eller skicka ett sändebud'}</button>` : ''}
                 <button onclick="sendYerbaGift('${k}')">Skicka Yerba Mate-karavan (+12 Relation, 80 Varor)</button>
                 <button onclick="sendGoldEnvoy('${k}')">Skicka diplomatisk delegation (+15 Relation, 100 Guld)</button>
                 <button onclick="signTreaty('${k}')" ${d.treaty || d.relation < 75 ? 'disabled' : ''}>

@@ -164,6 +164,7 @@ const DEFAULT_STATE = {
         veterancy: 1
     },
     activeBattle: null,
+    beskickningar: [],   // sändebud på väg: { land, vem, klar (drag), utfall, ... } – se js/diplomati/
     activeEliteMission: {
         id: "amazon_weapons",
         title: "Djungelstigen till Mato Grosso",
@@ -198,6 +199,7 @@ window.GameState = {
                 this.data.eliteSquad = Object.assign({}, DEFAULT_STATE.eliteSquad, parsed.eliteSquad || {});
                 this.data.customPolygonPoints = parsed.customPolygonPoints || {};
                 if (!Array.isArray(this.data.relics)) this.data.relics = [];
+                if (!Array.isArray(this.data.beskickningar)) this.data.beskickningar = [];
                 if (!Array.isArray(this.data.unlockedTechs)) {
                     this.data.unlockedTechs = [...DEFAULT_STATE.unlockedTechs];
                 }
@@ -256,6 +258,16 @@ window.GameState = {
         this.save();
     },
 
+    // Vad ett samtal eller en beskickning leder till i kampanjen
+    diplomatisktUtfall: function(land, utfall) {
+        const d = this.data.diplomacy[land]; if (!d) return;
+        const andring = { vrede: -20, tystnad: 0, medling: 10, protest: 22, allians: 35 }[utfall] || 0;
+        d.relation = Math.max(0, Math.min(100, d.relation + andring));
+        if (utfall === "allians") d.treaty = true;
+        const text = { vrede: "bröt samtalen i vrede", tystnad: "lyssnade men lovade ingenting", medling: "erbjuder sig att medla", protest: "protesterar offentligt mot trippelalliansen", allians: "sluter en öppen allians med Paraguay" }[utfall];
+        this.addLog(d.name + " " + text + ".");
+    },
+
     nextTurn: function() {
         this.data.date.month++;
         if (this.data.date.month > 12) {
@@ -307,6 +319,13 @@ window.GameState = {
                 extraMsg += " [VARNING: London Citys bankirer hotar med brittisk intervention (" + this.data.britishInterventionRisk + "%)]";
             }
         }
+
+        (this.data.beskickningar || []).forEach(b => {
+            if (b.hemma || this.data.date.turn < b.klar) return;
+            b.hemma = true;
+            this.diplomatisktUtfall(b.land, b.utfall);
+            this.addLog("RAPPORT: Sändebudets brev från " + (this.data.diplomacy[b.land] ? this.data.diplomacy[b.land].name : b.land) + " har kommit. Läs det i Diplomati-vyn.");
+        });
 
         this.addLog("Ny månad. +" + goldGain + " Guld, +" + yerbaGain + " Varor." + extraMsg);
         this.save();
