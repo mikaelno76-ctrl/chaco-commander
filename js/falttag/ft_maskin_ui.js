@@ -178,8 +178,8 @@ function slut() {
   var s = b.stat, snitt = s.sekunderTillFix.length ? Math.round(s.sekunderTillFix.reduce(function (a, c) { return a + c; }, 0) / s.sekunderTillFix.length) : 0;
   $('mk-res').innerHTML = '<div class="mh-dag">Riachuelo, del 1: Maskinrummet</div><h2 class="m-' + g + '" style="border:0;font-size:28px">' + FT.GRAD[g] + '</h2><p class="mh-text">' + text + '</p>' +
     '<p class="m-liten">Fel som uppstod: ' + s.fel + ' · rätt åtgärdade: ' + s.ratt + (s.ratt ? ' · i snitt efter ' + snitt + ' minuter' : '') + ' · onödiga åtgärder: ' + s.fel_atgard + '.</p>' +
-    '<p class="m-liten">Ankomst senast 05.00 ger full överraskning, senast 06.00 god, senast 07.15 liten. I verkligheten gick Yberás maskin sönder och elden öppnades först 9.25. Del 2, själva slaget, byggs härnäst.</p>' +
-    '<button class="knapp gron" data-mk="igen">Försök igen</button><button class="knapp" data-mk="ut">Till fälttåget</button>';
+    '<p class="m-liten">Ankomst senast 05.00 ger full överraskning, senast 06.00 god, senast 07.15 liten. I verkligheten gick Yberás maskin sönder och elden öppnades först 9.25. I del 2 styr du flottan genom flodkrökarna, och tiden ni tappar där läggs till.</p>' +
+    (FT.ResaUI ? '<button class="knapp gron" data-mk="del2">Vidare till del 2: Resan nerför floden ›</button>' : '') + '<button class="knapp' + (FT.ResaUI ? '' : ' gron') + '" data-mk="igen">Försök igen</button><button class="knapp" data-mk="ut">Till fälttåget</button>';
   $('mk-res').style.display = ''; ljudTyst();
   if (FT.Ljud) FT.Ljud[g === 'nederlag' ? 'sorg' : 'fanfar']();
 }
@@ -353,7 +353,7 @@ MU.init = function () {
       lyssnar = { L: L, till: tid + 5 }; toast('Lyssna: ' + MK.FEL[p].ljud.toLowerCase() + '.', ''); }
     else if (b.dataset.atg) { if (MK.atgard(S, b.dataset.atg)) { if (FT.Ljud) FT.Ljud.klick(); panel(); var vant = setInterval(function () { if (!S || !S.pagaende) { clearInterval(vant); panel(); } }, 250); } }
   });
-  $('mk-res').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('mk-res').style.display = 'none'; if (b.dataset.mk === 'igen') MU.starta(klarCb); else { ljudTyst(); S = null; FT.UI.tillKampanj(); } });
+  $('mk-res').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('mk-res').style.display = 'none'; if (b.dataset.mk === 'igen') MU.starta(klarCb); else if (b.dataset.mk === 'del2') { ljudTyst(); S = null; FT.ResaUI.starta(); } else { ljudTyst(); S = null; FT.UI.tillKampanj(); } });
   $('mk-lt').onclick = function () { ljudtext = !ljudtext; panel(); hud(); };
   $('mk-ut').onclick = function () { ljudTyst(); S = null; $('mk-res').style.display = 'none'; FT.UI.tillKampanj(); };
   window.addEventListener('resize', function () { if ($('s-maskin').style.display !== 'none') { storlek(); camMal = zon ? zonCam(ZON[zon]) : helCam(); } });

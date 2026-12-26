@@ -14,7 +14,7 @@ function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JS
 
 // ═════════ Skärmar ═════════
 function visa(id) {
-  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
+  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin', 's-resa'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
 }
@@ -54,8 +54,9 @@ function brief(id) {
   $('br-hyp').style.display = sc.hyp ? '' : 'none';
   $('br-las').style.display = l ? '' : 'none'; if (l) $('br-las').textContent = 'Låst i fälttåget: ' + nod.krav + '. Du kan provspela det ändå.';
   var sdag = ms && FT.MUI ? FT.MUI.sparadDag(ms.id) : 0;
-  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : moment(id) ? 'Ner i maskinrummet' : 'Till slagfältet';
+  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : moment(id) ? 'Del 1: Ner i maskinrummet' : 'Till slagfältet';
   $('br-om').style.display = sdag ? '' : 'none';
+  if ($('br-del2')) $('br-del2').style.display = moment(id) && FT.ResaUI ? '' : 'none';
   $('br-niva-rubrik').textContent = ms ? 'Svårighet (påverkar hur länge Paysandú håller)' : 'Svårighet';
   nivaKnappar(); visa('s-brief');
 }
@@ -426,6 +427,7 @@ UI.init = function () {
   $('k-snabb').addEventListener('click', function (e) { var n = e.target.closest('[data-id]'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('k-lista').addEventListener('click', function (e) { var n = e.target.closest('.nod.spelbar'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('br-niva').addEventListener('click', function (e) { var b = e.target.closest('.niva'); if (b) { spar.niva = +b.dataset.n; spara(); nivaKnappar(); } });
+  if ($('br-del2')) $('br-del2').onclick = function () { L.vack(); FT.ResaUI.starta(); };
   $('br-start').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) { FT.MUI.starta(ms.id, true); return; } if (moment(aktuell)) { FT.MaskinUI.starta(); return; } $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
   $('br-om').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) FT.MUI.starta(ms.id, false); };
   $('br-tillbaka').onclick = function () { byggKampanj(); visa('s-kampanj'); };

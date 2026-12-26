@@ -9,11 +9,11 @@ function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 MK.MOMENT = {
-  nod: 'riachuelo', id: 'maskin', namn: 'Riachuelo, del 1: Maskinrummet', datum: 'natten mot 11 juni 1865', plats: 'Paranáfloden mellan Humaitá och Corrientes',
+  nod: 'riachuelo', id: 'maskin', namn: 'Riachuelo: maskinrummet och resan', datum: 'natten mot 11 juni 1865', plats: 'Paranáfloden mellan Humaitá och Corrientes',
   befal: 'lopez', befalNamn: 'Kommendör Pedro Ignacio Meza, ombord på Tacuarí',
   hist: 'Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.',
   uppdrag: 'Du är maskinist på Yberá. Håll maskinen igång hela natten, så att flottan inte behöver vänta på er. Lyssna efter gnissel, knaster, pysande och knackningar, håll ett öga på manometern och vattenståndsglaset, och åtgärda felen i rätt del av maskinen. Är ni framme senast 05.00 är överraskningen fullständig.',
-  tips: 'Börja i läroläget: tryck på delarna och lyssna på ljudproven. Med hörlurar hör du varifrån ljuden kommer. Det farligaste felet är det som inte låter.'
+  tips: 'Momentet har tre delar. Del 1 är maskinrummet på Yberá, del 2 resan nerför floden där du styr flottan genom krökarna, och del 3 själva slaget (byggs härnäst). Börja i läroläget i maskinrummet: tryck på delarna och lyssna på ljudproven. Med hörlurar hör du varifrån ljuden kommer. Det farligaste felet är det som inte låter.'
 };
 MK.STRACKA = 150;           // fullfart hela vägen = framme 04.30
 MK.START = 120;             // klockan 02.00 i minuter efter midnatt

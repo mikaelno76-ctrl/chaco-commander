@@ -111,6 +111,24 @@ Om felen lämnas utan åtgärd skär lager ihop, en vevtapp går av, pannan torr
 
 Datorspelare som reagerar efter 3 minuter får lysande. Efter 12 minuter blir det oftast seger, och den som ignorerar felen förlorar alltid.
 
+## Riachuelo, del 2: Resan nerför floden
+
+`ft_resa.js` (regler) och `ft_resa_ui.js` (skärmen). Startas från Riachuelo-noden (knappen Del 2) eller från resultatet i maskinrummet.
+
+Flottan går genom fyra krökar, sedda ovanifrån i natten: **Kröken vid Humaitá** (snäv hästskokrök med batterierna på ytterstranden), **Tres Bocas** (Paranás rödbruna vatten kommer in från sidan och trycker fartygen mot andra stranden), **Sandbankarna vid Cerrito** (rännor mellan två bankar) och **Dimman vid Corrientes** (gryning och dimma, staden på vänstra stranden).
+
+- **Linjerna:** varje fartyg har två ringar att dra i sidled. Linjen begränsas av fartygets minsta svängradie (1,9 skrovlängder, 15 procent mer med pråm på släp), av stränderna och av sandbankarna. Start och utgång är bestämda, så linjerna korsar alltid varandra.
+- **Telegrafen:** Back, Stopp, Sakta, Halv eller Full. Farten följer ordern trögt (tidskonstant 30 s plus tonnaget/20, 40 procent trögare med pråm). Nålen under knapparna visar den verkliga farten.
+- **Strömmen och styrfarten:** fart över grund = fart genom vattnet + strömmen. Under ungefär 1 m/s genom vattnet kan fartyget inte styra, och då glider det med vattnet mot ytterstranden i krökarna.
+- **Pråmarna (chatas)** dras i en lina. När ångaren saktar in fortsätter pråmen med strömmen och kan törna mot sitt eget fartyg.
+- **Krockar:** en klockren krock (stängningsfart minst 1,6 m/s, eller bogen rakt in i sidan på ett annat fartyg med minst 0,9 m/s) stoppar anfallet, och kröken körs om. Lättare krockar skadar skovelhjulet (fart), rodret (manöver) eller kanonerna (eldkraft), beroende på var på skrovet smällen tar. Pråmar kan sjunka. Grundstötningar ger skador och några sekunders stillastående.
+- **Svårighet:** Lätt 2–4 fartyg per krök och skuggor för alla, Normal 3–5 och skuggor för det valda fartyget, Svår 4–6, fler pråmar och nästan ingen förvarning.
+- **Tiden:** varje krök har en lotstid. Varje spelsekund efter den kostar 4 sekunder i ankomsttid, och den som är snabbare vinner upp till 2 minuter per krök. Ankomsten från maskinrummet plus förseningen ger överraskningen till del 3. Om Yberá klarade maskinrummet är hon med, annars går åtta ångare.
+
+Resultatet sparas i `localStorage` som `falttag_riachuelo_resa` (skador per fartyg, pråmarnas skick, ankomst och överraskning) och ska användas av del 3, själva slaget.
+
+Datorspelare (`test/resa/sim.js` i arbetsmappen): passiva fartyg med Halv fart krockar klockrent i ungefär hälften av krökarna, och en kompetent spelare klarar alla krökar på alla nivåer utan skador.
+
 ## Filerna (`js/falttag/`)
 
 | Fil | Innehåll |
@@ -122,6 +140,11 @@ Datorspelare som reagerar efter 3 minuter får lysande. Efter 12 minuter blir de
 | `ft_enheter.js` | Ritar förbanden och flaggorna |
 | `ft_ljud.js` | Ljud, syntetiserat (inga ljudfiler) |
 | `ft_ui.js` | Skärmarna, kameran, pekstyrningen, animationerna |
+| `ft_marsch.js`, `ft_marsch_ui.js` | Logistikmarschen och lägret |
+| `ft_tork.js`, `ft_tork_ui.js` | Verkstaden för torkställningar |
+| `ft_jakt.js` | Kajmanjakten |
+| `ft_maskin.js`, `ft_maskin_ui.js` | Riachuelo del 1: maskinrummet på Yberá |
+| `ft_resa.js`, `ft_resa_ui.js` | Riachuelo del 2: resan nerför floden |
 
 ## Reglerna
 
