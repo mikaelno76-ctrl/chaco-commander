@@ -103,17 +103,48 @@ function visaForord(del1) {
     '<p class="m-liten">' + a1 + ' Svårighet: ' + ['Lätt', 'Normal', 'Svår'][resa.niva] + ', ' + resa.krokar.length + ' krökar. Lätt har 3 krökar, Normal 5 och Svår 6. Svårare nivåer släpper också ut fler fartyg samtidigt och visar mindre av framtiden.</p>' +
     '<button class="knapp gron" data-rs="samtal">Ombord på Tacuarí ›</button><button class="knapp" data-rs="ut">Till fälttåget</button>');
 }
+// Samtalet på bryggan. Repliker och översättning finns i ft_tal_data.js (skrivet av Gemini).
+var samtalSpel = null;
+function textLage() { try { return localStorage.getItem('falttag_tal_text') || 'sv'; } catch (e) { return 'sv'; } }
 function visaSamtal() {
-  function rad(vem, txt, cls) { return '<div class="rs-rep ' + cls + '"><b>' + vem + '</b>' + txt + '</div>'; }
-  ruta('<div class="mh-dag">Ombord på Tacuarí, strax efter midnatt</div><h2 style="border:0;margin:6px 0">Ett ord på bryggan</h2>' +
-    rad('Kommendör Meza', 'Floden är full av krökar och vi har pråmar på släp. Vi stoppar alla fartyg vid varje krök och tar dem ett i taget. Det är det enda säkra. En krock i mörkret kan sänka ett fartyg.', 'v') +
-    rad('Översten från López stab', 'Det kan vi glömma, kommendören. Correntinska milisförband och brasilianska spanare ligger i buskarna längs stränderna med fältkanoner. Ett fartyg som står still är en gratis måltavla.', 'h') +
-    rad('Kommendör Meza', 'Då går vi sakta. Sakta och försiktigt.', 'v') +
-    rad('Översten från López stab', 'Låg fart är nästan lika illa. De hinner rikta in sig. Telegrafen står på Halv eller Full så länge det går. Stopp och Back är förbjudna i natt. Presidentens order.', 'h') +
-    rad('Kommendör Meza', '… Som ni vill. Maskinisterna får veta det.', 'v') +
-    '<p class="m-liten">Stopp och Back går inte att välja. Ett fartyg som går på Sakta en längre stund blir beskjutet från stranden. Först ser du plask en bit bort, sedan allt närmare. När fartyget får upp farten igen tappar kanonerna det. Översten och hans order är påhittade för spelet. Allierade förband rörde sig verkligen i Corrientes den här tiden.</p>' +
+  var T = FT.TAL, rader = T ? T.scen('Bryggan på Tacuarí') : [], lage = textLage();
+  function knappTxt(k, t) { return '<button class="rs-tbtn' + (lage === k ? ' vald' : '') + '" data-rs="txt-' + k + '">' + t + '</button>'; }
+  function rad(r, i) {
+    var meza = r.roll === 'meza';
+    return '<div class="rs-rep ' + (meza ? 'v' : 'h') + '" data-rep="' + i + '"><b>' + (meza ? 'Jefe de la Escuadra' : 'Comandante en Jefe') + '<span> · ' + (meza ? 'kommendör Meza' : 'generalen från López stab') + '</span></b>' +
+      (r.regi ? '<i class="rs-regi rs-sv">(' + r.regi + ')</i><i class="rs-regi rs-es" lang="es">(' + r.regi_es + ')</i>' : '') +
+      '<span class="rs-sv">' + r.sv + '</span><span class="rs-es" lang="es">' + r.text + '</span></div>';
+  }
+  ruta('<div class="mh-dag">Puente de mando del vapor insignia Tacuarí · strax efter midnatt</div><h2 style="border:0;margin:6px 0">Ett ord på bryggan</h2>' +
+    '<div class="rs-tval">Text: ' + knappTxt('sv', 'Svenska') + knappTxt('es', 'Español') + knappTxt('bada', 'Båda') +
+    '<button class="rs-tbtn rs-lyssna" data-rs="lyssna" style="display:none">▶ Lyssna</button></div>' +
+    '<div id="rs-samtal" class="rs-samtal t-' + lage + '">' + rader.map(rad).join('') + '</div>' +
+    '<details class="rs-ord"><summary>Ord från 1860-talet</summary>' + (T ? T.ordlista.map(function (o) { return '<p><b lang="es">' + o[0] + '</b> ' + o[1] + '</p>'; }).join('') : '') + '</details>' +
+    '<p class="m-liten">Samtalet på bryggan är skrivet av Gemini. Stopp och Back går inte att välja i natt. Ett fartyg som går på Sakta en längre stund blir beskjutet från stranden. Först ser du plask en bit bort, sedan allt närmare. När fartyget får upp farten igen tappar kanonerna det. Generalen och hans order är påhittade för spelet. Allierade förband rörde sig verkligen i Corrientes den här tiden.</p>' +
     '<button class="knapp gron" data-rs="krok">Till första kröken</button>');
+  if (FT.Tal && rader.length) FT.Tal.finns(rader[0].id).then(function (f) { var b = document.querySelector('.rs-lyssna'); if (f && b) { b.style.display = ''; spelaSamtal(); } });
 }
+function spelaSamtal() {
+  var T = FT.TAL, rader = T.scen('Bryggan på Tacuarí'), b = document.querySelector('.rs-lyssna');
+  if (samtalSpel) { tystaSamtal(); return; }
+  if (b) b.textContent = '⏹ Tyst';
+  var spel = samtalSpel = FT.Tal.foljd(rader.map(function (r) { return r.id; }), function (i) {
+    document.querySelectorAll('#rs-samtal .rs-rep').forEach(function (e) { e.classList.toggle('talar', +e.dataset.rep === i); });
+    var e = document.querySelector('#rs-samtal .rs-rep[data-rep="' + i + '"]'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  spel.klar.then(function () { if (samtalSpel === spel) tystaSamtal(); });
+}
+function tystaSamtal() {
+  if (samtalSpel) { samtalSpel = null; FT.Tal.tyst(); }
+  document.querySelectorAll('#rs-samtal .rs-rep').forEach(function (e) { e.classList.remove('talar'); });
+  var b = document.querySelector('.rs-lyssna'); if (b) b.textContent = '▶ Lyssna';
+}
+function sattText(k) {
+  try { localStorage.setItem('falttag_tal_text', k); } catch (e) {}
+  var c = $('rs-samtal'); if (c) c.className = 'rs-samtal t-' + k;
+  document.querySelectorAll('.rs-tval [data-rs^="txt-"]').forEach(function (b) { b.classList.toggle('vald', b.dataset.rs === 'txt-' + k); });
+}
+function rop(id, vanta) { if (FT.Tal) FT.Tal.spela(id, { vanta: vanta || 15, inteOver: true }); }
 function nyKrok(forsokSamma) {
   if (!forsokSamma) ogonblick = JSON.stringify({ skador: resa.skador, chator: resa.chator, krockar: resa.krockar });
   K = R.nyKrok(resa, resa.krok, resa.forsokK || 0);
@@ -582,13 +613,13 @@ function hantera() {
       for (var i = 0; i < (lat ? 4 : 14); i++) fx.push({ typ: 'flisa', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.5) * 18, age: 0, liv: 1 + Math.random(), rv: (Math.random() - 0.5) * 12 });
       fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.2 });
       if (lat) { skrapljud(panOf(e.x, e.y)); toast((e.ac ? 'Pråmen bakom ' + namn(e.a) : namn(e.a)) + ' skrapar mot ' + (e.bc ? 'pråmen bakom ' + namn(e.b) : namn(e.b)) + '.', 'onodig'); }
-      else { small(Math.min(1, e.kraft / R.KLOCK), panOf(e.x, e.y)); skak = Math.max(skak, 0.5);
+      else { small(Math.min(1, e.kraft / R.KLOCK), panOf(e.x, e.y)); skak = Math.max(skak, 0.5); rop('resa_krock', 20);
         var tA = e.ac ? 'pråmen' : ZON[e.zonA], tB = e.bc ? 'pråmen' : ZON[e.zonB];
         toast((e.ac ? 'Pråmen bakom ' + namn(e.a) : namn(e.a)) + ' törnar mot ' + (e.bc ? 'pråmen bakom ' + namn(e.b) : namn(e.b)) + '. Skador på ' + (tA === tB ? tA : tA + ' och ' + tB) + '.', 'ont'); }
     } else if (e.typ === 'grund') {
       for (var j = 0; j < 8; j++) fx.push({ typ: 'lera', x: e.x + (Math.random() - 0.5) * 16, y: e.y + (Math.random() - 0.5) * 16, age: 0, liv: 3 + Math.random() * 2 });
       grundljud(e.kraft || 0.3, panOf(e.x, e.y));
-      if (!e.chata) toast(namn(e.a) + ' gick på grund och sitter fast en stund.', 'ont');
+      if (!e.chata) { toast(namn(e.a) + ' gick på grund och sitter fast en stund.', 'ont'); rop('resa_grund', 20); }
     } else if (e.typ === 'chata') {
       for (var q = 0; q < 16; q++) fx.push({ typ: 'stank', x: e.x, y: e.y, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 14, age: 0, liv: 1.4 });
       fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 2 }); plask(panOf(e.x, e.y));
@@ -598,9 +629,9 @@ function hantera() {
       fx.push({ typ: 'ring', x: e.x, y: e.y, age: 0, liv: 1.6 }); fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.5 });
       small(1, panOf(e.x, e.y)); setTimeout(function () { klockljud(6, panOf(e.x, e.y)); }, 500); skak = 1.2; overTimer = 1.6;
     } else if (e.typ === 'ute') { if (A) klockljud(1, 0.6); }
-    else if (e.typ === 'val') { vald = K.skepp.findIndex(function (s) { return s.id === e.a; }); panelTopp(); panelRam(true); klockljud(2, 0); toast(namn(e.a) + ' närmar sig vändpunkten. Lägg nästa linje.'); }
-    else if (e.typ === 'kanon') { toast('Kanoneld från stranden mot ' + namn(e.a) + '! Ett fartyg som går sakta är ett lätt mål.', 'ont'); }
-    else if (e.typ === 'tyst') { toast('Kanonen på stranden tystnar. ' + namn(e.a) + ' går för fort för att träffas.'); }
+    else if (e.typ === 'val') { vald = K.skepp.findIndex(function (s) { return s.id === e.a; }); panelTopp(); panelRam(true); klockljud(2, 0); toast(namn(e.a) + ' närmar sig vändpunkten. Lägg nästa linje.'); rop('resa_vand', 12); }
+    else if (e.typ === 'kanon') { toast('Kanoneld från stranden mot ' + namn(e.a) + '! Ett fartyg som går sakta är ett lätt mål.', 'ont'); rop('resa_kanon', 15); }
+    else if (e.typ === 'tyst') { toast('Kanonen på stranden tystnar. ' + namn(e.a) + ' går för fort för att träffas.'); rop('resa_tyst', 15); }
     else if (e.typ === 'skott') {
       fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.35, mynning: true });
       for (var r1 = 0; r1 < 6; r1++) rok.push({ x: e.x + (Math.random() - 0.5) * 6, y: e.y + (Math.random() - 0.5) * 6, vx: VIND.x * 0.6 + (Math.random() - 0.5), vy: VIND.y * 0.6 + (Math.random() - 0.5), r: 3, age: 0, liv: 6 + Math.random() * 3, krut: true });
@@ -662,7 +693,9 @@ function slut() {
 function klick(akt) {
   ljudStart();
   if (akt === 'samtal') { visaSamtal(); }
-  else if (akt === 'krok') { stangRuta(); nyKrok(); }
+  else if (akt.indexOf('txt-') === 0) { sattText(akt.slice(4)); }
+  else if (akt === 'lyssna') { spelaSamtal(); }
+  else if (akt === 'krok') { tystaSamtal(); stangRuta(); nyKrok(); }
   else if (akt === 'plan') { stangRuta(); toast('Dra i ringarna och välj fart. Tryck sedan Kasta loss.'); }
   else if (akt === 'nasta') { stangRuta(); nyKrok(); }
   else if (akt === 'slut') { slut(); }

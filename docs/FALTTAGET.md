@@ -183,6 +183,16 @@ Besättningarna ror ut från lägret under slaget. Skador på fartygen och förl
 
 Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det lysande seger vid full överraskning och oftast seger eller taktiskt vid överraskning 0. Linje efter Tacuarí är farligast för de egna fartygen.
 
+## Tal och röster
+
+Allt tal i fälttåget utom närstriden (Elite Melee har egna röster i `ljud/roster/`) finns samlat i ett manus: [docs/tal/MANUS.md](tal/MANUS.md). Rollfigurerna talar spanska och spelet visar svensk text. Berättaren (genomgångar, efterord, introt och sluten) och budbäraren (förstärkningar i slagen) talar svenska.
+
+- **Källan** är `js/falttag/ft_tal_data.js` (repliker, roller, röster och regi) plus slagens egna texter (`hist`, `efter`, `forst_trupper`). Samtalet på bryggan i del 2 är skrivet av Gemini och står ord för ord som Gemini skrev det, med svensk översättning.
+- **`node tts/exportera.js`** samlar allt till `tts/manus.json` och `docs/tal/MANUS.md`.
+- **`tts/gor_tal.py`** gör ljudfilerna med Gemini TTS (`gemini-3.8-flash-tts`) och skriver `ljud/tal/<id>.mp3` och `ljud/tal/manifest.json`. Sättet `direkt` skickar regin med varje replik. Sättet `batch` kostar hälften men saknar regi, och faller tillbaka på `direkt` om batchen inte går. Bara ändrade repliker görs om.
+- **GitHub Actions:** arbetsflödet *Röster med Gemini TTS* (`.github/workflows/roster.yml`) kör båda stegen och sparar ljudet i repot. Det behöver en Actions-secret som heter `GEMINI_API_KEY`.
+- **I spelet** spelar `ft_tal.js` upp en replik bara om den står i manifestet, så allt fungerar som förut tills ljudet finns. Genomgångar och efterord läses upp automatiskt och har en knapp för att tysta eller spela igen. Samtalet på bryggan har textval (svenska, spanska, båda) och markerar den som talar. Rop hörs vid kanoneld, grundstötning, krock och vändpunkt i del 2 och vid eld, träff, äntring, erövring, grundstötning och Barrosos ramning i del 3.
+
 ## Filerna (`js/falttag/`)
 
 | Fil | Innehåll |
@@ -200,6 +210,7 @@ Datorspelare (`test/sjo/sim.js` i arbetsmappen): med Äntra de ankrade blir det 
 | `ft_maskin.js`, `ft_maskin_ui.js` | Riachuelo del 1: maskinrummet på Yberá |
 | `ft_resa.js`, `ft_resa_ui.js` | Riachuelo del 2: resan nerför floden |
 | `ft_sjoslag.js`, `ft_sjoslag_ai.js`, `ft_sjoslag_ui.js` | Riachuelo del 3: sjöslaget och AI-amiralen |
+| `ft_tal_data.js`, `ft_tal.js` | Allt tal: manuset och uppspelningen av ljudfilerna i `ljud/tal/` |
 
 ## Reglerna
 

@@ -1,0 +1,735 @@
+{
+ "skapad": "2026-12-26",
+ "modell": "gemini-3.8-flash-tts",
+ "roller": {
+  "berattare": {
+   "namn": "Berättaren",
+   "rost": "Gacrux",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried"
+  },
+  "meza": {
+   "namn": "Jefe de la Escuadra (kommendör Meza)",
+   "rost": "Iapetus",
+   "stil": "in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent"
+  },
+  "general": {
+   "namn": "Comandante en Jefe (generalen från López stab)",
+   "rost": "Algenib",
+   "stil": "in a dry, sardonic and blunt tone, unhurried and amused, Paraguayan Spanish accent"
+  },
+  "utkik": {
+   "namn": "Utkiken",
+   "rost": "Puck",
+   "stil": "shouting urgently from a ship mast at night, Paraguayan Spanish accent"
+  },
+  "lots": {
+   "namn": "Lotsen",
+   "rost": "Achird",
+   "stil": "calling out calmly but clearly, Paraguayan Spanish accent"
+  },
+  "kanonjar": {
+   "namn": "Kanonjären",
+   "rost": "Fenrir",
+   "stil": "shouting a sharp command over cannon noise, Paraguayan Spanish accent"
+  },
+  "matros": {
+   "namn": "Matrosen",
+   "rost": "Zubenelgenubi",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent"
+  },
+  "eldare": {
+   "namn": "Eldaren",
+   "rost": "Umbriel",
+   "stil": "defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent"
+  },
+  "bud": {
+   "namn": "Budbäraren",
+   "rost": "Sadachbia",
+   "stil": "in Swedish, out of breath and urgent, like a military messenger reporting to his commander"
+  }
+ },
+ "rader": [
+  {
+   "id": "intro_01",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Det fanns en gång en klass vid de stora floderna. Där fanns två som alltid hade bestämt. De slogs om platsen längst bak, och de andra fick välja sida.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_02",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Längst in, där floden smalnar, satt en tredje. Han pratade inte mycket. Han byggde i stället: ett eget litet tåg, en egen tråd att skicka bud längs, en egen smedja där järnet glödde. Han lånade aldrig en krona av någon.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_03",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Han blev stark. Han blev beundrad. Och någonstans på vägen började han tro att också han borde få bestämma.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_04",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "En dag tog han det han ansåg var hans. De två vid fönstret skulle aldrig kunna enas, tänkte han. De hade ju hatat varandra i alla år.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_05",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Men det finns ett lim som är starkare än vänskap. Det är rädslan för den som blir för stark.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_06",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Det som började som ett bråk i en klass blev fem år av krig. Ingen var helt utan skuld. Och ingen kom därifrån som de gick in, han längst in minst av alla.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "intro_07",
+   "scen": "Introt",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, like a tale told by the fireside: warm, slow and slightly melancholic",
+   "text": "Det här är ingen berättelse om hjältar och skurkar. Det är en berättelse om vad det kostar när ingen backar.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "maskin_eldare",
+   "scen": "Maskinrummet",
+   "roll": "eldare",
+   "rost": "Umbriel",
+   "sprak": "es",
+   "stil": "defensive and a little cheeky, like a stoker caught doing something wrong, Paraguayan Spanish accent",
+   "text": "¡Si está apenas húmeda, maquinista!",
+   "sv": "Den är bara lite fuktig, maquinista!",
+   "utkast": false
+  },
+  {
+   "id": "maskin_framme",
+   "scen": "Maskinrummet",
+   "roll": "meza",
+   "rost": "Iapetus",
+   "sprak": "es",
+   "stil": "in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent",
+   "text": "Buen trabajo ahí abajo, maquinista. Llegamos a tiempo.",
+   "sv": "Bra jobbat där nere, maskinist. Vi är framme i tid.",
+   "utkast": false
+  },
+  {
+   "id": "resa_samtal_01",
+   "scen": "Bryggan på Tacuarí",
+   "roll": "meza",
+   "rost": "Iapetus",
+   "sprak": "es",
+   "stil": "politely, precisely and a little anxiously, as a formal by-the-book 1860s Paraguayan naval officer, Paraguayan Spanish accent",
+   "text": "Perdone que interrumpa sus reflexiones estratégicas, mi General, pero he revisado los márgenes de seguridad antes de la curva del río. Según mis cálculos, esto representa un riesgo inaceptable para nuestros buques. Si intentamos cruzar todos juntos en semejante oscuridad, la probabilidad de una colisión es demasiado elevada. Mi más firme recomendación es ordenar alto total a las máquinas de toda la escuadra. Luego haremos avanzar un vapor a la vez, con calma y método, mientras los demás aguardan inmóviles su turno. Tomará su tiempo, por supuesto, pero al menos podré responder de que cada casco llegará sin un solo rasguño.",
+   "sv": "Förlåt att jag avbryter era strategiska funderingar, min general, men jag har gått igenom säkerhetsmarginalerna inför kröken. Enligt mina beräkningar är det här en oacceptabel risk för våra fartyg. Om vi försöker ta oss igenom alla på en gång i ett sådant mörker är risken för en kollision alldeles för stor. Min bestämda rekommendation är stopp i maskin för hela eskadern. Sedan låter vi en ångare i taget gå fram, lugnt och metodiskt, medan de andra ligger stilla och väntar på sin tur. Det tar sin tid, förstås, men då kan jag åtminstone lova att varje skrov kommer fram utan en enda repa.",
+   "utkast": false
+  },
+  {
+   "id": "resa_samtal_02",
+   "scen": "Bryggan på Tacuarí",
+   "roll": "general",
+   "rost": "Algenib",
+   "sprak": "es",
+   "stil": "after a deep breath, with a sly smile; dry, sardonic, blunt and unhurried, a seasoned general amused by naivety, Paraguayan Spanish accent",
+   "text": "¿Alto total a las máquinas? ¿Un vapor a la vez? ¡Válgame Dios! Admiro su entusiasmo por el orden y la buena crianza, se lo aseguro. Suena a un plan espléndido para un paseo dominical en una laguna de patos. Lamentablemente, caballero, tenemos un pequeño inconveniente con su cálculo de escritorio, y es que los brasileños y los porteños no están aquí para repartir medallas a la navegación prudente. Las orillas bullen de sus partidas de sabotaje en este preciso instante. Tienen baterías ocultas entre los juncos y nadadores con cargas explosivas que no desean otra cosa que ver uno de sus preciosos buques aparcado en mitad de la corriente.",
+   "sv": "Stopp i maskin? En ångare i taget? Milde himmel! Jag beundrar er iver för ordning och god uppfostran, det försäkrar jag. Det låter som en lysande plan för en söndagspromenad vid en ankdamm. Tyvärr, min herre, har vi ett litet problem med er skrivbordskalkyl, och det är att brasilianarna och porteñerna inte är här för att dela ut medaljer för försiktig navigering. Stränderna myllrar av deras sabotagepatruller i detta nu. De har dolda batterier i vassen och simmare med sprängladdningar som inte önskar något hellre än att se ett av era dyrbara fartyg parkerat mitt i strömmen.",
+   "utkast": false
+  },
+  {
+   "id": "resa_samtal_03",
+   "scen": "Bryggan på Tacuarí",
+   "roll": "meza",
+   "rost": "Iapetus",
+   "sprak": "es",
+   "stil": "hesitant and a little exasperated but still formal and polite, Paraguayan Spanish accent",
+   "text": "¿Y si tan solo avanzáramos a la marcha más lenta posible? Comprendo, ¡caramba!, la necesidad de no ser un blanco inmóvil, mas un avance cauteloso reduce el peligro de encallar o embestirnos entre nosotros. Sería harto lamentable que nos hundiéramos solos antes siquiera de avistar al enemigo.",
+   "sv": "Och om vi bara gick fram i lägsta möjliga fart? Jag förstår, caramba, att vi inte får bli ett stillastående mål, men en försiktig framfart minskar risken att gå på grund eller ramma varandra. Det vore mycket beklagligt om vi sänkte oss själva innan vi ens fått syn på fienden.",
+   "utkast": false
+  },
+  {
+   "id": "resa_samtal_04",
+   "scen": "Bryggan på Tacuarí",
+   "roll": "general",
+   "rost": "Algenib",
+   "sprak": "es",
+   "stil": "shaking his head with a bitter, calm smile; cutting, blunt and slow, rising to stern authority at the end, Paraguayan Spanish accent",
+   "text": "¡Bah! Pues pruébelo usted si tanto se le antoja. Ordene a sus maquinistas que se arrastren a dos nudos y observe lo que ocurre. El primer cañonazo desde la costa fallará por cincuenta varas. El siguiente caerá un poco más cerca. Y antes de que alcance usted a murmurar la palabra \"prudencia\", ya habrán ajustado la puntería y reducido sus finos vapores a leña humeante. Esto no es un maldito ejercicio de salón, comandante. Olvídese de esperar su turno. Si quiere conservar sus barcos en una pieza, más le vale mantener el vapor a presión, se crucen los rumbos o no. De lo contrario, nos tocará volver nadando hasta Asunción.",
+   "sv": "Bah! Pröva det då, om ni så gärna vill. Beordra era maskinister att krypa fram i två knop och se vad som händer. Det första kanonskottet från stranden missar med femtio varas. Nästa landar lite närmare. Och innan ni hunnit mumla ordet försiktighet har de justerat siktet och gjort era fina ångare till rykande ved. Det här är ingen förbaskad salongsövning, kommendörn. Glöm att vänta på er tur. Vill ni behålla era fartyg hela gör ni bäst i att hålla ångtrycket uppe, vare sig kurserna korsas eller inte. Annars får vi simma hem till Asunción.",
+   "utkast": false
+  },
+  {
+   "id": "resa_kanon",
+   "scen": "Resan nerför floden",
+   "roll": "utkik",
+   "rost": "Puck",
+   "sprak": "es",
+   "stil": "shouting urgently from a ship mast at night, Paraguayan Spanish accent",
+   "text": "¡Cañonazo desde la orilla! ¡Nos están apuntando!",
+   "sv": "Kanonskott från stranden! De siktar på oss!",
+   "utkast": false
+  },
+  {
+   "id": "resa_tyst",
+   "scen": "Resan nerför floden",
+   "roll": "utkik",
+   "rost": "Puck",
+   "sprak": "es",
+   "stil": "shouting urgently from a ship mast at night, Paraguayan Spanish accent",
+   "text": "Se callaron. Ya no nos alcanzan.",
+   "sv": "De har tystnat. De når oss inte längre.",
+   "utkast": false
+  },
+  {
+   "id": "resa_vand",
+   "scen": "Resan nerför floden",
+   "roll": "lots",
+   "rost": "Achird",
+   "sprak": "es",
+   "stil": "calling out calmly but clearly, Paraguayan Spanish accent",
+   "text": "Punto de viraje a la vista, comandante.",
+   "sv": "Vändpunkten i sikte, kommendör.",
+   "utkast": false
+  },
+  {
+   "id": "resa_grund",
+   "scen": "Resan nerför floden",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡Encallamos! ¡Estamos sobre el banco de arena!",
+   "sv": "Vi har gått på grund! Vi sitter på sandbanken!",
+   "utkast": false
+  },
+  {
+   "id": "resa_krock",
+   "scen": "Resan nerför floden",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡Nos embistieron! ¡Revisen el casco!",
+   "sv": "De törnade mot oss! Se över skrovet!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_anfall",
+   "scen": "Sjöslaget",
+   "roll": "meza",
+   "rost": "Iapetus",
+   "sprak": "es",
+   "stil": "in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent",
+   "text": "¡Adelante, muchachos! ¡Antes de que levanten presión!",
+   "sv": "Framåt, pojkar! Innan de hinner få upp ångan!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_eld",
+   "scen": "Sjöslaget",
+   "roll": "kanonjar",
+   "rost": "Fenrir",
+   "sprak": "es",
+   "stil": "shouting a sharp command over cannon noise, Paraguayan Spanish accent",
+   "text": "¡Fuego!",
+   "sv": "Eld!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_aentring",
+   "scen": "Sjöslaget",
+   "roll": "kanonjar",
+   "rost": "Fenrir",
+   "sprak": "es",
+   "stil": "shouting a sharp command over cannon noise, Paraguayan Spanish accent",
+   "text": "¡Garfios! ¡Al abordaje!",
+   "sv": "Änterhakar! Äntra!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_erovrad",
+   "scen": "Sjöslaget",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡El barco es nuestro! ¡Arríen su bandera!",
+   "sv": "Skeppet är vårt! Hala deras flagga!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_traff",
+   "scen": "Sjöslaget",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡Nos han dado, comandante!",
+   "sv": "Vi är träffade, kommendör!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_barroso",
+   "scen": "Sjöslaget",
+   "roll": "utkik",
+   "rost": "Puck",
+   "sprak": "es",
+   "stil": "shouting urgently from a ship mast at night, Paraguayan Spanish accent",
+   "text": "¡El Amazonas viene a toda máquina! ¡Quiere embestirnos!",
+   "sv": "Amazonas kommer i full fart! Han vill ramma oss!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_loss",
+   "scen": "Sjöslaget",
+   "roll": "utkik",
+   "rost": "Puck",
+   "sprak": "es",
+   "stil": "shouting urgently from a ship mast at night, Paraguayan Spanish accent",
+   "text": "¡El brasileño leva anclas!",
+   "sv": "Brasilianaren lättar ankar!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_sjunker",
+   "scen": "Sjöslaget",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡Se hunde! ¡A los botes!",
+   "sv": "Hon sjunker! Till båtarna!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_grund",
+   "scen": "Sjöslaget",
+   "roll": "matros",
+   "rost": "Zubenelgenubi",
+   "sprak": "es",
+   "stil": "shouting in alarm, out of breath, Paraguayan Spanish accent",
+   "text": "¡Encallamos, comandante!",
+   "sv": "Vi har gått på grund, kommendör!",
+   "utkast": false
+  },
+  {
+   "id": "sjo_slut",
+   "scen": "Sjöslaget",
+   "roll": "meza",
+   "rost": "Iapetus",
+   "sprak": "es",
+   "stil": "in a polite, precise and slightly anxious tone, as a formal 1860s Paraguayan naval officer, Paraguayan Spanish accent",
+   "text": "Se acabó. Recojan a los heridos, de los dos lados.",
+   "sv": "Det är över. Ta hand om de sårade, på båda sidor.",
+   "utkast": false
+  },
+  {
+   "id": "slut_militar",
+   "scen": "Slutet: den militära segern",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, quietly and heavily, with sorrow held back",
+   "text": "De hissade den vita flaggan en grå morgon. Kanonerna tystnade en efter en, som om de skämdes. Du hade gjort det som alla sa var omöjligt. Du slog tillbaka, och du slog hårdare än de någonsin hade slagit dig. Och det fungerade. Det är det svåraste att säga. Det fungerade. I byarna längs floden står husen kvar, men det är tyst i dem. Pojken längst in i klassrummet sitter nu på tronen han ville ha. Ingen mobbar honom längre. Ingen sitter bredvid honom heller. Var det här det bästa som kunde hända? Det är du som vet hur många som inte kom hem.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_diplomati",
+   "scen": "Slutet: den diplomatiska segern",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, warm and hopeful, swelling slowly towards the end",
+   "text": "Det började med ett brev som kom för sent till Lima. Det slutade med att en hel kontinent lyssnade. Vi är små, sa du, men vi är många. Först skrattade de. Sedan slutade de skratta. Den morgonen stod den paraguayanska armén ensam på slätten mot en mycket större. Och så, över kullen: Bolivias fanor. Perus. Chiles. Ecuadors. Ingen avlossade ett skott. En brasiliansk general sänkte långsamt sin värja, som en man som plötsligt förstår att rummet är fullt. Pojken längst in i klassrummet hade inte blivit starkare. Han hade slutat vara ensam. Och de två vid fönstret satte sig ner.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_demokrati",
+   "scen": "Slutet: demokratin",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, poetic and tender, almost a whisper at the end",
+   "text": "Det svåraste slaget utkämpades inte på någon flod. Det utkämpades i ett palats, med ord, mot en man som trodde att landet var han själv. Du vann inte över honom. Du vann över dem som stod runt honom. Vakten som sänkte geväret. Officeren som lade ner sin värja. Tjänaren som öppnade fönstret. Den som vågar förändra sig själv inifrån gör något modigare än den som besegrar en fiende. Han besegrar sina egna demoner. Folket röstade för fred, och kriget tog slut, inte för att någon vann det, utan för att ingen längre ville föra det. I klassrummet ställdes bänkarna i en ring.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "slut_historia",
+   "scen": "Slutet: som det verkligen gick",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, sober, slow and sorrowful",
+   "text": "Det tog fem år. Det slutade vid Cerro Corá i norr, den första mars artonhundrasjuttio. Paraguay förlorade en stor del av sitt folk. Hur stor del grälar historikerna fortfarande om, men ingen grälar om att det var för många. Länder byggs upp igen, men det tog generationer. Pojken längst in i klassrummet blev en berättelse. Vissa berättar den som en hjältesaga, andra som en varning. Kanske är den båda. Det här var hur det faktiskt gick. Du har sett att det kunde ha gått annorlunda.",
+   "sv": null,
+   "utkast": true
+  },
+  {
+   "id": "brief_bellaco",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "De allierade har just gått över Paraná, och general Flores förtrupp ligger i läger på träskets södra kant. Vid middagstid bröt överste Díaz fram genom passen och överrumplade den. Fyra kanoner och flera vagnar med moderna vapen togs. Men Díaz förföljde för långt, Osórios brasilianare hann fram, och paraguayanerna pressades tillbaka med svåra förluster.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "forst_bellaco_3",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "bud",
+   "rost": "Sadachbia",
+   "sprak": "sv",
+   "stil": "in Swedish, out of breath and urgent, like a military messenger reporting to his commander",
+   "text": "Osórios brasilianare kommer upp söderifrån!",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "forst_bellaco_5",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "bud",
+   "rost": "Sadachbia",
+   "sprak": "sv",
+   "stil": "in Swedish, out of breath and urgent, like a military messenger reporting to his commander",
+   "text": "Argentinska kolonner syns i sydost!",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_bellaco_lysande",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kanonerna, vagnarna och fanorna är över passen innan Osório hinner fram, och divisionen är nästan oskadd. Det här är slaget Díaz borde ha utkämpat.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_bellaco_seger",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Lägret och batteriet är plundrade och divisionen är hemma. Bytet är detsamma som i verkligheten, men det kostade mindre.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_bellaco_taktisk",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Bytet kom hem, men till ett högt pris. Ungefär så gick det på riktigt: ett djärvt överfall som kostade mer än det gav.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_bellaco_nederlag",
+   "scen": "Slaget: Estero Bellaco",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "För mycket av divisionen blev kvar söder om träsket. Bytet var inte värt det.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "brief_tuyuti",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "López kastade nästan hela armén mot det allierade lägret vid Tuyutí. Kolonnerna skulle slå till samtidigt från flera håll, men Barrios kom fram utmattad och försenad genom Sauceskogen, och signalraketen gick först strax före tolv. Anfallen maldes ner ett i taget, inte minst framför Mallets räfflade kanoner. Det blev Sydamerikas största fältslag.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "forst_tuyuti_3",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "bud",
+   "rost": "Sadachbia",
+   "sprak": "sv",
+   "stil": "in Swedish, out of breath and urgent, like a military messenger reporting to his commander",
+   "text": "Barrios kolonn bryter fram ur Sauceskogen i väster!",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_tuyuti_lysande",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Den allierade armén är bruten. Det som i verkligheten blev Paraguays katastrof har blivit dess största seger, och resterna flyr mot Paraná och flottans kanoner.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_tuyuti_seger",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Lägret är genombrutet på flera ställen och de allierade måste dra sig tillbaka för att ordna om sig. Paraguay har köpt sig månader, och armén finns kvar.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_tuyuti_taktisk",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Två mål tagna, och armén finns kvar. Det är redan långt bättre än det som faktiskt hände, då tusentals paraguayaner blev liggande framför kanonerna.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_tuyuti_nederlag",
+   "scen": "Slaget: Första Tuyutí",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kolonnerna maldes ner en i taget, precis som den 24 maj 1866. Paraguays bästa armé finns inte längre.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "brief_curupayty",
+   "scen": "Slaget: Curupayty",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Omkring 20 000 brasilianare och argentinare stormade general Díaz skyttegravar, sedan flottans pansarskepp hade beskjutit dem hela morgonen. Bakom vallarna stod 5 000 man och 49 kanoner. Anfallet bröt samman i leran framför graven: de allierade förlorade över 4 000 man, Paraguay 92. Det var Paraguays största seger i kriget.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "forst_curupayty_4",
+   "scen": "Slaget: Curupayty",
+   "roll": "bud",
+   "rost": "Sadachbia",
+   "sprak": "sv",
+   "stil": "in Swedish, out of breath and urgent, like a military messenger reporting to his commander",
+   "text": "Andra vågen går fram ur lägret vid Curuzú!",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_curupayty_lysande",
+   "scen": "Slaget: Curupayty",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Inte en flagga förlorad. De allierade kolonnerna ligger kvar i leran framför graven, precis som den 22 september 1866.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_curupayty_seger",
+   "scen": "Slaget: Curupayty",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Linjen sviktade på ett ställe men höll. De allierade drar sig tillbaka mot Curuzú.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_curupayty_taktisk",
+   "scen": "Slaget: Curupayty",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Curupayty håller, men bara nätt och jämnt, och till ett pris som den verkliga segern aldrig kostade.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_curupayty_nederlag",
+   "scen": "Slaget: Curupayty",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Linjen är genombruten och vägen till Humaitá ligger öppen. I verkligheten höll Díaz den med 92 mans förlust.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "brief_h_patria",
+   "scen": "Slaget: Driv dem i floden",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "I verkligheten slutade Tuyutí i katastrof för Paraguay. Men om kolonnerna hade slagit till samtidigt och den allierade armén hade brutits? Då hade resterna trängts ihop mot Paraná vid landstigningsplatsen, med flottans kanoner som enda skydd.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_patria_lysande",
+   "scen": "Slaget: Driv dem i floden",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Den allierade armén finns inte längre på paraguayansk mark. Flottan ligger kvar på floden, men den har ingen armé att bära.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_patria_seger",
+   "scen": "Slaget: Driv dem i floden",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Landstigningsplatsen är tagen. Det som finns kvar av armén har räddats över till Corrientes under flottans kanoner.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_patria_taktisk",
+   "scen": "Slaget: Driv dem i floden",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Brohuvudet har krympt till en remsa under flottans kanoner. De allierade sitter kvar, men de kan inte röra sig.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_patria_nederlag",
+   "scen": "Slaget: Driv dem i floden",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Brohuvudet höll. Flottans kanoner och de hastigt grävda vallarna räckte, och de allierade får tid att hämta sig.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "brief_h_paysandu",
+   "scen": "Slaget: Ilmarschen mot Paysandú",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Paraguays bundsförvanter i Uruguay var Blancos, partiet som satt i Montevideo. Brasilien gick in för att hjälpa Flores Colorados, och från början av december 1864 belägrades Paysandú, som general Leandro Gómez försvarade. I verkligheten skickade López armén norrut mot Mato Grosso, och Paysandú föll den 2 januari 1865. Först i maj 1865, när kriget i Uruguay redan var förlorat, marscherade Estigarribias kolonn ner längs Uruguayfloden. Den gav upp vid Uruguaiana när all mat utom socker var slut. Här går kolonnen söderut direkt.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_paysandu_lysande",
+   "scen": "Slaget: Ilmarschen mot Paysandú",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kolonnen kommer fram i tid, frisk och stridsduglig. Flores belägrare får Paraguays armé i ryggen och Leandro Gómez kan bryta ut. I verkligheten föll Paysandú den 2 januari 1865, och ingen kom.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_paysandu_seger",
+   "scen": "Slaget: Ilmarschen mot Paysandú",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kolonnen kommer fram i tid, trött men stridsduglig. Det räcker för att belägringen ska hävas, åtminstone för en tid.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_paysandu_taktisk",
+   "scen": "Slaget: Ilmarschen mot Paysandú",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kolonnen når Colón, men det är en sliten armé som står vid floden. Den kan hota belägrarna, inte slå dem.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "efter_h_paysandu_nederlag",
+   "scen": "Slaget: Ilmarschen mot Paysandú",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Kolonnen kom inte fram i tid eller i ett skick att slåss. Det var så det gick för Estigarribia ett halvår senare: sjukdomar, hunger och till sist kapitulation vid Uruguaiana.",
+   "sv": null,
+   "utkast": false
+  },
+  {
+   "id": "brief_riachuelo",
+   "scen": "Slaget: Riachuelo: maskinrummet och resan",
+   "roll": "berattare",
+   "rost": "Gacrux",
+   "sprak": "sv",
+   "stil": "in Swedish, as a calm, warm and serious documentary storyteller, unhurried",
+   "text": "Den brasilianska flottan ligger för ankar vid Riachuelo nedanför Corrientes, och besättningarna sover i land. López plan är att Meza ska gå nedför floden i mörkret med nio ångare och sju chatas på släp och äntra fartygen före gryningen. I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá. Timmar gick förlorade, och flottan kom fram i fullt dagsljus. Elden öppnades 9.25, överraskningen var borta och slaget förlorat.",
+   "sv": null,
+   "utkast": false
+  }
+ ]
+}

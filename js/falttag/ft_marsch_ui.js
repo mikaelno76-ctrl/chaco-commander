@@ -166,6 +166,7 @@ function slut() {
     '<p class="m-liten">Gränser: lysande ' + tal(sc.grans.lysande) + ', seger ' + tal(sc.grans.seger) + ', taktisk ' + tal(sc.grans.taktisk) + '. Kommer kolonnen för sent blir det som bäst taktisk seger.</p>' +
     '<button class="knapp gron" id="mh-igen">Marschera igen</button><button class="knapp" id="mh-kampanj">Till fälttåget</button>';
   ruta(html); ljud(g === 'nederlag' ? 'sorg' : 'fanfar');
+  if (FT.Tal) setTimeout(function () { FT.Tal.spela('efter_' + sc.nod + '_' + g, { avbryt: true }); }, 1400);
 }
 
 // ═════════ Lägret ═════════

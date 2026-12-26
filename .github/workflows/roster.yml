@@ -1,0 +1,81 @@
+name: Röster med Gemini TTS
+
+# Gör ljudfiler till allt tal i Fälttåget (manuset i docs/tal/MANUS.md) och lägger dem i ljud/tal/.
+# Kräver en Actions-secret som heter GEMINI_API_KEY (Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      satt:
+        description: 'direkt = bäst kvalitet (rösterna får sin regi), batch = halva priset men utan regi'
+        type: choice
+        options: [direkt, batch]
+        default: direkt
+      endast:
+        description: 'Bara dessa id, med komma emellan (t.ex. resa_samtal_01,resa_samtal_02 eller resa_*). Tomt = allt som saknas'
+        required: false
+        default: ''
+      modell:
+        description: 'Flash låter bäst. Flash-Lite kan inte svenska, så berättaren görs alltid med Flash'
+        type: choice
+        options: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+        default: gemini-3.8-flash-tts
+      utan_utkast:
+        description: 'Hoppa över utkasten (introt och sluten)'
+        type: boolean
+        default: false
+      om_alla:
+        description: 'Gör om alla röster, även de som redan finns'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roster
+  cancel-in-progress: false
+
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Samla manuset
+        run: node tts/exportera.js
+
+      - name: ffmpeg
+        run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - name: Gör rösterna
+        id: tal
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SATT: ${{ inputs.satt }}
+          ENDAST: ${{ inputs.endast }}
+          MODELL: ${{ inputs.modell }}
+          UTAN_UTKAST: ${{ inputs.utan_utkast }}
+          OM_ALLA: ${{ inputs.om_alla }}
+        run: |
+          set +e
+          FLAGGOR=()
+          [ "$UTAN_UTKAST" = "true" ] && FLAGGOR+=(--utan-utkast)
+          [ "$OM_ALLA" = "true" ] && FLAGGOR+=(--om-alla)
+          python3 tts/gor_tal.py --satt "$SATT" --modell "$MODELL" --endast "$ENDAST" "${FLAGGOR[@]}"
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Spara i repot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ljud/tal tts/manus.json docs/tal
+          if git diff --cached --quiet; then echo "Inget nytt att spara."; exit 0; fi
+          git commit -q -m "Röster: ljudfiler från Gemini TTS (${{ inputs.satt }})"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Resultat
+        if: steps.tal.outputs.kod != '0'
+        run: |
+          echo "Några repliker misslyckades. Se loggen under 'Gör rösterna'. De som lyckades är sparade."
+          exit 1

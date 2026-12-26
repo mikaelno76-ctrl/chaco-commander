@@ -181,6 +181,14 @@
   .rs-tel button { flex: 1; min-width: 0; padding: 7px 0; font-size: 11.5px; background: linear-gradient(180deg, #4a3c22, #33291a); color: #e8d8b0; border: 1px solid #6a5634; border-radius: 5px; }
   .rs-tel button.las { opacity: .35; background: #2a241a; text-decoration: line-through; }
   .rs-rep { margin: 7px 0; padding: 7px 10px; border-radius: 8px; font-size: 14.5px; line-height: 1.45; } .rs-rep b { display: block; font-size: 12px; color: #d8c79a; margin-bottom: 2px; } .rs-rep.v { background: rgba(60,80,110,.35); border-left: 3px solid #7aa4d8; margin-right: 18px; } .rs-rep.h { background: rgba(110,60,40,.35); border-left: 3px solid #d88a6a; margin-left: 18px; }
+  .rs-rep b span { font-weight: normal; color: #b9a87e; } .rs-rep.talar { box-shadow: 0 0 0 2px #f3cf8a; }
+  .rs-regi { display: block; font-size: 12.5px; color: #c9b98e; margin-bottom: 3px; }
+  .rs-samtal.t-sv .rs-es, .rs-samtal.t-es .rs-sv { display: none; }
+  .rs-samtal.t-bada .rs-es { display: block; margin-top: 5px; font-style: italic; font-size: 13px; color: #d9cba6; }
+  .rs-tval { font-size: 12.5px; color: #c9b98e; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 6px; }
+  .rs-tbtn, .tal-knapp { background: #3a2c18; color: #e8dcc0; border: 1px solid #7a6440; border-radius: 14px; padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .rs-tbtn.vald, .tal-knapp.pa { background: #6a5226; border-color: #d8b56a; } .rs-lyssna { margin-left: auto; } .tal-knapp { margin: 2px 0 8px; }
+  .rs-ord { font-size: 13px; color: #d9cba6; margin: 8px 0; } .rs-ord p { margin: 5px 0; } .rs-ord summary { cursor: pointer; color: #f3cf8a; }
   .rs-valtext { color: #ffe2a0; } #rs-vidare { display: block; width: 100%; margin: 2px 0 8px; padding: 10px; }
   .rs-tel button.pa { background: linear-gradient(180deg, #d0a850, #8a6a2a); color: #1a1206; border-color: #f0d080; font-weight: bold; } .rs-tel button:disabled { opacity: .5; }
   .rs-nal { position: absolute; bottom: 0; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 7px solid #8fe0ff; transform: translateX(-6px); transition: left .1s linear; }
@@ -245,7 +253,7 @@
     <div>
       <div class="under" id="br-befal"></div>
       <div id="br-hyp">Hypotetiskt slag: det här hände aldrig.</div>
-      <div class="etikett">Bakgrund</div><p id="br-hist"></p>
+      <div class="etikett">Bakgrund</div><p id="br-hist"></p><button class="tal-knapp" id="br-tal" data-tal="" style="display:none">🔊 Läs upp</button>
       <div class="etikett">Ditt uppdrag</div><p id="br-uppdrag"></p>
       <div class="etikett">Råd</div><p id="br-tips"></p>
       <div class="etikett" id="br-niva-rubrik">Svårighet</div><div id="br-niva"></div>
@@ -352,7 +360,7 @@
 <div id="s-resultat" class="skarm" style="display:none"><div class="inne">
   <div class="under" id="r-namn"></div>
   <h1 id="r-grad"></h1>
-  <p id="r-text"></p>
+  <p id="r-text"></p><button class="tal-knapp" id="r-tal" data-tal="" style="display:none">🔊 Läs upp</button>
   <p id="r-stat"></p>
   <p id="r-kommer"></p>
   <button id="r-nasta" class="knapp gron"></button>
@@ -397,6 +405,8 @@
 <script src="js/falttag/ft_enheter.js"></script>
 <script src="js/falttag/ft_ljud.js"></script>
 <script src="js/falttag/ft_marsch.js"></script>
+<script src="js/falttag/ft_tal_data.js"></script>
+<script src="js/falttag/ft_tal.js"></script>
 <script src="js/falttag/ft_ui.js"></script>
 <script src="js/falttag/ft_tork.js"></script>
 <script src="js/falttag/ft_tork_ui.js"></script>

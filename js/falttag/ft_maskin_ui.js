@@ -165,7 +165,7 @@ function panel() {
     } else h += '<div class="mk-text">Lyssna. Tryck på den del av maskinen där du tror att felet sitter.</div>';
     if (S.pagaende) h += '<div class="mk-arbete">Arbetar: ' + MK.ATGARD[S.pagaende.id].namn.toLowerCase() + ' …</div>';
   }
-  if (h !== panel._sist) { $('mk-panel').innerHTML = h; panel._sist = h; }
+  if (h !== panel._sist) { $('mk-panel').innerHTML = h; panel._sist = h; if (lage === 'spel' && zon === 'eld' && S.blot && FT.Tal) FT.Tal.spela('maskin_eldare', { vanta: 90, inteOver: true }); }
   $('mk-lt').textContent = 'Ljudtexter: ' + (ljudtext ? 'på' : 'av');
 }
 function slut() {
@@ -182,6 +182,7 @@ function slut() {
     (FT.ResaUI ? '<button class="knapp gron" data-mk="del2">Vidare till del 2: Resan nerför floden ›</button>' : '') + '<button class="knapp' + (FT.ResaUI ? '' : ' gron') + '" data-mk="igen">Försök igen</button><button class="knapp" data-mk="ut">Till fälttåget</button>';
   $('mk-res').style.display = ''; ljudTyst();
   if (FT.Ljud) FT.Ljud[g === 'nederlag' ? 'sorg' : 'fanfar']();
+  if (FT.Tal && b.typ !== 'explosion' && b.typ !== 'lamnad' && (g === 'lysande' || g === 'seger')) setTimeout(function () { FT.Tal.spela('maskin_framme'); }, 1800);
 }
 
 // ═════════ Ritning ═════════

@@ -359,10 +359,25 @@ function ramSteg(dtv) {
 function toast(t, typ) { var el = $('sj-toast'); el.textContent = t; el.className = 'pa' + (typ ? ' ' + typ : ''); toastT = performance.now(); }
 function namn(id) { var s = S.hitta(B, id); return s ? (s.namn || 'en pråm') : id; }
 function synlig(x, y) { var s = W(x, y); return s[0] > -60 && s[0] < cw + 60 && s[1] > -60 && s[1] < ch + 60; }
+// Rop från besättningen (ljudfiler i ljud/tal/, se ft_tal_data.js)
+function rop(e) {
+  if (!FT.Tal) return;
+  var t = e.typ, id = null, v = 20;
+  if (t === 'bredsida' && e.spelare) id = 'sjo_eld';
+  else if (t === 'traff' && e.a === 'tacuari') { id = 'sjo_traff'; v = 30; }
+  else if (t === 'aentring') id = 'sjo_aentring';
+  else if (t === 'erovrad') { id = 'sjo_erovrad'; v = 10; }
+  else if (t === 'sjunker' && e.sida === 'py' && !e.chata) { id = 'sjo_sjunker'; v = 30; }
+  else if (t === 'grund' && e.a === 'tacuari') id = 'sjo_grund';
+  else if (t === 'loss') { id = 'sjo_loss'; v = 90; }
+  else if (t === 'barroso') { id = 'sjo_barroso'; v = 600; }
+  if (id) FT.Tal.spela(id, { vanta: v, inteOver: t !== 'barroso' && t !== 'erovrad' });
+}
 function hantera() {
   var h = B.hand; B.hand = [];
   h.forEach(function (e) {
     var t = e.typ;
+    rop(e);
     if (t === 'bredsida' || t === 'pramskott' || t === 'batteri') {
       var n = e.n || (t === 'batteri' ? 5 : 1);
       fx.push({ typ: 'blixt', x: e.x, y: e.y, age: 0, liv: 0.3, r: 30 + n * 5 });
@@ -391,6 +406,7 @@ function visaResultat() {
   var r = B.slut, g = r.grad;
   try { if (!TEST) localStorage.setItem('falttag_riachuelo_slag', JSON.stringify(r)); } catch (e) {}
   if (FT.UI && FT.UI.sattRes && !TEST) FT.UI.sattRes('riachuelo', g);
+  if (FT.Tal && r.orsak !== 'tacuari') FT.Tal.spela('sjo_slut', { avbryt: true });
   function lista(l, tom) { return l.length ? l.join(', ') : tom; }
   var orsak = r.orsak === 'tacuari' ? 'Tacuarí är förlorad, och med henne kommendör Meza. Flottan bryter striden.' : r.orsak === 'brborta' ? 'Den brasilianska eskadern är slagen.' : r.orsak === 'pyborta' ? 'Den paraguayanska flottan är slut.' : 'Striden ebbar ut.';
   var text = g === 'lysande' ? 'Riachuelo blir Paraguays seger. Paraná ligger öppen söderut.' : g === 'seger' ? 'Paraguay vinner slaget, men blockaden är inte bruten för gott.' : g === 'taktisk' ? 'Ingen av sidorna vinner något avgörande. Båda flottorna haltar hem.' : 'Slaget är förlorat, som i verkligheten. Blockaden sluter sig om Paraguay.';
@@ -405,7 +421,7 @@ function visaResultat() {
 function klick(akt) {
   ljudStart();
   if (akt === 'strategi') visaFlottan();
-  else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast('Till anfall! Kommendör Meza hissar signalen.'); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
+  else if (akt === 'anfall') { stangRuta(); S.starta(B); resultatVisat = false; klocka(3, 0); toast('Till anfall! Kommendör Meza hissar signalen.'); if (FT.Tal) FT.Tal.spela('sjo_anfall', { avbryt: true }); if (B.doktrin === 'ai' && aiSamtycke) anropaAI(false); }
   else if (akt === 'tillbaka') { stangRuta(); if (B.doktrin === 'ai' && aiSamtycke && !aiFlyg) aiTimer = 14; }
   else if (akt === 'igen') { stangRuta(); var dok = B.doktrin, kap = B.kaptener; SU.starta({}); B.doktrin = dok; B.kaptener = kap; }
   else if (akt === 'ut') { stangRuta(); B = null; if (FT.UI && FT.UI.tillKampanj) FT.UI.tillKampanj(); }

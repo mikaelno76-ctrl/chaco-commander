@@ -16,6 +16,7 @@ function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JS
 
 // ═════════ Skärmar ═════════
 function visa(id) {
+  if (FT.Tal) FT.Tal.tyst();
   ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin', 's-resa', 's-sjo'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
@@ -62,6 +63,7 @@ function brief(id) {
   if ($('br-del3')) $('br-del3').style.display = moment(id) && FT.SjoUI ? '' : 'none';
   $('br-niva-rubrik').textContent = ms ? 'Svårighet (påverkar hur länge Paysandú håller)' : 'Svårighet';
   nivaKnappar(); visa('s-brief');
+  if (FT.Tal && $('br-tal')) { $('br-tal').setAttribute('data-tal', 'brief_' + id); FT.Tal.visaKnappar($('s-brief')); FT.Tal.spela('brief_' + id); }
 }
 
 // ═════════ Start av slag ═════════
@@ -200,6 +202,7 @@ var HAND = {
   },
   forst: async function (e) {
     toast(e.text, 3600); L.signal();
+    if (FT.Tal) { var ft = (G.scen.forst_trupper || []).filter(function (f) { return f.text === e.text; })[0]; if (ft) FT.Tal.spela('forst_' + G.scen.id + '_' + ft.tur, { avbryt: true }); }
     var forsta = FT.enhet(G, e.ids[0]); e.ids.forEach(function (id) { var u = FT.enhet(G, id); synka(u); u.va = 0; });
     if (forsta.sida === G.spelare || forsta.synlig) await kameraTill(forsta.vx, forsta.vy);
     await tween(600, function (k) { e.ids.forEach(function (id) { FT.enhet(G, id).va = k; }); });
@@ -319,7 +322,10 @@ function resultat() {
   $('r-nasta').style.display = ns && g !== 'nederlag' ? '' : 'none'; if (ns) { $('r-nasta').textContent = 'Nästa slag: ' + ns.namn + ' ›'; $('r-nasta').dataset.id = nid; }
   $('r-kommer').textContent = nid && !ns && nn && g !== 'nederlag' ? 'Det här öppnar ' + nn.namn + ', som inte är byggt än.' : (ns && ns.hyp && g !== 'nederlag' ? 'Du har öppnat ett hypotetiskt slag som aldrig ägde rum.' : '');
   if (g === 'nederlag') L.sorg(); else L.fanfar();
-  setTimeout(function () { visa('s-resultat'); }, TEST ? 0 : 900);
+  setTimeout(function () {
+    visa('s-resultat');
+    if (FT.Tal && $('r-tal')) { $('r-tal').setAttribute('data-tal', 'efter_' + sc.id + '_' + g); FT.Tal.visaKnappar($('s-resultat')); setTimeout(function () { FT.Tal.spela('efter_' + sc.id + '_' + g); }, 1400); }
+  }, TEST ? 0 : 900);
 }
 
 // ═════════ Ritning ═════════
