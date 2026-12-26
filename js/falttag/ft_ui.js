@@ -14,12 +14,13 @@ function spara() { if (TEST) return; try { localStorage.setItem('falttag_v1', JS
 
 // ═════════ Skärmar ═════════
 function visa(id) {
-  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
+  ['s-kampanj', 's-brief', 's-resultat', 'spel', 's-marsch', 's-lager', 's-tork', 's-jakt', 's-maskin'].forEach(function (s) { $(s).style.display = s === id ? '' : 'none'; });
   $('s-meny').style.display = 'none'; $('s-hjalp').style.display = 'none';
   if (id === 'spel') storlek();
 }
 function mscen(id) { if (!FT.M) return null; for (var k in FT.M.SCEN) if (FT.M.SCEN[k].nod === id) return FT.M.SCEN[k]; return null; }
-function scenFor(id) { return FT.SCEN[id] || mscen(id); }
+function moment(id) { return FT.Maskin && FT.Maskin.MOMENT.nod === id ? FT.Maskin.MOMENT : null; }
+function scenFor(id) { return FT.SCEN[id] || mscen(id) || moment(id); }
 function hittaNod(id) { var ut = null; FT.KAMPANJ.forEach(function (d) { d.noder.forEach(function (n) { if (n.id === id) ut = n; }); }); return ut; }
 function last(n) { if (!n || !n.efter || !n.kravGrad) return false; var r = spar.res[n.efter]; return !(r && RANG[r.grad] >= RANG[n.kravGrad]); }
 function byggKampanj() {
@@ -37,7 +38,7 @@ function byggKampanj() {
     });
   });
   $('k-lista').innerHTML = h;
-  var snabb = Object.keys(FT.SCEN); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod);
+  var snabb = Object.keys(FT.SCEN); if (FT.M) for (var mk in FT.M.SCEN) snabb.push(FT.M.SCEN[mk].nod); if (FT.Maskin) snabb.push(FT.Maskin.MOMENT.nod);
   $('k-snabb').innerHTML = snabb.map(function (id) { return '<button class="knapp liten nod spelbar" data-id="' + id + '" style="opacity:1">' + scenFor(id).namn + ' ›</button>'; }).join('');
   $('k-lage').textContent = spelbara + ' slag går att spela nu. Resten av trädet visar vad som kommer.';
 }
@@ -53,7 +54,7 @@ function brief(id) {
   $('br-hyp').style.display = sc.hyp ? '' : 'none';
   $('br-las').style.display = l ? '' : 'none'; if (l) $('br-las').textContent = 'Låst i fälttåget: ' + nod.krav + '. Du kan provspela det ändå.';
   var sdag = ms && FT.MUI ? FT.MUI.sparadDag(ms.id) : 0;
-  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : 'Till slagfältet';
+  $('br-start').textContent = sdag ? 'Fortsätt marschen (dag ' + sdag + ')' : l ? 'Provspela ändå' : ms ? 'Bryt upp från Posadas' : moment(id) ? 'Ner i maskinrummet' : 'Till slagfältet';
   $('br-om').style.display = sdag ? '' : 'none';
   $('br-niva-rubrik').textContent = ms ? 'Svårighet (påverkar hur länge Paysandú håller)' : 'Svårighet';
   nivaKnappar(); visa('s-brief');
@@ -425,7 +426,7 @@ UI.init = function () {
   $('k-snabb').addEventListener('click', function (e) { var n = e.target.closest('[data-id]'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('k-lista').addEventListener('click', function (e) { var n = e.target.closest('.nod.spelbar'); if (n) { L.vack(); L.klick(); brief(n.dataset.id); } });
   $('br-niva').addEventListener('click', function (e) { var b = e.target.closest('.niva'); if (b) { spar.niva = +b.dataset.n; spara(); nivaKnappar(); } });
-  $('br-start').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) { FT.MUI.starta(ms.id, true); return; } $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
+  $('br-start').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) { FT.MUI.starta(ms.id, true); return; } if (moment(aktuell)) { FT.MaskinUI.starta(); return; } $('br-start').textContent = 'Målar slagfältet …'; setTimeout(function () { UI.starta(aktuell); }, 40); };
   $('br-om').onclick = function () { L.vack(); var ms = mscen(aktuell); if (ms) FT.MUI.starta(ms.id, false); };
   $('br-tillbaka').onclick = function () { byggKampanj(); visa('s-kampanj'); };
   $('b-slut').onclick = slutaTur; $('b-nasta').onclick = nastaEnhet; $('b-anfall').onclick = anfall;

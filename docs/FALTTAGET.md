@@ -85,6 +85,32 @@ Pågående marsch sparas som frö plus lista av beslut och spelas upp igen när 
 
 Filer: `ft_marsch.js` (regler), `ft_marsch_ui.js` (skärmarna).
 
+## Riachuelo, del 1: Maskinrummet på Yberá
+
+`ft_maskin.js` (regler) och `ft_maskin_ui.js` (skärmen). Noden Riachuelo i fälttågsträdet.
+
+I verkligheten gick Yberás maskin sönder vid Nuatá-pytá, två legua från Humaitá, natten mot den 11 juni 1865. Timmar gick förlorade, flottan kom fram i dagsljus och elden öppnades 9.25. Här är spelaren maskinist på Yberá.
+
+- **Läroläget:** genomskärning av pannan, eldstaden, matarpumpen, cylindern med glidventil och packbox, korshuvudet med glidbanorna, vevstaken, veven och skovelhjulet. Varje del har en förklaring, och det finns ljudprov för varje fel.
+- **Natten:** åtta fel kommer i slumpad ordning, ungefär ett var 16:e speltidsminut (en speltidsminut är 1,5 sekunder). Spelaren lyssnar, zoomar in på rätt del, ser vad som är fel och väljer åtgärd. Fel åtgärd kostar tid.
+
+| Fel | Hörs | Åtgärd |
+|---|---|---|
+| Torra glidbanor | Gnissel två gånger per varv, från maskinsidan | Olja glidbanorna |
+| Torrt vevlager | Gnissel en gång per varv, längst till höger | Fyll smörjkoppen |
+| Blöt ved | Fräsande knaster från eldstaden | Ved från torra lådan |
+| Läckande packbox | Pys vid cylindern | Dra åt packboxen |
+| Läckande fläns | Pys högt upp till vänster | Dra åt flänsen |
+| Extra vikt på säkerhetsventilen | Inget, tills pannan knakar | Ta bort vikten |
+| Matarpumpen stannad | Pumpens klick tystnar | Rensa backventilen |
+| Lös kil i vevlagret | Dunk en gång per varv | Stoppa och slå fast kilen |
+
+Ljuden syntetiseras och har riktning i stereo (pannan till vänster, veven till höger). Ljudtexter kan slås på.
+
+Om felen lämnas utan åtgärd skär lager ihop, en vevtapp går av, pannan torrkokar eller sprängs av övertryck, eller så går Meza vidare utan Yberá efter 75 minuters försening. Ankomsttiden ger överraskningen till del 2 (själva slaget, som inte är byggt än): senast 05.00 full, senast 06.00 god, senast 07.15 liten, senare ingen. Den sparas i `localStorage` som `falttag_riachuelo_maskin`.
+
+Datorspelare som reagerar efter 3 minuter får lysande. Efter 12 minuter blir det oftast seger, och den som ignorerar felen förlorar alltid.
+
 ## Filerna (`js/falttag/`)
 
 | Fil | Innehåll |
